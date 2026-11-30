@@ -1,12 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import Card from './ui/Card';
-import Button from './ui/Button';
-import { MailIcon, PhoneIcon, ClockIcon, StarIcon, WhatsAppIcon } from './ui/Icons';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   UK_PHONE_DISPLAY,
   UK_PHONE_E164,
@@ -18,444 +12,318 @@ import {
 import { contactApi, testimonialsApi } from '@/api';
 import { ApiError } from '@/api/client';
 import siteContent from '@/data/site-content.json';
+import { SectionIntro } from './ui/Section';
+import ScrollCard3D from './motion/ScrollCard3D';
 
 const cc = siteContent.contactSection;
+const f = cc.forms;
+
+/* Client-side limits. The API must enforce its own; these just stop junk early. */
+const LIMITS = { name: 80, email: 120, subject: 120, phone: 24, message: 4000, reviewTitle: 100, review: 2000 };
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_RE = /^[+()\d\s-]{6,24}$/;
+const MIN_FILL_MS = 2500; // humans don't submit a form 2s after it renders
+
+const field =
+  'w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-[15px] text-ink placeholder:text-muted outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/25';
+// override the global light input rule for this dark form
+const fieldStyle: React.CSSProperties = {};
+
+function Label({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
+  return (
+    <label htmlFor={htmlFor} className="mb-2 block text-sm text-muted">
+      {children}
+    </label>
+  );
+}
+
+function Honeypot() {
+  // Hidden from people and assistive tech; bots that fill every input trip it.
+  return (
+    <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
+      <label htmlFor="company_website">Leave empty</label>
+      <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+    </div>
+  );
+}
+
+const val = (form: HTMLFormElement, name: string) =>
+  ((form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? '').trim();
 
 export default function ContactSection() {
+  const [mode, setMode] = useState<'contact' | 'review'>('contact');
   const [rating, setRating] = useState(0);
-  const [isReviewForm, setIsReviewForm] = useState(false);
-  const [contactLoading, setContactLoading] = useState(false);
-  const [contactSuccess, setContactSuccess] = useState(false);
-  const [contactError, setContactError] = useState<string | null>(null);
-  const [reviewLoading, setReviewLoading] = useState(false);
-  const [reviewSuccess, setReviewSuccess] = useState(false);
-  const [reviewError, setReviewError] = useState<string | null>(null);
+  const [status, setStatus] = useState<{ kind: 'idle' | 'loading' | 'ok' | 'error'; msg?: string }>({ kind: 'idle' });
+  const mountedAt = useRef(Date.now());
 
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
-  // Trustpilot widget bootstrap script (load once)
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const scriptId = 'tp-widget-bootstrap';
-    if (document.getElementById(scriptId)) return;
-
+    const id = 'tp-widget-bootstrap';
+    if (document.getElementById(id)) return;
     const s = document.createElement('script');
-    s.id = scriptId;
-    s.type = 'text/javascript';
+    s.id = id;
     s.async = true;
-    s.src = '//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.js';
+    s.src = 'https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.js';
     document.body.appendChild(s);
   }, []);
 
-  const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    setStatus({ kind: 'idle' });
+    mountedAt.current = Date.now();
+  }, [mode]);
+
+  const looksAutomated = (form: HTMLFormElement) =>
+    val(form, 'company_website') !== '' || Date.now() - mountedAt.current < MIN_FILL_MS;
+
+  async function submitContact(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setContactError(null);
-    setContactSuccess(false);
     const form = e.currentTarget;
-    const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim();
-    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
-    const subject = (form.elements.namedItem('subject') as HTMLInputElement)?.value?.trim() ?? '';
-    const message = (form.elements.namedItem('message') as HTMLTextAreaElement).value.trim();
-    const phone = (form.elements.namedItem('phone') as HTMLInputElement)?.value?.trim() ?? '';
-    if (!name || !email || !message) return;
-    setContactLoading(true);
+    if (status.kind === 'loading') return;
+    if (looksAutomated(form)) {
+      // pretend success so bots get no signal
+      setStatus({ kind: 'ok', msg: f.successContact });
+      form.reset();
+      return;
+    }
+    const data = {
+      name: val(form, 'name').slice(0, LIMITS.name),
+      email: val(form, 'email').slice(0, LIMITS.email),
+      subject: val(form, 'subject').slice(0, LIMITS.subject),
+      phone: val(form, 'phone').slice(0, LIMITS.phone),
+      message: val(form, 'message').slice(0, LIMITS.message),
+    };
+    if (!data.name || !data.message) return setStatus({ kind: 'error', msg: 'Please fill in your name and message.' });
+    if (!EMAIL_RE.test(data.email)) return setStatus({ kind: 'error', msg: 'Please enter a valid email address.' });
+    if (data.phone && !PHONE_RE.test(data.phone)) return setStatus({ kind: 'error', msg: 'Please enter a valid phone number.' });
+
+    setStatus({ kind: 'loading' });
     try {
-      await contactApi.submit({ name, email, subject, message, phone });
-      setContactSuccess(true);
+      await contactApi.submit(data);
+      setStatus({ kind: 'ok', msg: f.successContact });
       form.reset();
     } catch (err) {
-      setContactError(err instanceof ApiError ? err.message : cc.forms.errorContact);
-    } finally {
-      setContactLoading(false);
+      setStatus({ kind: 'error', msg: err instanceof ApiError ? err.message : f.errorContact });
     }
-  };
+  }
 
-  const handleReviewSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  async function submitReview(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setReviewError(null);
-    setReviewSuccess(false);
     const form = e.currentTarget;
-    const clientName = (form.elements.namedItem('reviewName') as HTMLInputElement).value.trim();
-    const messageContent = (form.elements.namedItem('reviewMessage') as HTMLTextAreaElement).value.trim();
-    const reviewTitle = (form.elements.namedItem('reviewTitle') as HTMLInputElement).value.trim();
-    if (!clientName || !messageContent || rating === 0) return;
-    const reviewText = reviewTitle ? `${reviewTitle}\n\n${messageContent}` : messageContent;
-    setReviewLoading(true);
+    if (status.kind === 'loading') return;
+    if (looksAutomated(form)) {
+      setStatus({ kind: 'ok', msg: f.successReview });
+      form.reset();
+      setRating(0);
+      return;
+    }
+    const clientName = val(form, 'reviewName').slice(0, LIMITS.name);
+    const title = val(form, 'reviewTitle').slice(0, LIMITS.reviewTitle);
+    const body = val(form, 'reviewMessage').slice(0, LIMITS.review);
+    if (!clientName || !body) return setStatus({ kind: 'error', msg: 'Please add your name and review.' });
+    if (rating < 1 || rating > 5) return setStatus({ kind: 'error', msg: f.ratingHintNone });
+
+    setStatus({ kind: 'loading' });
     try {
-      await testimonialsApi.create(
-        { clientName, reviewText, stars: rating },
-        undefined
-      );
-      setReviewSuccess(true);
+      await testimonialsApi.create({ clientName, reviewText: title ? `${title}\n\n${body}` : body, stars: rating }, undefined);
+      setStatus({ kind: 'ok', msg: f.successReview });
       setRating(0);
       form.reset();
     } catch (err) {
-      setReviewError(err instanceof ApiError ? err.message : cc.forms.errorReview);
-    } finally {
-      setReviewLoading(false);
+      setStatus({ kind: 'error', msg: err instanceof ApiError ? err.message : f.errorReview });
     }
-  };
+  }
+
+  const loading = status.kind === 'loading';
 
   return (
-    <section className="w-full bg-gradient-to-b from-white via-gray-50 to-white py-16 sm:py-20 lg:py-24 relative overflow-hidden" ref={ref}>
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(59, 130, 246, 0.15) 1px, transparent 0)',
-          backgroundSize: '40px 40px'
-        }}></div>
-      </div>
+    <section id="contact" aria-labelledby="contact-heading" className="section-shell py-3 text-ink">
+      <div className="section-island relative overflow-hidden px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-16 top-10 h-56 w-56 rounded-full bg-brand/15 blur-[100px]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-10 bottom-0 h-48 w-48 rounded-full bg-accent/10 blur-[90px]"
+      />
+      <div className="relative mx-auto max-w-[1360px]">
+        <SectionIntro id="contact-heading" label={cc.badge} title={cc.title} lead={cc.subtitle} />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 lg:mb-16"
-        >
-          <div className="inline-block px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 text-blue-700 rounded-full text-sm font-semibold mb-4 border border-blue-200">
-            {cc.badge}
-          </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-            {cc.title}
-          </h2>
-          <p className="text-xl sm:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            {cc.subtitle}
-          </p>
-        </motion.div>
+        <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {/* form */}
+          <ScrollCard3D
+            wrapperClassName="lg:col-span-7"
+            delay={0.05}
+            maxTilt={6}
+            className="rounded-[28px]"
+          >
+          <div className="card-3d-face relative rounded-[28px] p-6 sm:p-10">
+            <div role="tablist" aria-label="Form type" className="inline-flex rounded-full border border-line p-1">
+              {(['contact', 'review'] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === m}
+                  onClick={() => setMode(m)}
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                    mode === m ? 'bg-ink text-paper' : 'text-ink-soft hover:text-ink'
+                  }`}
+                >
+                  {m === 'contact' ? cc.toggleContact : cc.toggleReview}
+                </button>
+              ))}
+            </div>
 
-        {/* Toggle Buttons */}
-        <div className="flex justify-center gap-4 mb-8">
-          <Button
-            size="md"
-            variant={!isReviewForm ? 'primary' : 'outline'}
-            onClick={() => setIsReviewForm(false)}
-            className={!isReviewForm ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white' : ''}
-          >
-            {cc.toggleContact}
-          </Button>
-          <Button
-            size="md"
-            variant={isReviewForm ? 'primary' : 'outline'}
-            onClick={() => setIsReviewForm(true)}
-            className={isReviewForm ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white' : ''}
-          >
-            {cc.toggleReview}
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto">
-          {/* Contact Form / Review Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
-          >
-            <Card variant="default" className="relative overflow-hidden">
-              <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${isReviewForm ? 'from-yellow-500 to-orange-500' : 'from-blue-500 to-purple-500'} opacity-5 rounded-bl-full`}></div>
-              
-              <h3 className="text-2xl font-bold text-gray-900 mb-6 relative z-10">
-                {isReviewForm ? cc.forms.reviewTitle : cc.forms.contactTitle}
-              </h3>
-              
-              {isReviewForm ? (
-                <form className="space-y-6 relative z-10" onSubmit={handleReviewSubmit}>
-                  <div>
-                    <label htmlFor="reviewName" className="block text-sm font-semibold text-gray-700 mb-2">
-                      {cc.forms.nameLabel} *
-                    </label>
-                    <input
-                      type="text"
-                      id="reviewName"
-                      name="reviewName"
-                      required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 placeholder-gray-500"
-                      placeholder={cc.forms.placeholders.name}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="reviewEmail" className="block text-sm font-semibold text-gray-700 mb-2">
-                      {cc.forms.emailLabel} *
-                    </label>
-                    <input
-                      type="email"
-                      id="reviewEmail"
-                      name="reviewEmail"
-                      required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 placeholder-gray-500"
-                      placeholder={cc.forms.placeholders.email}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      {cc.forms.reviewRatingLabel} *
-                    </label>
-                    <div className="flex gap-2">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <button
-                          key={star}
-                          type="button"
-                          onClick={() => setRating(star)}
-                          className="focus:outline-none transition-transform hover:scale-110"
-                        >
-                          <StarIcon
-                            className={`w-8 h-8 ${
-                              star <= rating
-                                ? 'text-yellow-400 fill-yellow-400'
-                                : 'text-gray-300 fill-gray-300'
-                            } transition-colors`}
-                            size={32}
-                          />
-                        </button>
-                      ))}
-                    </div>
-                    <p className="text-xs text-gray-500 mt-2">
-                      {rating > 0
-                        ? (rating > 1 ? cc.forms.ratingHintPlural : cc.forms.ratingHint).replace(
-                            '{{N}}',
-                            String(rating)
-                          )
-                        : cc.forms.ratingHintNone}
-                    </p>
-                  </div>
-                  <div>
-                    <label htmlFor="reviewTitle" className="block text-sm font-semibold text-gray-700 mb-2">
-                      {cc.forms.reviewTitleLabel} *
-                    </label>
-                    <input
-                      type="text"
-                      id="reviewTitle"
-                      name="reviewTitle"
-                      required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 placeholder-gray-500"
-                      placeholder={cc.forms.placeholders.reviewTitle}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="reviewMessage" className="block text-sm font-semibold text-gray-700 mb-2">
-                      {cc.forms.reviewBodyLabel} *
-                    </label>
-                    <textarea
-                      id="reviewMessage"
-                      name="reviewMessage"
-                      rows={5}
-                      required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none text-gray-900 placeholder-gray-500"
-                      placeholder={cc.forms.placeholders.reviewBody}
-                    ></textarea>
-                  </div>
-                  {reviewError && <p className="text-sm text-red-600">{reviewError}</p>}
-                  {reviewSuccess && <p className="text-sm text-green-600">{cc.forms.successReview}</p>}
-                  <Button 
+            {mode === 'contact' ? (
+              <form onSubmit={submitContact} noValidate className="relative mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <Honeypot />
+                <div>
+                  <Label htmlFor="c-name">{f.nameLabel}</Label>
+                  <input id="c-name" name="name" required maxLength={LIMITS.name} autoComplete="name" placeholder={f.placeholders.name} className={field} style={fieldStyle} />
+                </div>
+                <div>
+                  <Label htmlFor="c-email">{f.emailLabel}</Label>
+                  <input id="c-email" name="email" type="email" required maxLength={LIMITS.email} autoComplete="email" placeholder={f.placeholders.email} className={field} style={fieldStyle} />
+                </div>
+                <div>
+                  <Label htmlFor="c-subject">{f.subjectLabel}</Label>
+                  <input id="c-subject" name="subject" maxLength={LIMITS.subject} placeholder={f.placeholders.subject} className={field} style={fieldStyle} />
+                </div>
+                <div>
+                  <Label htmlFor="c-phone">{f.phoneLabel}</Label>
+                  <input id="c-phone" name="phone" type="tel" inputMode="tel" maxLength={LIMITS.phone} autoComplete="tel" placeholder="+1 555 000 0000" className={field} style={fieldStyle} />
+                </div>
+                <div className="sm:col-span-2">
+                  <Label htmlFor="c-message">{f.messageLabel}</Label>
+                  <textarea id="c-message" name="message" required rows={6} maxLength={LIMITS.message} placeholder={f.placeholders.message} className={`${field} resize-y`} style={fieldStyle} />
+                </div>
+                <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+                  <p role="status" aria-live="polite" className={`text-sm ${status.kind === 'error' ? 'text-accent' : 'text-ink-soft'}`}>
+                    {status.kind === 'ok' || status.kind === 'error' ? status.msg : ''}
+                  </p>
+                  <button
                     type="submit"
-                    size="lg" 
-                    className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 shadow-lg shadow-yellow-500/30"
-                    disabled={rating === 0 || reviewLoading}
+                    disabled={loading}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white shadow-[0_4px_0_0_var(--brand-deep)] transition hover:bg-brand-deep disabled:opacity-60"
                   >
-                    {reviewLoading ? cc.forms.submitting : cc.forms.submitReview}
-                  </Button>
-                </form>
-              ) : (
-                <form className="space-y-6 relative z-10" onSubmit={handleContactSubmit}>
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
-                      {cc.forms.nameLabel}
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 placeholder-gray-500"
-                      placeholder={cc.forms.placeholders.name}
-                    />
+                    {loading ? f.sending : f.sendMessage}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <form onSubmit={submitReview} noValidate className="relative mt-8 grid grid-cols-1 gap-5">
+                <Honeypot />
+                <div>
+                  <Label htmlFor="r-name">{f.nameLabel}</Label>
+                  <input id="r-name" name="reviewName" required maxLength={LIMITS.name} autoComplete="name" placeholder={f.placeholders.name} className={field} style={fieldStyle} />
+                </div>
+                <fieldset>
+                  <legend className="mb-2 block text-sm text-muted">{f.reviewRatingLabel}</legend>
+                  <div className="flex gap-1.5">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => setRating(n)}
+                        aria-label={`${n} star${n > 1 ? 's' : ''}`}
+                        aria-pressed={rating === n}
+                        className={`flex h-10 w-10 items-center justify-center rounded-lg border transition ${
+                          n <= rating ? 'border-accent bg-accent/15 text-accent' : 'border-line-strong text-muted hover:text-ink'
+                        }`}
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                          <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8L12 2.5z" />
+                        </svg>
+                      </button>
+                    ))}
                   </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
-                      {cc.forms.emailLabel}
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 placeholder-gray-500"
-                      placeholder={cc.forms.placeholders.email}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="subject" className="block text-sm font-semibold text-gray-700 mb-2">
-                      {cc.forms.subjectLabel}
-                    </label>
-                    <input
-                      type="text"
-                      id="subject"
-                      name="subject"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 placeholder-gray-500"
-                      placeholder={cc.forms.placeholders.subject}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
-                      {cc.forms.phoneLabel}
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 placeholder-gray-500"
-                      placeholder={`${UK_PHONE_DISPLAY} or ${PK_SALES_PHONE_DISPLAY}`}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
-                      {cc.forms.messageLabel}
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={5}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none text-gray-900 placeholder-gray-500"
-                      placeholder={cc.forms.placeholders.message}
-                    ></textarea>
-                  </div>
-                  {contactError && <p className="text-sm text-red-600">{contactError}</p>}
-                  {contactSuccess && <p className="text-sm text-green-600">{cc.forms.successContact}</p>}
-                  <Button type="submit" size="lg" className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg shadow-blue-500/30" disabled={contactLoading}>
-                    {contactLoading ? cc.forms.sending : cc.forms.sendMessage}
-                  </Button>
-                </form>
-              )}
-            </Card>
-          </motion.div>
+                </fieldset>
+                <div>
+                  <Label htmlFor="r-title">{f.reviewTitleLabel}</Label>
+                  <input id="r-title" name="reviewTitle" maxLength={LIMITS.reviewTitle} placeholder={f.placeholders.reviewTitle} className={field} style={fieldStyle} />
+                </div>
+                <div>
+                  <Label htmlFor="r-body">{f.reviewBodyLabel}</Label>
+                  <textarea id="r-body" name="reviewMessage" required rows={5} maxLength={LIMITS.review} placeholder={f.placeholders.reviewBody} className={`${field} resize-y`} style={fieldStyle} />
+                </div>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <p role="status" aria-live="polite" className={`text-sm ${status.kind === 'error' ? 'text-accent' : 'text-ink-soft'}`}>
+                    {status.kind === 'ok' || status.kind === 'error' ? status.msg : ''}
+                  </p>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="inline-flex items-center justify-center rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white shadow-[0_4px_0_0_var(--brand-deep)] transition hover:bg-brand-deep disabled:opacity-60"
+                  >
+                    {loading ? f.submitting : f.submitReview}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+          </ScrollCard3D>
 
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="space-y-6"
-          >
-            <Card variant="default">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">
-                {cc.infoCard.title}
-              </h3>
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <MailIcon className="text-blue-600" size={24} />
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-1">{cc.infoCard.emailHeading}</h4>
-                    <a
-                      href={cc.infoCard.emailHref}
-                      className="text-blue-600 hover:text-blue-700 transition-colors"
-                    >
+          <ScrollCard3D wrapperClassName="lg:col-span-5" delay={0.12} maxTilt={7} className="rounded-[28px]">
+            <aside className="card-3d-face-night relative flex h-full flex-col divide-y divide-white/15 overflow-hidden rounded-[28px]">
+              {[
+                {
+                  h: cc.infoCard.emailHeading,
+                  body: (
+                    <a href={cc.infoCard.emailHref} className="card-3d-pop font-display text-2xl tracking-tight text-white hover:text-[#a9b9ff]">
                       {cc.infoCard.emailDisplay}
                     </a>
-                  </div>
+                  ),
+                },
+                {
+                  h: cc.infoCard.phoneHeading,
+                  body: (
+                    <div className="card-3d-pop space-y-1 text-white/80">
+                      <a href={`tel:${UK_PHONE_E164}`} className="block hover:text-[#a9b9ff]">{cc.infoCard.ukBranch} · {UK_PHONE_DISPLAY}</a>
+                      <a href={`tel:${PK_SALES_PHONE_E164}`} className="block hover:text-[#a9b9ff]">{cc.infoCard.pkBranch} · {PK_SALES_PHONE_DISPLAY}</a>
+                    </div>
+                  ),
+                },
+                {
+                  h: cc.infoCard.whatsappHeading,
+                  body: (
+                    <div className="card-3d-pop flex flex-wrap gap-2">
+                      <a href={`https://wa.me/${UK_PHONE_WA_DIGITS}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/35 px-4 py-2 text-sm text-white transition hover:border-white hover:bg-white hover:text-[#060b2e]">
+                        {cc.infoCard.ukBranch}
+                      </a>
+                      <a href={`https://wa.me/${PK_SALES_WHATSAPP_DIGITS}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/35 px-4 py-2 text-sm text-white transition hover:border-white hover:bg-white hover:text-[#060b2e]">
+                        {cc.infoCard.pkBranch}
+                      </a>
+                      <p className="w-full text-xs text-white/60">{cc.infoCard.pkWhatsAppNote}</p>
+                    </div>
+                  ),
+                },
+                { h: cc.infoCard.hoursHeading, body: <p className="card-3d-pop text-white/80">{cc.infoCard.hoursLine}</p> },
+              ].map((row) => (
+                <div key={row.h} className="p-6 sm:p-8">
+                  <p className="mb-3 text-sm text-white/60">{row.h}</p>
+                  {row.body}
                 </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <PhoneIcon className="text-purple-600" size={24} />
-                  </div>
-                  <div className="space-y-3">
-                    <div>
-                      <h4 className="text-lg font-semibold text-gray-900 mb-1">{cc.infoCard.phoneHeading}</h4>
-                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">{cc.infoCard.ukBranch}</p>
-                      <a
-                        href={`tel:${UK_PHONE_E164.replace(/\s/g, '')}`}
-                        className="text-blue-600 hover:text-blue-700 transition-colors block"
-                      >
-                        {UK_PHONE_DISPLAY}
-                      </a>
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">{cc.infoCard.pkBranch}</p>
-                      <a
-                        href={`tel:${PK_SALES_PHONE_E164.replace(/\s/g, '')}`}
-                        className="text-blue-600 hover:text-blue-700 transition-colors block"
-                      >
-                        {PK_SALES_PHONE_DISPLAY}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <WhatsAppIcon className="text-green-600" size={24} />
-                  </div>
-                  <div className="space-y-3">
-                    <div>
-                      <h4 className="text-lg font-semibold text-gray-900 mb-1">{cc.infoCard.whatsappHeading}</h4>
-                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">{cc.infoCard.ukBranch}</p>
-                      <a
-                        href={`https://wa.me/${UK_PHONE_WA_DIGITS}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-700 transition-colors block"
-                      >
-                        {UK_PHONE_DISPLAY}
-                      </a>
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">{cc.infoCard.pkBranch}</p>
-                      <a
-                        href={`https://wa.me/${PK_SALES_WHATSAPP_DIGITS}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-700 transition-colors block"
-                      >
-                        {PK_SALES_PHONE_DISPLAY}
-                      </a>
-                      <p className="text-sm text-gray-600 mt-1">
-                        {cc.infoCard.pkWhatsAppNote}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <ClockIcon className="text-green-600" size={24} />
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-1">{cc.infoCard.hoursHeading}</h4>
-                    <p className="text-gray-600">{cc.infoCard.hoursLine}</p>
-                  </div>
+              ))}
+              <div className="p-6 sm:p-8">
+                <p className="mb-3 text-sm text-white/60">{cc.trustpilot.title}</p>
+                <div
+                  className="trustpilot-widget card-3d-pop rounded-xl bg-white p-3"
+                  data-locale="en-US"
+                  data-template-id="56278e9abfbbba0bdcd568bc"
+                  data-businessunit-id="69e0d43879fa28791387d80b"
+                  data-style-height="52px"
+                  data-style-width="100%"
+                  data-theme="light"
+                >
+                  <a href={cc.trustpilot.linkHref} target="_blank" rel="noopener noreferrer" className="text-sm text-[#0e0f12] underline underline-offset-4">
+                    {cc.trustpilot.linkLabel}
+                  </a>
                 </div>
               </div>
-            </Card>
-
-            {/* Trustpilot Review Widget */}
-            <Card variant="default">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                {cc.trustpilot.title}
-              </h3>
-              <p className="text-sm text-gray-600 mb-4">
-                {cc.trustpilot.subtitle}
-              </p>
-              <div className="flex justify-center">
-                <div className="w-full max-w-[520px]">
-                  <div
-                    className="trustpilot-widget"
-                    data-locale="en-US"
-                    data-template-id="56278e9abfbbba0bdcd568bc"
-                    data-businessunit-id="69e0d43879fa28791387d80b"
-                    data-style-height="70px"
-                    data-style-width="100%"
-                  >
-                    <a
-                      href={cc.trustpilot.linkHref}
-                      target="_blank"
-                      rel="noopener"
-                    >
-                      {cc.trustpilot.linkLabel}
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </Card>
-          </motion.div>
+            </aside>
+          </ScrollCard3D>
         </div>
+      </div>
       </div>
     </section>
   );

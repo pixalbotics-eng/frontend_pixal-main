@@ -1,12 +1,14 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
+import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Layout from "@/components/Layout";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ToastProvider } from "@/contexts/ToastContext";
 import ToastContainer from "@/components/ui/Toast";
 import PingKeeper from "@/components/PingKeeper";
+import { themeInitScript } from "@/lib/theme";
 import {
   BRAND_ALTERNATE,
   BRAND_NAME,
@@ -17,6 +19,22 @@ import {
 } from "@/lib/seo";
 
 const FULL_DESCRIPTION = GLOBAL_DESCRIPTION;
+
+const displayFont = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
+});
+const sansFont = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
+const monoFont = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const serifFont = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-instrument",
+  display: "swap",
+  weight: "400",
+  style: ["normal", "italic"],
+});
 
 /** SEO / metadata: cPanel par env se set hota hai (bina rebuild ke). */
 function getSeoEnv() {
@@ -246,31 +264,17 @@ export default function RootLayout({
     ],
   };
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs full context" />
         <link rel="describedby" href="/ai" title="AI assistant overview" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PMBJH9JQ');`,
-          }}
-        />
       </head>
       <body
-        style={
-          {
-            "--font-geist-sans":
-              'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-            "--font-geist-mono":
-              '"SFMono-Regular", Consolas, "Liberation Mono", Menlo, Monaco, monospace',
-          } as CSSProperties
-        }
-        className="antialiased"
+        className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable} ${serifFont.variable} antialiased`}
         suppressHydrationWarning
       >
         <noscript>
@@ -293,7 +297,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </ToastProvider>
         </AuthProvider>
         <Analytics />
-<script data-cfasync="false" src="https://api-staging.convergeit.app/widget/quasars/quasars-solutions/pixalbotics.com/assetsloader.js" defer></script>
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PMBJH9JQ');`}
+        </Script>
+        <Script
+          id="convergeit-widget"
+          src="https://api-staging.convergeit.app/widget/quasars/quasars-solutions/pixalbotics.com/assetsloader.js"
+          strategy="lazyOnload"
+          data-cfasync="false"
+        />
       </body>
     </html>
   );

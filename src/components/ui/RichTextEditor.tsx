@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import 'quill/dist/quill.snow.css';
 import ImageCropModal from './ImageCropModal';
 
-type QuillType = import('quill').default;
+type QuillInstanceType = import('quill').default;
+type QuillConstructor = typeof import('quill').default;
 
 type QuillInstance = {
   root: HTMLElement;
@@ -17,11 +18,11 @@ type QuillInstance = {
 };
 
 type ImageResizorCtor = {
-  Quill: QuillType | null;
-  new (q: QuillType, opts?: object): unknown;
+  Quill: QuillConstructor | null;
+  new (q: QuillInstanceType, opts?: object): unknown;
 };
 
-function registerImageResizor(Quill: QuillType, ImageResizor: ImageResizorCtor) {
+function registerImageResizor(Quill: QuillConstructor, ImageResizor: ImageResizorCtor) {
   ImageResizor.Quill = Quill;
   try {
     Quill.register('modules/imageResizor', ImageResizor);

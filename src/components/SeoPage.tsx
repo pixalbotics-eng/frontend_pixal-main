@@ -1,6 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { BRAND_NAME, SITE_URL } from "@/lib/seo";
+import PageHero from "./PageHero";
+import Stage3D from "./motion/Stage3D";
+import { safeJsonLd } from "@/lib/security";
 
 const SERVICES: Array<{ path: string; name: string }> = [
   { path: "/services/web-development", name: "Web Development" },
@@ -16,6 +18,7 @@ type SeoPageProps = {
   sections: Array<{ heading: string; content: string }>;
   ctaHref?: string;
   ctaText?: string;
+  /** kept for backwards compatibility */
   imageSrc?: string;
   imageAlt?: string;
   /** Path of this service page, e.g. "/services/web-development". Enables schema + related links. */
@@ -24,14 +27,18 @@ type SeoPageProps = {
   serviceSchema?: boolean;
 };
 
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
 export default function SeoPage({
   title,
   intro,
   sections,
   ctaHref = "/contact",
   ctaText = "Request a consultation",
-  imageSrc = "/pixalbotics-logo.png",
-  imageAlt = "software development illustration",
   path,
   serviceSchema = true,
 }: SeoPageProps) {
@@ -69,46 +76,70 @@ export default function SeoPage({
     : null;
 
   return (
-    <section className="w-full bg-white py-16 sm:py-20 lg:py-24">
-      {jsonLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      )}
-      <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <h1 className="mb-6 text-4xl font-bold text-gray-900 sm:text-5xl">{title}</h1>
-        <p className="mb-8 text-lg leading-8 text-gray-700">{intro}</p>
-        <div className="relative mb-10 h-64 w-full overflow-hidden rounded-2xl bg-gray-100 sm:h-80">
-          <Image src={imageSrc} alt={imageAlt} fill className="object-contain p-8" />
-        </div>
-        {sections.map((section) => (
-          <div key={section.heading} className="mb-8">
-            <h2 className="mb-3 text-2xl font-semibold text-gray-900">{section.heading}</h2>
-            <p className="text-lg leading-8 text-gray-700">{section.content}</p>
+    <>
+      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />}
+      <PageHero title={title} description={intro} badge={path ? "Service" : undefined} stageVariant="orbit" />
+
+      <section className="bg-paper py-20 text-ink lg:py-28">
+        <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+          {/* sticky contents */}
+          <aside className="hidden lg:col-span-3 lg:block">
+            <nav aria-label="On this page" className="sticky top-28">
+              <p className="text-sm text-muted">On this page</p>
+              <ol className="mt-4 space-y-2.5 border-l border-line pl-4 text-sm">
+                {sections.map((s) => (
+                  <li key={s.heading}>
+                    <a href={`#${slug(s.heading)}`} className="text-ink-soft transition hover:text-brand">
+                      {s.heading}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <Link href={ctaHref} className="mt-8 inline-flex rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-brand hover:text-white">
+                {ctaText}
+              </Link>
+            </nav>
+          </aside>
+
+          <div className="lg:col-span-8 lg:col-start-5">
+            {sections.map((s, i) => (
+              <Stage3D key={s.heading} tilt={8} depth={60}>
+                <article id={slug(s.heading)} className="scroll-mt-28 border-t border-line-strong py-10 first:border-t-0 first:pt-0">
+                  <div className="flex items-baseline gap-5">
+                    <span className="text-sm text-muted">{String(i + 1).padStart(2, "0")}</span>
+                    <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{s.heading}</h2>
+                  </div>
+                  <p className="mt-5 text-lg leading-8 text-ink-soft sm:pl-10">{s.content}</p>
+                </article>
+              </Stage3D>
+            ))}
+
+            <div className="mt-10 rounded-[28px] bg-brand p-8 text-white shadow-[0_8px_0_0_var(--brand-deep)] sm:p-12">
+              <p className="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Ready to talk about your project?</p>
+              <p className="mt-3 max-w-lg text-white/80">Tell us what you&rsquo;re building. You&rsquo;ll get a clear plan, timeline and estimate.</p>
+              <Link href={ctaHref} className="mt-8 inline-flex rounded-full bg-white px-6 py-3.5 text-sm font-medium text-[#0e0f12] transition hover:bg-[#dfe5ff]">
+                {ctaText}
+              </Link>
+            </div>
+
+            {related.length > 0 && (
+              <nav aria-label="Related services" className="mt-16">
+                <h2 className="text-sm text-muted">Explore our other services</h2>
+                <ul className="mt-4 border-t border-line-strong">
+                  {related.map((s) => (
+                    <li key={s.path} className="border-b border-line-strong">
+                      <Link href={s.path} className="group flex items-center justify-between py-5 font-display text-2xl font-semibold tracking-tight transition hover:text-brand">
+                        {s.name}
+                        <span className="text-muted transition group-hover:translate-x-1 group-hover:text-brand">→</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </div>
-        ))}
-        <Link
-          href={ctaHref}
-          className="inline-flex rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
-        >
-          {ctaText}
-        </Link>
-        {related.length > 0 && (
-          <nav aria-label="Related services" className="mt-14 border-t border-gray-200 pt-8">
-            <h2 className="mb-4 text-xl font-semibold text-gray-900">Explore our other services</h2>
-            <ul className="flex flex-wrap gap-3">
-              {related.map((s) => (
-                <li key={s.path}>
-                  <Link
-                    href={s.path}
-                    className="inline-flex rounded-full border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-blue-500 hover:text-blue-600"
-                  >
-                    {s.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }

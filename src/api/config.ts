@@ -88,6 +88,21 @@ export function getDisplayImageUrl(
   return getAssetUrl(path ?? undefined);
 }
 
+/** Cloudinary delivery URL whose last path segment has no file extension.
+ *  The API currently stores some covers truncated like this and they 404. */
+export function isBrokenCloudinaryUrl(url: string): boolean {
+  if (!/^https:\/\/res\.cloudinary\.com\//.test(url)) return false;
+  const last = url.split('?')[0].split('/').pop() ?? '';
+  return !last.includes('.');
+}
+
+/** Ask Cloudinary for a resized, auto-format/quality version (originals are multi-MB PNGs). */
+export function optimizeImageUrl(url: string, width = 1200): string {
+  if (!url || !/^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\//.test(url)) return url;
+  if (/\/upload\/[^/]*(w_|f_auto|q_auto)/.test(url)) return url;
+  return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,c_limit,w_${width}/`);
+}
+
 /** Get PDF URL from blog (handles pdfUrl, pdf). Returns full URL for viewer or link. */
 export function getPdfUrl(blog: { pdfUrl?: string | null; pdf?: string | null } | undefined | null): string {
   if (!blog) return '';

@@ -18,6 +18,13 @@ export const CORE_KEYWORDS = seoContent.seo.coreKeywords;
 
 export const SERVICE_PAGES = seoContent.seo.servicePages;
 
-export const SEO_BLOG_POSTS = seoContent.seo.seoBlogPosts;
+export interface SeoBlogPostEntry {
+  slug: string;
+  title: string;
+  description: string;
+}
+
+export const SEO_BLOG_POSTS: SeoBlogPostEntry[] =
+  seoContent.seo.seoBlogPosts as SeoBlogPostEntry[];
 
 export const HOME_FAQS = seoContent.seo.homeFaqs;

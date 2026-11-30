@@ -1,367 +1,51 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import Image from 'next/image';
+import React from 'react';
 import siteContent from '@/data/site-content.json';
+import ScrollCard3D from './motion/ScrollCard3D';
 
-const { partnersSection: ps } = siteContent;
+const ps = siteContent.partnersSection;
+const all = ps.partnerSets.flat();
 
 export default function PartnersSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
-  
-  const [currentSet, setCurrentSet] = useState(0);
-  const [isMounted, setIsMounted] = useState(false);
-
-  const allPartners = ps.partnerSets;
-
-  const partners = allPartners[currentSet];
-  const totalSets = allPartners.length;
-
-  // Ensure component is mounted on client
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  // Auto-rotate every 5 seconds (only on client)
-  useEffect(() => {
-    if (!isMounted) return;
-    
-    const interval = setInterval(() => {
-      setCurrentSet((prev) => (prev + 1) % totalSets);
-    }, 5000); // 5 seconds
-
-    return () => clearInterval(interval);
-  }, [totalSets, isMounted]);
-
-  const goToSet = (index: number) => {
-    setCurrentSet(index);
-  };
-
   return (
-    <section className="w-full bg-gradient-to-b from-white via-gray-50 to-white py-16 sm:py-20 lg:py-24 border-b border-gray-200 relative overflow-hidden" ref={ref}>
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(59, 130, 246, 0.15) 1px, transparent 0)',
-          backgroundSize: '40px 40px'
-        }}></div>
-      </div>
-
-      {/* Floating Gradient Orbs */}
-      <motion.div
-        className="absolute top-10 right-10 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"
-        animate={{
-          scale: [1, 1.2, 1],
-          x: [0, 30, 0],
-          y: [0, -30, 0],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
-      <motion.div
-        className="absolute bottom-10 left-10 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl"
-        animate={{
-          scale: [1, 1.3, 1],
-          x: [0, -30, 0],
-          y: [0, 30, 0],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 lg:mb-16"
-        >
-          <div className="inline-block px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 text-blue-700 rounded-full text-sm font-semibold mb-4 border border-blue-200">
-            {ps.badge}
-          </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-            {ps.title}
-          </h2>
-          <p className="text-xl sm:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            {ps.subtitle}
-          </p>
-        </motion.div>
-
-        {/* Modern Ball Grid Layout with Animation */}
-        {isMounted && (
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentSet}
-              initial={{ opacity: 0, x: 100 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -100 }}
-              transition={{ duration: 0.5 }}
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-8 mb-12"
-            >
-              {partners.map((partner, index) => (
-              <motion.div
-                key={`${currentSet}-${partner.name}-${index}`}
-                initial={{ opacity: 0, scale: 0, y: 50, rotate: -180 }}
-                animate={{ 
-                  opacity: 1, 
-                  scale: 1, 
-                  y: 0,
-                  rotate: 0,
-                }}
-                transition={{ 
-                  duration: 0.8, 
-                  delay: partner.delay,
-                  type: 'spring',
-                  stiffness: 200,
-                  damping: 20,
-                }}
-                whileHover={{ 
-                  scale: 1.1, 
-                  y: -10,
-                  rotate: 5,
-                  transition: { type: 'spring', stiffness: 300, damping: 20 },
-                }}
-                className="group relative"
+    <section aria-labelledby="stack-heading" className="section-shell py-3 text-ink">
+      <div className="section-island px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+        <div className="relative mx-auto max-w-[1360px]">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div data-aos="fade-up" data-aos-duration="500">
+              <p className="text-sm text-muted">{ps.badge}</p>
+              <h2
+                id="stack-heading"
+                className="mt-3 max-w-2xl font-display text-[clamp(1.85rem,1.2rem+2.2vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-balance"
               >
-                {/* Glow Effect */}
-                <motion.div
-                  className={`absolute -inset-1 bg-gradient-to-r ${partner.gradient} rounded-full blur-lg opacity-0 group-hover:opacity-30 transition-opacity duration-300 -z-10`}
-                />
-
-                {/* Ball Container with Bouncing Animation */}
-                <motion.div
-                  className={`relative w-full aspect-square rounded-full bg-gradient-to-br ${partner.gradient} p-4 shadow-2xl border-4 border-white overflow-hidden group-hover:shadow-3xl transition-all duration-300`}
-                  animate={{
-                    y: [0, -20, 0],
-                    scale: [1, 1.05, 1],
-                  }}
-                  transition={{
-                    duration: 2 + index * 0.1,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: partner.delay,
-                  }}
-                >
-                  {/* Inner Glow */}
-                  <motion.div
-                    className="absolute inset-0 bg-white/20 rounded-full blur-xl"
-                    animate={{
-                      scale: [1, 1.2, 1],
-                      opacity: [0.3, 0.6, 0.3],
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  />
-
-                  {/* Logo Container */}
-                  <div className="relative w-full h-full flex items-center justify-center">
-                    <motion.div
-                      className="relative w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 bg-white rounded-full p-3 shadow-lg"
-                      animate={{
-                        scale: [1, 1.05, 1],
-                        rotate: [0, 5],
-                      }}
-                      transition={{
-                        duration: 3,
-                        repeat: Infinity,
-                        repeatType: 'reverse' as const,
-                        ease: "easeInOut",
-                        delay: partner.delay,
-                      }}
-                      whileHover={{
-                        scale: 1.15,
-                        rotate: 360,
-                      }}
-                    >
-                      <Image
-                        src={partner.logoUrl}
-                        alt={`${partner.name} logo`}
-                        fill
-                        className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-                        unoptimized
-                        onError={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          target.style.display = 'none';
-                        }}
-                      />
-                    </motion.div>
-
-                    {/* Bouncing Particles */}
-                    {[...Array(3)].map((_, i) => (
-                      <motion.div
-                        key={i}
-                        className="absolute w-2 h-2 bg-white rounded-full opacity-60"
-                        style={{
-                          top: '10%',
-                          left: `${20 + i * 30}%`,
-                        }}
-                        animate={{
-                          y: [0, -40, 0],
-                          opacity: [0.6, 0, 0.6],
-                          scale: [1, 0.5, 1],
-                        }}
-                        transition={{
-                          duration: 2,
-                          repeat: Infinity,
-                          delay: partner.delay + i * 0.2,
-                          ease: "easeOut",
-                        }}
-                      />
-                    ))}
-                  </div>
-
-                  {/* Floating Rings */}
-                  <motion.div
-                    className="absolute inset-0 border-2 border-white/30 rounded-full"
-                    animate={{
-                      scale: [1, 1.2, 1],
-                      opacity: [0.3, 0, 0.3],
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                      delay: partner.delay,
-                    }}
-                  />
-                </motion.div>
-
-                {/* Company Name & Description */}
-                <motion.div
-                  className="mt-4 text-center"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: partner.delay + 0.3 }}
-                >
-                  <h4 className="font-bold text-gray-900 mb-1 text-sm sm:text-base group-hover:text-blue-600 transition-colors">
-                    {partner.name}
-                  </h4>
-                  <p className="text-xs text-gray-500 group-hover:text-gray-700 transition-colors">
-                    {partner.description}
-                  </p>
-                </motion.div>
-
-                {/* Connecting Lines (on hover) */}
-                <motion.div
-                  className="absolute -top-2 -right-2 w-4 h-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
-                  animate={{
-                    scale: [1, 1.3, 1],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                />
-              </motion.div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        )}
-        
-        {/* Fallback for SSR */}
-        {!isMounted && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-8 mb-12">
-            {partners.map((partner) => (
-              <div key={partner.name} className="aspect-square rounded-full bg-gradient-to-br from-gray-200 to-gray-300 animate-pulse" />
-            ))}
+                Built on the stack <span className="accent-serif text-brand">modern brands</span>&nbsp;trust
+              </h2>
+            </div>
+            <p className="max-w-sm text-[15px] leading-relaxed text-ink-soft" data-aos="fade-left" data-aos-duration="500">
+              {ps.subtitle}
+            </p>
           </div>
-        )}
 
-        {/* Pagination Dots */}
-        <motion.div
-          className="flex justify-center items-center gap-3 mt-8"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.8 }}
-        >
-          {allPartners.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => goToSet(index)}
-              className="relative focus:outline-none group"
-              aria-label={`Go to technology set ${index + 1}`}
-            >
-              <motion.div
-                className={`w-3 h-3 rounded-full transition-all ${
-                  index === currentSet
-                    ? 'bg-gradient-to-r from-blue-500 to-purple-500 scale-125'
-                    : 'bg-gray-300 hover:bg-gray-400'
-                }`}
-                whileHover={{ scale: 1.2 }}
-                whileTap={{ scale: 0.9 }}
-                animate={
-                  index === currentSet
-                    ? {
-                        scale: [1.25, 1.4, 1.25],
-                        boxShadow: [
-                          '0 0 0 0 rgba(59, 130, 246, 0.4)',
-                          '0 0 0 8px rgba(59, 130, 246, 0)',
-                          '0 0 0 0 rgba(59, 130, 246, 0)',
-                        ],
-                      }
-                    : {}
-                }
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-              {/* Active indicator pulse */}
-              {index === currentSet && (
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full opacity-50"
-                  animate={{
-                    scale: [1, 1.5, 1],
-                    opacity: [0.5, 0, 0.5],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                />
-              )}
-            </button>
-          ))}
-        </motion.div>
-
-        {/* Auto-rotate indicator */}
-        <motion.div
-          className="mt-4 text-center"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-        >
-          <p className="text-xs text-gray-400 flex items-center justify-center gap-2">
-            <motion.span
-              className="w-2 h-2 bg-blue-500 rounded-full"
-              animate={{
-                opacity: [1, 0.3, 1],
-              }}
-              transition={{
-                duration: 1,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-            
-          </p>
-        </motion.div>
+          <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {all.map((p, i) => (
+              <ScrollCard3D key={p.name} as="li" fill delay={(i % 6) * 0.03} maxTilt={12} className="rounded-2xl">
+                <div className="card-3d-face group flex h-full min-h-[8.5rem] flex-col items-center justify-center gap-3 rounded-2xl px-3 text-center transition-colors hover:bg-brand">
+                  <span className="card-3d-pop flex h-11 w-11 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/5 transition duration-300 group-hover:-translate-y-1 group-hover:scale-110">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.logoUrl} alt="" width={22} height={22} loading="lazy" className="h-[22px] w-[22px] object-contain" />
+                  </span>
+                  <span className="card-3d-pop font-display text-[15px] font-semibold tracking-tight transition-colors group-hover:text-white">
+                    {p.name}
+                  </span>
+                  <span className="card-3d-pop pointer-events-none text-[11px] leading-tight text-white/0 transition group-hover:text-white/85">
+                    {p.description}
+                  </span>
+                </div>
+              </ScrollCard3D>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

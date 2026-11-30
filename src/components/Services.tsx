@@ -1,204 +1,157 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import Button from './ui/Button';
+import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import siteContent from '@/data/site-content.json';
 import { getContentIcon } from '@/data/icon-registry';
+import { TextLink } from './ui/Section';
+import ScrollCard3D from './motion/ScrollCard3D';
+
+const PlayCanvasAmbient = dynamic(() => import('./three/PlayCanvasAmbient'), { ssr: false });
 
 const sv = siteContent.servicesSection;
 
+const OFFERS = [
+  {
+    title: 'SaaS & web platforms',
+    href: '/services/web-development',
+    from: 'SaaS Products',
+    gets: ['Multi-tenant SaaS & dashboards', 'Next.js / React front ends', 'Node.js & NestJS APIs', 'Subscriptions & Stripe billing'],
+    tags: ['Next.js', 'Node.js', 'PostgreSQL'],
+  },
+  {
+    title: 'AI software & automation',
+    href: '/services/ai-solutions',
+    from: 'AI Modern Solutions',
+    gets: ['AI agents & chatbots', 'Document & data automation', 'LLM features inside your product', 'n8n / Zapier workflows'],
+    tags: ['OpenAI', 'Python', 'n8n'],
+  },
+  {
+    title: 'Mobile apps',
+    href: '/services/mobile-app-development',
+    from: 'Mobile App Development',
+    gets: ['iOS & Android from one codebase', 'Offline-ready, push notifications', 'App Store & Play Store launch', 'Analytics & crash reporting'],
+    tags: ['React Native', 'Flutter', 'Firebase'],
+  },
+  {
+    title: 'CRM & GoHighLevel',
+    href: '/services/crm-gohighlevel',
+    from: 'CRMs & GoHighLevel',
+    gets: ['GoHighLevel setup & snapshots', 'Pipelines, funnels & calendars', 'SMS, email & AI follow-ups', 'Custom CRM integrations'],
+    tags: ['GoHighLevel', 'Zapier', 'Twilio'],
+  },
+  {
+    title: 'E-commerce, marketing & design',
+    href: '/services/digital-marketing',
+    from: 'Digital Marketing & Design',
+    gets: ['Shopify & custom stores', 'UI/UX and brand design', 'SEO & content that ranks', 'Paid ads & conversion tracking'],
+    tags: ['Shopify', 'Figma', 'SEO'],
+  },
+];
+
+const byTitle = Object.fromEntries(sv.cards.map((c) => [c.title, c]));
+
 export default function Services() {
-  const services = sv.cards.map((c) => ({
-    Icon: getContentIcon(c.icon),
-    title: c.title,
-    description: c.description,
-    gradient: c.gradient,
-    iconBg: c.iconBg,
-    hoverGradient: c.hoverGradient,
-  }));
-
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
   return (
-    <section className="w-full bg-gradient-to-b from-white via-gray-50 to-white py-16 sm:py-20 lg:py-24 border-b border-gray-200 relative overflow-hidden" ref={ref}>
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(59, 130, 246, 0.15) 1px, transparent 0)',
-          backgroundSize: '40px 40px'
-        }}></div>
-      </div>
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 lg:mb-16"
-        >
-          <div className="inline-block px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 text-blue-700 rounded-full text-sm font-semibold mb-4 border border-blue-200">
-            {sv.headerBadge}
-          </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-            {sv.title}
-          </h2>
-          <p className="text-xl sm:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            {sv.subtitle}
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {services.map((service, index) => {
-            const Icon = service.Icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ y: -12, scale: 1.02 }}
-                className="group relative"
+    <section aria-labelledby="services-heading" className="section-shell py-3 text-ink">
+      <div className="section-island relative overflow-hidden px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="relative mx-auto max-w-[1360px]">
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7" data-aos="fade-up" data-aos-duration="500">
+              <p className="mb-5 text-sm text-muted">{sv.headerBadge}</p>
+              <h2
+                id="services-heading"
+                className="font-display text-[clamp(2.2rem,1.4rem+3vw,4.2rem)] font-semibold leading-[1] tracking-[-0.04em] text-balance"
               >
-                {/* Glow Effect on Hover */}
-                <motion.div
-                  className={`absolute -inset-0.5 bg-gradient-to-r ${service.gradient} rounded-3xl blur opacity-0 group-hover:opacity-20 transition-opacity duration-300 -z-10`}
-                />
-                
-                {/* Main Card */}
-                <div className="relative bg-white rounded-3xl p-8 border border-gray-200 hover:border-transparent transition-all shadow-lg hover:shadow-2xl overflow-hidden h-full flex flex-col backdrop-blur-sm">
-                  {/* Animated Background Gradient */}
-                  <motion.div
-                    className={`absolute inset-0 bg-gradient-to-br ${service.hoverGradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0`}
-                  />
-                  
-                  {/* Content */}
-                  <div className="relative z-10 flex flex-col h-full">
-                    {/* Icon with Gradient Background */}
-                    <motion.div
-                      className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.iconBg} flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 relative`}
-                      whileHover={{ rotate: 5, transition: { type: 'spring', stiffness: 300 } }}
-                    >
-                      <Icon className="text-white relative z-10" size={32} />
-                      <motion.div
-                        className={`absolute inset-0 bg-gradient-to-br ${service.iconBg} rounded-2xl blur-xl opacity-50`}
-                        animate={{
-                          scale: [1, 1.2, 1],
-                          opacity: [0.5, 0.8, 0.5],
-                        }}
-                        transition={{
-                          duration: 2,
-                          repeat: Infinity,
-                        }}
-                      />
-                    </motion.div>
-
-                    {/* Title */}
-                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 leading-tight group-hover:text-blue-600 transition-colors">
-                      {service.title}
-                    </h3>
-                    
-                    {/* Description */}
-                    <p className="text-gray-600 leading-relaxed mb-6 flex-grow text-sm sm:text-base">
-                      {service.description}
-                    </p>
-                    
-                    {/* Button */}
-                    {/* <Button 
-                      size="sm" 
-                      variant="outline" 
-                      className="w-full group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 group-hover:text-white group-hover:border-transparent transition-all"
-                    >
-                      <span>Explore</span>
-                      <motion.span
-                        className="ml-1 inline-flex items-center"
-                        animate={{ x: [0, 4, 0] }}
-                        transition={{ duration: 1.5, repeat: Infinity }}
-                      >
-                        →
-                      </motion.span>
-                    </Button> */}
-                  </div>
-
-                  {/* Decorative Corner Element */}
-                  <div className={`absolute top-0 right-0 w-20 h-20 bg-gradient-to-br ${service.iconBg} opacity-5 rounded-bl-full`}></div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Summary Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-16 lg:mt-20"
-        >
-          <div className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-3xl p-8 sm:p-12 lg:p-16 overflow-hidden border border-gray-700">
-            {/* Background Pattern */}
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute inset-0" style={{
-                backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)',
-                backgroundSize: '30px 30px'
-              }}></div>
+                What we <span className="accent-serif text-brand">build</span> for&nbsp;you
+              </h2>
             </div>
-
-            {/* Animated Gradient Orbs */}
-            <motion.div
-              className="absolute top-0 right-0 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl"
-              animate={{
-                scale: [1, 1.2, 1],
-                x: [0, 20, 0],
-                y: [0, -20, 0],
-              }}
-              transition={{
-                duration: 8,
-                repeat: Infinity,
-              }}
-            />
-            <motion.div
-              className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl"
-              animate={{
-                scale: [1, 1.3, 1],
-                x: [0, -20, 0],
-                y: [0, 20, 0],
-              }}
-              transition={{
-                duration: 10,
-                repeat: Infinity,
-              }}
-            />
-
-            <div className="text-center max-w-4xl mx-auto relative z-10">
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-6">
-                {sv.summaryTitle}
-              </h3>
-              <p className="text-lg sm:text-xl text-gray-300 mb-8 leading-relaxed">
-                {sv.summarySubtitle}
-              </p>
-              
-              {/* Technology Stack */}
-              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-                {sv.techBadges.map((tech, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ delay: 0.9 + index * 0.05 }}
-                    whileHover={{ scale: 1.1, y: -3 }}
-                    className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 text-sm sm:text-base font-semibold text-white hover:bg-white/20 hover:border-white/40 transition-all shadow-lg"
-                  >
-                    {tech}
-                  </motion.div>
-                ))}
-              </div>
+            <div className="flex flex-col items-start gap-5 lg:col-span-5" data-aos="fade-left" data-aos-duration="500">
+              <p className="max-w-md text-[17px] leading-relaxed text-ink-soft">{sv.subtitle}</p>
+              <TextLink href="/services">All services</TextLink>
             </div>
           </div>
-        </motion.div>
+
+          {/* 3 + 2 layout: no orphan card on md/lg */}
+          <ul className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6">
+            {OFFERS.map((o, i) => {
+              const card = byTitle[o.from] ?? byTitle[o.from.replace('GoHighLevel', 'Gohighlevel')];
+              const Icon = getContentIcon(card?.icon ?? 'RocketIcon');
+              const featured = i === 0;
+              const topRow = i < 3;
+              return (
+                <ScrollCard3D
+                  key={o.title}
+                  as="li"
+                  fill
+                  delay={(i % 3) * 0.05}
+                  maxTilt={featured ? 6 : 10}
+                  wrapperClassName={
+                    topRow
+                      ? 'xl:col-span-2'
+                      : i === 3
+                        ? 'xl:col-span-3 xl:col-start-1'
+                        : 'xl:col-span-3'
+                  }
+                  className="rounded-[24px]"
+                >
+                  <Link
+                    href={o.href}
+                    className={`group relative flex h-full flex-col overflow-hidden rounded-[24px] p-7 sm:p-8 ${
+                      featured ? 'card-3d-face-night' : 'card-3d-face'
+                    } h-full`}
+                  >
+                    {featured && <PlayCanvasAmbient intensity="soft" className="opacity-50" />}
+                    {featured && <div className="absolute inset-0 bg-gradient-to-br from-[#060b2e]/90 to-[#060b2e]/70" />}
+                    <div className="relative z-10 flex h-full flex-col">
+                      <div className="card-3d-pop flex items-start justify-between">
+                        <span
+                          className={`flex h-12 w-12 items-center justify-center rounded-2xl transition group-hover:scale-105 ${
+                            featured ? 'bg-brand text-white' : 'bg-brand-soft text-brand group-hover:bg-brand group-hover:text-white'
+                          }`}
+                        >
+                          <Icon size={22} />
+                        </span>
+                        <span className={`text-sm ${featured ? 'text-white/45' : 'text-muted'}`}>
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                      </div>
+                      <h3 className="card-3d-pop mt-7 font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.03em]">
+                        {o.title}
+                      </h3>
+                      <p className={`card-3d-pop mt-3 text-[15px] leading-relaxed ${featured ? 'text-white/65' : 'text-ink-soft'}`}>
+                        {card?.description}
+                      </p>
+                      <ul
+                        className={`card-3d-pop mt-5 space-y-2 border-t pt-5 text-[14px] ${
+                          featured ? 'border-white/10 text-white/85' : 'border-line text-ink'
+                        }`}
+                      >
+                        {o.gets.slice(0, featured ? 4 : 3).map((g) => (
+                          <li key={g} className="flex items-start gap-2.5">
+                            <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${featured ? 'bg-[#8fa5ff]' : 'bg-brand'}`} />
+                            {g}
+                          </li>
+                        ))}
+                      </ul>
+                      <span
+                        className={`card-3d-pop mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold ${
+                          featured ? 'text-white' : 'text-brand'
+                        }`}
+                      >
+                        Learn more
+                        <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                          →
+                        </span>
+                      </span>
+                    </div>
+                  </Link>
+                </ScrollCard3D>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );

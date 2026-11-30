@@ -1,203 +1,133 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { images } from '@/images';
-import Button from './ui/Button';
-import { ArrowRightIcon, BookIcon, RocketIcon, SparklesIcon } from './ui/Icons';
-import EmptyState from './ui/EmptyState';
 import { blogsApi, type Blog } from '@/api';
 import { getDisplayImageUrl } from '@/api/config';
-import { useRefetchOnWindowFocus } from '@/hooks';
-import ListPagination from './ui/ListPagination';
-import { type PaginationMeta } from '@/lib/pagination';
 import { blogPath } from '@/lib/slug';
+import { SectionIntro, ArrowGlyph } from './ui/Section';
+import ScrollCard3D from './motion/ScrollCard3D';
 
-const GRADIENTS = ['from-blue-500 to-cyan-500', 'from-purple-500 to-pink-500', 'from-indigo-500 to-blue-500'] as const;
-const ICONS = [SparklesIcon, RocketIcon, BookIcon];
-
-const HOME_PAGE_SIZE = 3;
-
-function getBlogImage(blog: Blog, index: number) {
-  const url = getDisplayImageUrl(blog);
-  if (url) return url;
-  const fallbacks = [images.robots.heroMain, images.robots.solution1, images.robots.solution2];
-  return fallbacks[index % fallbacks.length];
-}
+const FALLBACKS = [images.robots.heroMain, images.robots.solution1, images.robots.solution2];
 
 function formatDate(s: string) {
-  try {
-    return new Date(s).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-  } catch {
-    return s;
-  }
+  const d = new Date(s);
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 export default function BlogSection({ initialBlogs = [] }: { initialBlogs?: Blog[] }) {
   const [blogs, setBlogs] = useState<Blog[]>(initialBlogs);
   const [loading, setLoading] = useState(initialBlogs.length === 0);
-  const hasDataRef = useRef(initialBlogs.length > 0);
-  const [page, setPage] = useState(1);
-  const [pagination, setPagination] = useState<PaginationMeta | null>(null);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-
-  const fetchBlogs = useCallback(() => {
-    if (!hasDataRef.current) setLoading(true);
-    blogsApi
-      .getAll({ page, limit: HOME_PAGE_SIZE, sortBy: '-createdAt' })
-      .then((res) => {
-        const list = res.data?.blogs ?? [];
-        if (list.length === 0 && page > 1) {
-          setPage(1);
-          return;
-        }
-        setBlogs(list);
-        setPagination(res.pagination ?? null);
-      })
-      .catch(() => {
-        setBlogs([]);
-        setPagination(null);
-      })
-      .finally(() => setLoading(false));
-  }, [page]);
 
   useEffect(() => {
-    fetchBlogs();
-  }, [fetchBlogs]);
+    if (initialBlogs.length > 0) {
+      setLoading(false);
+      return;
+    }
+    blogsApi
+      .getAll({ page: 1, limit: 3, sortBy: '-createdAt' })
+      .then((res) => setBlogs(res.data?.blogs ?? []))
+      .catch(() => setBlogs([]))
+      .finally(() => setLoading(false));
+  }, [initialBlogs.length]);
 
-  useRefetchOnWindowFocus(fetchBlogs);
+  const [lead, ...rest] = blogs.slice(0, 3);
 
   return (
-    <section className="w-full bg-gradient-to-b from-white via-gray-50 to-white py-16 sm:py-20 lg:py-24 border-b border-gray-200 relative overflow-hidden" ref={ref}>
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(59, 130, 246, 0.15) 1px, transparent 0)',
-          backgroundSize: '40px 40px'
-        }}></div>
-      </div>
+    <section aria-labelledby="blog-heading" className="section-shell py-3 text-ink">
+      <div className="section-island relative overflow-hidden px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="relative mx-auto max-w-[1360px]">
+          <SectionIntro
+            id="blog-heading"
+            label="Journal"
+            title={
+              <>
+                Notes from the <span className="accent-serif text-brand">build floor</span>
+              </>
+            }
+            aside={
+              <Link
+                href="/blogs"
+                className="group inline-flex w-fit items-center gap-2 text-[15px] font-medium underline decoration-line-strong underline-offset-[6px]"
+              >
+                All articles <ArrowGlyph />
+              </Link>
+            }
+          />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 lg:mb-16"
-        >
-          <div className="inline-block px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 text-blue-700 rounded-full text-sm font-semibold mb-4 border border-blue-200">
-            Latest Blog
-          </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-            Insights & Latest Updates
-          </h2>
-          <p className="text-xl sm:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Stay updated with the latest trends, insights, and best practices in AI, technology, and software development
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {loading ? (
-            <div className="col-span-full flex flex-col items-center justify-center py-16 text-gray-500">
-              <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mb-3" />
-              <p>Loading blogs...</p>
+            <div className="mt-16 grid gap-4 lg:grid-cols-12" aria-busy="true">
+              <div className="h-80 animate-pulse rounded-[26px] bg-paper-2/80 lg:col-span-7" />
+              <div className="space-y-4 lg:col-span-5">
+                <div className="h-36 animate-pulse rounded-[22px] bg-paper-2/80" />
+                <div className="h-36 animate-pulse rounded-[22px] bg-paper-2/80" />
+              </div>
             </div>
-          ) : blogs.length === 0 ? (
-            <div className="col-span-full">
-              <EmptyState message="No blogs yet." />
-            </div>
+          ) : !lead ? (
+            <p className="mt-16 text-ink-soft">New articles are on the way.</p>
           ) : (
-            blogs.map((blog, index) => {
-              const gradient = GRADIENTS[index % GRADIENTS.length];
-              const Icon = ICONS[index % ICONS.length];
-              const imageSrc = getBlogImage(blog, index);
-              const plain = blog.content ? blog.content.replace(/<[^>]*>/g, '') : '';
-              const excerpt = plain ? (plain.slice(0, 120) + (plain.length > 120 ? '...' : '')) : 'No excerpt.';
-              return (
-                <motion.div
-                  key={blog._id}
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  whileHover={{ y: -12, scale: 1.02 }}
-                  className="group relative"
-                >
-                  <motion.div
-                    className={`absolute -inset-0.5 bg-gradient-to-r ${gradient} rounded-3xl blur opacity-0 group-hover:opacity-20 transition-opacity duration-300 -z-10`}
-                  />
-                  <div className="relative bg-white rounded-3xl overflow-hidden border border-gray-200 hover:border-transparent transition-all shadow-lg hover:shadow-2xl h-full flex flex-col backdrop-blur-sm">
-                    <div className="relative w-full h-56 overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100">
-                      <motion.div className="relative w-full h-full" whileHover={{ scale: 1.1 }} transition={{ duration: 0.5 }}>
+            <div className="mt-16 grid grid-cols-1 gap-5 lg:grid-cols-12">
+              <ScrollCard3D wrapperClassName="lg:col-span-7" delay={0.05} maxTilt={8} className="rounded-[26px]">
+                <Link href={blogPath(lead)} className="card-3d-face group block overflow-hidden rounded-[26px]">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    {(() => {
+                      const src = getDisplayImageUrl(lead) || FALLBACKS[0];
+                      return (
                         <Image
-                          src={imageSrc}
-                          alt={blog.name}
+                          src={src}
+                          alt={lead.name}
                           fill
-                          className="object-contain p-6 group-hover:scale-110 transition-transform duration-500"
-                          priority={index === 0}
-                          unoptimized={typeof imageSrc === 'string' && imageSrc.startsWith('http')}
+                          sizes="(min-width:1024px) 58vw, 100vw"
+                          className="object-cover transition duration-700 group-hover:scale-[1.05]"
+                          unoptimized={typeof src === 'string' && src.startsWith('http')}
                         />
-                      </motion.div>
-                      <div className="absolute top-4 left-4 z-10">
-                        <div className={`px-3 py-1.5 bg-gradient-to-r ${gradient} rounded-full text-white text-xs font-semibold shadow-lg backdrop-blur-sm flex items-center gap-2`}>
-                          <Icon className="text-white" size={14} />
-                          Blog
-                        </div>
-                      </div>
-                      <motion.div className={`absolute inset-0 bg-gradient-to-t ${gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
-                    </div>
-                    <div className="p-6 flex flex-col flex-grow">
-                      <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 leading-tight group-hover:text-blue-600 transition-colors">
-                        {blog.name}
-                      </h3>
-                      <p className="text-gray-600 mb-4 flex-1 leading-relaxed text-sm sm:text-base">
-                        {excerpt}
-                      </p>
-                      <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                        <span className="text-sm text-gray-500 font-medium">{formatDate(blog.createdAt)}</span>
-                        <Link href={blogPath(blog)}>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 group-hover:text-white group-hover:border-transparent transition-all"
-                          >
-                            <span>Read More<span className="sr-only">: {blog.name}</span></span>
-                            <ArrowRightIcon className="ml-1" size={16} />
-                          </Button>
-                        </Link>
-                      </div>
-                    </div>
-                    <div className={`absolute bottom-0 right-0 w-24 h-24 bg-gradient-to-br ${gradient} opacity-5 rounded-tl-full`}></div>
+                      );
+                    })()}
+                    <span className="card-3d-pop absolute left-5 top-5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#060b2e]">
+                      Latest
+                    </span>
                   </div>
-                </motion.div>
-              );
-            })
+                  <div className="card-3d-pop p-6 sm:p-7">
+                    <p className="text-sm text-muted">{formatDate(lead.createdAt)}</p>
+                    <h3 className="mt-2 font-display text-2xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-brand sm:text-3xl">
+                      {lead.name}
+                    </h3>
+                  </div>
+                </Link>
+              </ScrollCard3D>
+
+              <ul className="flex flex-col gap-4 lg:col-span-5">
+                {rest.map((b, i) => {
+                  const src = getDisplayImageUrl(b) || FALLBACKS[(i + 1) % FALLBACKS.length];
+                  return (
+                    <ScrollCard3D key={b._id} as="li" delay={0.1 + i * 0.08} maxTilt={9} className="rounded-[22px]">
+                      <Link href={blogPath(b)} className="card-3d-face group grid grid-cols-[1fr_110px] gap-4 overflow-hidden rounded-[22px] p-4">
+                        <div className="card-3d-pop">
+                          <p className="text-sm text-muted">{formatDate(b.createdAt)}</p>
+                          <h3 className="mt-2 font-display text-lg font-semibold leading-snug tracking-tight transition-colors group-hover:text-brand sm:text-xl">
+                            {b.name}
+                          </h3>
+                        </div>
+                        <div className="card-3d-pop relative aspect-square overflow-hidden rounded-xl border border-line">
+                          <Image
+                            src={src}
+                            alt=""
+                            fill
+                            sizes="110px"
+                            className="object-cover transition duration-500 group-hover:scale-105"
+                            unoptimized={typeof src === 'string' && src.startsWith('http')}
+                          />
+                        </div>
+                      </Link>
+                    </ScrollCard3D>
+                  );
+                })}
+              </ul>
+            </div>
           )}
         </div>
-
-        <ListPagination
-          meta={pagination}
-          onPageChange={setPage}
-          isLoading={loading}
-        />
-
-        {/* View All Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-center mt-12 lg:mt-16"
-        >
-          <Link href="/blogs">
-            <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg shadow-blue-500/30">
-              <span>View All Blog Posts</span>
-              <ArrowRightIcon className="ml-2" size={20} />
-            </Button>
-          </Link>
-        </motion.div>
       </div>
     </section>
   );

@@ -3,25 +3,14 @@
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import PageHero from '@/components/PageHero';
-import { useInView } from 'framer-motion';
 import { images } from '@/images';
 import ProjectFlipCard, { projectDescriptionPreview } from '@/components/ProjectFlipCard';
-import { RocketIcon, SparklesIcon, ZapIcon } from '@/components/ui/Icons';
 import { projectsApi, type Project, getProjectDisplayImage } from '@/api';
 import EmptyState from '@/components/ui/EmptyState';
 import ListPagination from '@/components/ui/ListPagination';
 import { useRefetchOnWindowFocus } from '@/hooks';
 import { type PaginationMeta } from '@/lib/pagination';
-
-const GRADIENTS = [
-  'from-blue-500 to-cyan-500',
-  'from-purple-500 to-pink-500',
-  'from-indigo-500 to-blue-500',
-  'from-green-500 to-emerald-500',
-  'from-orange-500 to-red-500',
-  'from-violet-500 to-purple-500',
-] as const;
-const ICONS = [RocketIcon, SparklesIcon, ZapIcon];
+import { SectionIntro } from '@/components/ui/Section';
 
 const PAGE_SIZE = 9;
 
@@ -49,7 +38,6 @@ function ProjectsPageInner() {
   const [loading, setLoading] = useState(true);
   const [pagination, setPagination] = useState<PaginationMeta | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: '-100px' });
   const skipScrollRef = useRef(true);
 
   const setPage = useCallback(
@@ -61,7 +49,7 @@ function ProjectsPageInner() {
       const q = params.toString();
       router.push(q ? `${pathname}?${q}` : pathname, { scroll: false });
     },
-    [pathname, router, searchParams]
+    [pathname, router, searchParams],
   );
 
   const fetchProjects = useCallback(() => {
@@ -105,57 +93,49 @@ function ProjectsPageInner() {
         description="Explore our portfolio of cutting-edge solutions that drive business growth and technological excellence"
         badge="Portfolio"
         topic="backend"
+        stageVariant="core"
       />
-      <section
-        ref={sectionRef}
-        className="relative w-full overflow-hidden bg-gradient-to-b from-gray-50 via-white to-gray-50 py-16 sm:py-20 lg:py-24"
-      >
-        <div className="absolute inset-0 opacity-5">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at 2px 2px, rgba(59, 130, 246, 0.15) 1px, transparent 0)',
-              backgroundSize: '40px 40px',
-            }}
-          />
-        </div>
 
-        <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+      <section ref={sectionRef} className="relative overflow-hidden bg-paper py-20 text-ink lg:py-28">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-night/[0.04] to-transparent"
+        />
+        <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+          <SectionIntro
+            label="Selected work"
+            title={
+              <>
+                Products we&apos;ve <span className="accent-serif text-brand">shipped</span>
+              </>
+            }
+            lead="Web apps, mobile products, AI systems and CRM builds — real client work with real outcomes. Hover or tap a card to flip."
+          />
+
           {loading ? (
-            <div className="flex flex-col items-center justify-center py-16 text-gray-500">
-              <div className="mb-3 h-12 w-12 animate-spin rounded-full border-4 border-blue-200 border-t-blue-600" />
+            <div className="mt-16 flex flex-col items-center justify-center py-16 text-muted">
+              <div className="mb-3 h-10 w-10 animate-spin rounded-full border-2 border-line border-t-brand" />
               <p>Loading projects...</p>
             </div>
           ) : projects.length === 0 ? (
-            <EmptyState message="No projects yet." />
+            <div className="mt-16">
+              <EmptyState message="No projects yet." />
+            </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-                {projects.map((project, index) => {
-                  const gradient = GRADIENTS[index % GRADIENTS.length];
-                  const Icon = ICONS[index % ICONS.length];
-                  const imageSrc = getProjectImage(project, index);
-                  return (
-                    <ProjectFlipCard
-                      key={project._id}
-                      project={project}
-                      imageSrc={imageSrc}
-                      index={index}
-                      isInView={isInView}
-                      gradient={gradient}
-                      Icon={Icon}
-                      descriptionPreview={projectDescriptionPreview(project.description)}
-                      imagePriority={index < 3}
-                    />
-                  );
-                })}
+              <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                {projects.map((project, index) => (
+                  <ProjectFlipCard
+                    key={project._id}
+                    project={project}
+                    imageSrc={getProjectImage(project, index)}
+                    index={index}
+                    descriptionPreview={projectDescriptionPreview(project.description)}
+                    imagePriority={index < 3}
+                  />
+                ))}
               </div>
-              <ListPagination
-                meta={pagination}
-                onPageChange={setPage}
-                isLoading={loading}
-              />
+              <ListPagination meta={pagination} onPageChange={setPage} isLoading={loading} />
             </>
           )}
         </div>
@@ -172,10 +152,11 @@ function ProjectsPageFallback() {
         description="Explore our portfolio of cutting-edge solutions that drive business growth and technological excellence"
         badge="Portfolio"
         topic="backend"
+        stageVariant="core"
       />
-      <section className="w-full py-16 sm:py-20">
-        <div className="container mx-auto flex flex-col items-center justify-center px-4 py-16 text-gray-500">
-          <div className="mb-3 h-12 w-12 animate-spin rounded-full border-4 border-blue-200 border-t-blue-600" />
+      <section className="bg-paper py-20">
+        <div className="mx-auto flex max-w-[1360px] flex-col items-center justify-center px-5 py-16 text-muted">
+          <div className="mb-3 h-10 w-10 animate-spin rounded-full border-2 border-line border-t-brand" />
           <p>Loading projects...</p>
         </div>
       </section>

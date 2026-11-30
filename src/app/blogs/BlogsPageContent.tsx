@@ -3,13 +3,9 @@
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import PageHero from '@/components/PageHero';
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { images } from '@/images';
-import Button from '@/components/ui/Button';
-import { ArrowRightIcon, BookIcon, RocketIcon, SparklesIcon } from '@/components/ui/Icons';
 import { blogsApi, type Blog } from '@/api';
 import { getDisplayImageUrl } from '@/api/config';
 import EmptyState from '@/components/ui/EmptyState';
@@ -18,16 +14,8 @@ import { useRefetchOnWindowFocus } from '@/hooks';
 import { SEO_BLOG_POSTS } from '@/lib/seo';
 import { type PaginationMeta } from '@/lib/pagination';
 import { blogPath } from '@/lib/slug';
-
-const GRADIENTS = [
-  'from-blue-500 to-cyan-500',
-  'from-purple-500 to-pink-500',
-  'from-indigo-500 to-blue-500',
-  'from-green-500 to-emerald-500',
-  'from-orange-500 to-red-500',
-  'from-violet-500 to-purple-500',
-] as const;
-const ICONS = [SparklesIcon, RocketIcon, BookIcon];
+import { SectionIntro, ArrowGlyph } from '@/components/ui/Section';
+import Card3D from '@/components/motion/Card3D';
 
 const PAGE_SIZE = 9;
 
@@ -63,7 +51,6 @@ function BlogsPageInner() {
   const [loading, setLoading] = useState(true);
   const [pagination, setPagination] = useState<PaginationMeta | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: '-100px' });
   const skipScrollRef = useRef(true);
 
   const setPage = useCallback(
@@ -75,7 +62,7 @@ function BlogsPageInner() {
       const q = params.toString();
       router.push(q ? `${pathname}?${q}` : pathname, { scroll: false });
     },
-    [pathname, router, searchParams]
+    [pathname, router, searchParams],
   );
 
   const fetchBlogs = useCallback(() => {
@@ -112,6 +99,8 @@ function BlogsPageInner() {
     sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [pageFromUrl]);
 
+  const [featured, ...rest] = blogs;
+
   return (
     <>
       <PageHero
@@ -119,130 +108,142 @@ function BlogsPageInner() {
         description="Stay updated with the latest trends, insights, and best practices in AI, technology, and software development"
         badge="Latest Updates"
         topic="frontend"
+        stageVariant="orbit"
       />
-      <section
-        ref={sectionRef}
-        className="relative w-full overflow-hidden bg-gradient-to-b from-white via-gray-50 to-white py-16 sm:py-20 lg:py-24"
-      >
-        <div className="absolute inset-0 opacity-5">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at 2px 2px, rgba(59, 130, 246, 0.15) 1px, transparent 0)',
-              backgroundSize: '40px 40px',
-            }}
-          />
-        </div>
 
-        <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <h2 className="mb-4 text-2xl font-bold text-gray-900 sm:text-3xl">Featured SEO Guides</h2>
-            <div className="grid gap-4 md:grid-cols-3">
-              {SEO_BLOG_POSTS.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/blogs/${post.slug}`}
-                  className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-blue-500 hover:shadow-md"
-                >
-                  <h3 className="mb-2 text-lg font-semibold text-gray-900">{post.title}</h3>
-                  <p className="text-sm text-gray-600">{post.description}</p>
-                </Link>
-              ))}
+      {/* SEO guides band */}
+      <section className="border-b border-line bg-surface py-16 text-ink lg:py-20">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-aos="fade-up">
+            <div>
+              <p className="text-sm text-muted">Featured guides</p>
+              <h2 className="mt-2 font-display text-[clamp(1.75rem,1.2rem+1.8vw,2.75rem)] font-semibold tracking-[-0.03em]">
+                SEO & growth <span className="accent-serif text-brand">playbooks</span>
+              </h2>
             </div>
           </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {SEO_BLOG_POSTS.map((post, i) => (
+              <Link
+                key={post.slug}
+                href={`/blogs/${post.slug}`}
+                data-aos="fade-up"
+                data-aos-delay={i * 80}
+                className="group rounded-[24px] border border-line bg-paper p-6 transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_24px_40px_-28px_rgba(29,69,245,0.4)]"
+              >
+                <span className="font-display text-sm text-muted">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-3 font-display text-lg font-semibold tracking-tight transition group-hover:text-brand">
+                  {post.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{post.description}</p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand">
+                  Read <ArrowGlyph />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section ref={sectionRef} className="relative overflow-hidden bg-paper py-20 text-ink lg:py-28">
+        <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+          <SectionIntro
+            label="All articles"
+            title={
+              <>
+                Notes from the <span className="accent-serif text-brand">build floor</span>
+              </>
+            }
+            lead="Practical writing on software, AI automation, CRM and growth — written by the people shipping the work."
+          />
+
           {loading ? (
-            <div className="flex flex-col items-center justify-center py-16 text-gray-500">
-              <div className="mb-3 h-12 w-12 animate-spin rounded-full border-4 border-blue-200 border-t-blue-600" />
+            <div className="mt-16 flex flex-col items-center justify-center py-16 text-muted">
+              <div className="mb-3 h-10 w-10 animate-spin rounded-full border-2 border-line border-t-brand" />
               <p>Loading blogs...</p>
             </div>
           ) : blogs.length === 0 ? (
-            <EmptyState message="No blogs yet." />
+            <div className="mt-16">
+              <EmptyState message="No blogs yet." />
+            </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-                {blogs.map((blog, index) => {
-                  const gradient = GRADIENTS[index % GRADIENTS.length];
-                  const Icon = ICONS[index % ICONS.length];
-                  const imageSrc = getBlogImage(blog, index);
-                  const plain = blog.content ? blog.content.replace(/<[^>]*>/g, '') : '';
-                  const excerpt = plain
-                    ? plain.slice(0, 120) + (plain.length > 120 ? '...' : '')
-                    : 'No excerpt.';
-                  return (
-                    <motion.div
-                      key={blog._id}
-                      initial={{ opacity: 0, y: 50 }}
-                      animate={isInView ? { opacity: 1, y: 0 } : {}}
-                      transition={{ duration: 0.6, delay: index * 0.1 }}
-                      whileHover={{ y: -12, scale: 1.02 }}
-                      className="group relative"
-                    >
-                      <motion.div
-                        className={`absolute -inset-0.5 -z-10 rounded-3xl bg-gradient-to-r ${gradient} blur opacity-0 transition-opacity duration-300 group-hover:opacity-20`}
-                      />
-                      <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-lg backdrop-blur-sm transition-all hover:border-transparent hover:shadow-2xl">
-                        <div className="relative h-56 w-full overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100">
-                          <motion.div
-                            className="relative h-full w-full"
-                            whileHover={{ scale: 1.1 }}
-                            transition={{ duration: 0.5 }}
-                          >
-                            <Image
-                              src={imageSrc}
-                              alt={blog.name}
-                              fill
-                              className="object-contain p-6 transition-transform duration-500 group-hover:scale-110"
-                              priority={index === 0}
-                              unoptimized={typeof imageSrc === 'string' && imageSrc.startsWith('http')}
-                            />
-                          </motion.div>
-                          <div className="absolute left-4 top-4 z-10">
-                            <div
-                              className={`flex items-center gap-2 rounded-full bg-gradient-to-r ${gradient} px-3 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur-sm`}
-                            >
-                              <Icon className="text-white" size={14} />
-                              Blog
-                            </div>
-                          </div>
-                          <motion.div
-                            className={`absolute inset-0 bg-gradient-to-t ${gradient} opacity-0 transition-opacity duration-300 group-hover:opacity-10`}
-                          />
-                        </div>
-                        <div className="flex flex-grow flex-col p-6">
-                          <h3 className="mb-3 text-xl font-bold leading-tight text-gray-900 transition-colors group-hover:text-blue-600 sm:text-2xl">
-                            {blog.name}
-                          </h3>
-                          <p className="mb-4 flex-grow text-sm leading-relaxed text-gray-600 sm:text-base">
-                            {excerpt}
-                          </p>
-                          <div className="flex items-center justify-between border-t border-gray-100 pt-4">
-                            <span className="text-xs text-gray-500 sm:text-sm">{formatDate(blog.createdAt)}</span>
-                          </div>
-                          <div className="pt-4">
-                            <Link href={blogPath(blog)}>
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                className="w-full transition-all group-hover:border-transparent group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 group-hover:text-white"
-                              >
-                                <span>Read More<span className="sr-only">: {blog.name}</span></span>
-                                <ArrowRightIcon className="ml-1" size={16} />
-                              </Button>
-                            </Link>
-                          </div>
-                        </div>
-                        <div className={`absolute bottom-0 right-0 h-24 w-24 rounded-tl-full bg-gradient-to-br ${gradient} opacity-5`} />
+              {/* Lead feature */}
+              {featured && (
+                <div className="mt-16" data-aos="zoom-in-up">
+                  <Card3D max={6} className="rounded-[28px]">
+                    <Link href={blogPath(featured)} className="group grid overflow-hidden rounded-[28px] border border-line bg-surface lg:grid-cols-12">
+                      <div className="relative aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[360px]">
+                        <Image
+                          src={getBlogImage(featured, 0)}
+                          alt={featured.name}
+                          fill
+                          sizes="(min-width:1024px) 58vw, 100vw"
+                          className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                          priority
+                          unoptimized={typeof getBlogImage(featured, 0) === 'string' && String(getBlogImage(featured, 0)).startsWith('http')}
+                        />
                       </div>
-                    </motion.div>
+                      <div className="flex flex-col justify-center p-8 sm:p-10 lg:col-span-5" style={{ transform: 'translateZ(24px)' }}>
+                        <p className="text-sm text-muted">{formatDate(featured.createdAt)}</p>
+                        <h3 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight transition group-hover:text-brand">
+                          {featured.name}
+                        </h3>
+                        <p className="mt-4 text-ink-soft">
+                          {(featured.content ? featured.content.replace(/<[^>]*>/g, '') : '').slice(0, 160)}
+                          …
+                        </p>
+                        <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium underline decoration-line-strong underline-offset-[6px]">
+                          Read article <ArrowGlyph />
+                        </span>
+                      </div>
+                    </Link>
+                  </Card3D>
+                </div>
+              )}
+
+              <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                {rest.map((blog, index) => {
+                  const imageSrc = getBlogImage(blog, index + 1);
+                  const plain = blog.content ? blog.content.replace(/<[^>]*>/g, '') : '';
+                  const excerpt = plain ? plain.slice(0, 110) + (plain.length > 110 ? '...' : '') : 'No excerpt.';
+                  return (
+                    <div
+                      key={blog._id}
+                      data-aos={index % 3 === 0 ? 'fade-up' : index % 3 === 1 ? 'fade-up' : 'zoom-in'}
+                      data-aos-delay={Math.min((index % 3) * 70, 210)}
+                    >
+                      <Card3D max={7} className="rounded-[26px]">
+                        <article className="flex h-full flex-col overflow-hidden rounded-[26px] border border-line bg-surface">
+                          <Link href={blogPath(blog)} className="group block h-full">
+                            <div className="relative aspect-[16/10] overflow-hidden bg-paper">
+                              <Image
+                                src={imageSrc}
+                                alt={blog.name}
+                                fill
+                                sizes="(max-width:768px) 100vw, (max-width:1024px) 50vw, 33vw"
+                                className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                                unoptimized={typeof imageSrc === 'string' && imageSrc.startsWith('http')}
+                              />
+                            </div>
+                            <div className="flex flex-grow flex-col p-6" style={{ transform: 'translateZ(18px)' }}>
+                              <p className="text-sm text-muted">{formatDate(blog.createdAt)}</p>
+                              <h3 className="mt-2 font-display text-xl font-semibold leading-snug tracking-tight transition group-hover:text-brand sm:text-2xl">
+                                {blog.name}
+                              </h3>
+                              <p className="mt-3 flex-grow text-sm leading-relaxed text-ink-soft">{excerpt}</p>
+                              <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand">
+                                Read more <ArrowGlyph />
+                              </span>
+                            </div>
+                          </Link>
+                        </article>
+                      </Card3D>
+                    </div>
                   );
                 })}
               </div>
-              <ListPagination
-                meta={pagination}
-                onPageChange={setPage}
-                isLoading={loading}
-              />
+              <ListPagination meta={pagination} onPageChange={setPage} isLoading={loading} />
             </>
           )}
         </div>
@@ -259,10 +260,11 @@ function BlogsPageFallback() {
         description="Stay updated with the latest trends, insights, and best practices in AI, technology, and software development"
         badge="Latest Updates"
         topic="frontend"
+        stageVariant="orbit"
       />
-      <section className="w-full py-16 sm:py-20">
-        <div className="container mx-auto flex flex-col items-center justify-center px-4 py-16 text-gray-500">
-          <div className="mb-3 h-12 w-12 animate-spin rounded-full border-4 border-blue-200 border-t-blue-600" />
+      <section className="bg-paper py-20">
+        <div className="mx-auto flex max-w-[1360px] flex-col items-center justify-center px-5 py-16 text-muted">
+          <div className="mb-3 h-10 w-10 animate-spin rounded-full border-2 border-line border-t-brand" />
           <p>Loading blogs...</p>
         </div>
       </section>

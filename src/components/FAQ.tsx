@@ -1,114 +1,112 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { images } from '@/images';
+import { motion } from 'framer-motion';
 import siteContent from '@/data/site-content.json';
 import { HOME_FAQS } from '@/lib/seo';
+import { SectionIntro } from './ui/Section';
+import { useReducedMotionSafe } from './motion/useReducedMotionSafe';
 
 const fs = siteContent.faqSection;
+const ease = [0.16, 1, 0.3, 1] as const;
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
+  const [open, setOpen] = useState<number | null>(0);
+  const reduce = useReducedMotionSafe();
 
   return (
-    <section className="relative w-full overflow-hidden bg-linear-to-b from-slate-50 via-white to-slate-100 py-14 sm:py-18 lg:py-24">
-      <div className="pointer-events-none absolute -left-24 top-8 h-56 w-56 rounded-full bg-blue-200/30 blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 bottom-8 h-56 w-56 rounded-full bg-purple-200/30 blur-3xl" />
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-12 max-w-3xl text-center">
-          <span className="mb-4 inline-flex rounded-full border border-blue-200 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-blue-700 shadow-sm sm:text-sm">
-            {fs.badge}
-          </span>
-          <h2 className="mt-4 bg-linear-to-r from-gray-900 via-blue-800 to-purple-700 bg-clip-text text-3xl font-extrabold text-transparent sm:text-4xl lg:text-5xl">
-            {fs.title}
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg">
-            {fs.subtitle}
-          </p>
-        </div>
+    <section aria-labelledby="faq-heading" className="section-shell py-3 text-ink">
+      <div className="section-island px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="relative mx-auto max-w-[1360px]">
+          <SectionIntro id="faq-heading" label="FAQ" title={fs.title} lead={fs.subtitle} />
 
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="w-full space-y-4 lg:col-span-7">
-            {HOME_FAQS.map((faq, index) => (
-              <div
-                key={index}
-                className={`overflow-hidden rounded-2xl border bg-white shadow-sm transition-all ${
-                  openIndex === index ? "border-blue-300 shadow-md" : "border-gray-200 hover:border-blue-200 hover:shadow-md"
-                }`}
-              >
-                <button
-                  onClick={() => toggleFAQ(index)}
-                  className="flex w-full items-center justify-between gap-3 bg-white p-5 text-left transition hover:bg-slate-50 sm:p-6"
-                  aria-expanded={openIndex === index}
-                >
-                  <span className="pr-4 text-base font-semibold text-gray-900 sm:text-lg">
-                    {faq.question}
-                  </span>
-                  <svg
-                    className={`h-5 w-5 shrink-0 text-blue-600 transition-transform sm:h-6 sm:w-6 ${
-                      openIndex === index ? "rotate-180" : ""
-                    }`}
-                    viewBox="0 0 320 512"
-                    fill="currentColor"
+          <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-12">
+            <ul className="space-y-2.5 lg:col-span-9 lg:col-start-4">
+              {HOME_FAQS.map((f, i) => {
+                const isOpen = open === i;
+                const panelId = `faq-panel-${i}`;
+                return (
+                  <motion.li
+                    key={f.question}
+                    initial={reduce ? false : { opacity: 0, y: 16 }}
+                    whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.35 }}
+                    transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.16), ease }}
                   >
-                    <path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"/>
-                  </svg>
-                </button>
-                {openIndex === index && (
-                  <div className="border-t border-gray-100 px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
-                    <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
-                      {faq.answer}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+                    <div
+                      className={`overflow-hidden rounded-[20px] border px-5 transition-colors duration-300 sm:px-6 ${
+                        isOpen
+                          ? 'border-white/12 bg-[#0a1238] text-white shadow-[0_24px_50px_-28px_rgba(0,0,0,0.65)]'
+                          : 'border-line bg-surface/95 text-ink shadow-[0_16px_40px_-28px_rgba(7,10,18,0.28)]'
+                      }`}
+                    >
+                      <h3>
+                        <button
+                          type="button"
+                          onClick={() => setOpen(isOpen ? null : i)}
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          className="flex min-h-11 w-full items-center justify-between gap-6 py-5 text-left"
+                        >
+                          <span className="flex items-baseline gap-4">
+                            <span className={`font-display text-sm ${isOpen ? 'text-[#8fa5ff]' : 'text-brand'}`}>
+                              {String(i + 1).padStart(2, '0')}
+                            </span>
+                            <span className={`font-display text-lg font-semibold tracking-tight sm:text-xl ${isOpen ? 'text-white' : 'text-ink'}`}>
+                              {f.question}
+                            </span>
+                          </span>
+                          <span
+                            aria-hidden
+                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-transform duration-300 ${
+                              isOpen ? 'rotate-45 border-white bg-white text-[#060b2e]' : 'border-line-strong text-ink-soft'
+                            }`}
+                          >
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                              <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                            </svg>
+                          </span>
+                        </button>
+                      </h3>
+                      <div id={panelId} className={`grid transition-[grid-template-rows] duration-300 ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+                        <div className="overflow-hidden">
+                          <p className={`max-w-3xl pb-5 pl-9 leading-relaxed ${isOpen ? 'text-white/85' : 'text-ink-soft'}`}>
+                            {f.answer}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.li>
+                );
+              })}
+            </ul>
 
-          <div className="w-full lg:col-span-5">
-            <div className="rounded-3xl border border-gray-200 bg-white/90 p-6 shadow-lg backdrop-blur sm:p-7">
-              <div className="mb-5 inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-700">
-                {fs.sideBadge}
+            <motion.div
+              className="lg:col-span-9 lg:col-start-4"
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.4, delay: 0.08, ease }}
+            >
+              <div className="flex flex-col gap-5 rounded-[20px] border border-line bg-gradient-to-br from-brand-soft/90 to-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+                <div>
+                  <p className="font-display text-2xl font-semibold">{fs.sideTitle}</p>
+                  <p className="mt-1 text-sm text-ink-soft">{fs.sideBody}</p>
+                </div>
+                <div className="flex shrink-0 flex-wrap gap-2">
+                  <Link href={fs.contactCta.href} className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-deep">
+                    {fs.contactCta.label}
+                  </Link>
+                  <Link href={fs.bookingCta.href} className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-ink hover:border-ink">
+                    {fs.bookingCta.label}
+                  </Link>
+                </div>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 sm:text-3xl">{fs.sideTitle}</h3>
-              <p className="mt-3 text-sm leading-7 text-gray-600 sm:text-base">
-                {fs.sideBody}
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link
-                  href={fs.contactCta.href}
-                  className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition hover:from-blue-700 hover:to-purple-700"
-                >
-                  {fs.contactCta.label}
-                </Link>
-                <Link
-                  href={fs.bookingCta.href}
-                  className="inline-flex items-center justify-center rounded-xl border-2 border-blue-600 bg-white px-5 py-3 text-center text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
-                >
-                  {fs.bookingCta.label}
-                </Link>
-              </div>
-              <div className="mt-5 grid grid-cols-2 gap-3 text-sm">
-                {fs.sideChipLabels.map((label) => (
-                  <div key={label} className="rounded-xl border border-gray-200 bg-slate-50 px-3 py-2 font-medium text-gray-700">
-                    {label}
-                  </div>
-                ))}
-              </div>
-              <div className="relative mt-6 h-64 overflow-hidden rounded-2xl border border-gray-200 bg-linear-to-br from-slate-50 to-slate-100 sm:h-72">
-                <Image src={images.robots.faq} alt={fs.imageAlt} fill className="object-contain p-4" />
-              </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
     </section>
   );
 }
-

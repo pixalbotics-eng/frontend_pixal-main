@@ -1,68 +1,76 @@
-import seoContent from "@/data/seo-content.json";
-import { SITE_URL } from "@/lib/seo";
+'use client';
+
+import seoContent from '@/data/seo-content.json';
+import { SITE_URL } from '@/lib/seo';
+import { SectionIntro } from './ui/Section';
+import ScrollCard3D from './motion/ScrollCard3D';
 
 const ha = seoContent.homeArticle;
 
 type PillarCard = (typeof ha.pillarCards)[number] & { id?: string };
 
-function pillarCardKey(card: PillarCard, index: number): string {
-  if (typeof card.id === "string" && card.id.length > 0) return card.id;
-  return `pillar-${index}`;
-}
-
-function replaceSiteUrl(text: string) {
-  return text.replace(/\{\{SITE_URL\}\}/g, SITE_URL);
-}
+const keyOf = (card: PillarCard, i: number) => (typeof card.id === 'string' && card.id ? card.id : `pillar-${i}`);
+const withSite = (t: string) => t.replace(/\{\{SITE_URL\}\}/g, SITE_URL);
 
 export default function HomeArticleSection() {
   return (
-    <section className="w-full bg-linear-to-b from-white via-slate-50 to-white py-16 sm:py-20 lg:py-24">
-      <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-6 inline-flex rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold tracking-wide text-blue-700">
-          {ha.badge}
-        </div>
-        <h2 className="mb-6 max-w-4xl bg-linear-to-r from-gray-900 to-gray-700 bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl">
-          {ha.title}
-        </h2>
-        {ha.paragraphs.map((p, i) => (
-          <p key={`intro-${i}`} className="mb-6 max-w-4xl text-lg leading-8 text-gray-700">
-            {p}
-          </p>
-        ))}
+    <section aria-labelledby="article-heading" className="section-shell py-3 text-ink">
+      <div className="section-island px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="mx-auto max-w-[1360px]">
+          <SectionIntro id="article-heading" label={ha.badge} title={ha.title} />
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {ha.pillarCards.map((card, index) => (
-            <div
-              key={pillarCardKey(card as PillarCard, index)}
-              className={`rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg sm:p-8 ${
-                card.colSpanWide ? "md:col-span-2" : ""
-              }`}
-            >
-              <h2 className="mb-4 text-3xl font-semibold text-gray-900">{card.title}</h2>
-              {card.paragraphs.map((para, j) => (
-                <p
-                  key={`${pillarCardKey(card as PillarCard, index)}-p-${j}`}
-                  className={`text-lg leading-8 text-gray-700 ${j < card.paragraphs.length - 1 ? "mb-6" : ""}`}
+          <ScrollCard3D delay={0.05} maxTilt={5} className="mt-14 rounded-[28px]" wrapperClassName="mt-14">
+            <article className="card-3d-face overflow-hidden rounded-[28px] p-7 sm:p-10 lg:p-12">
+              <div className="card-3d-pop mx-auto max-w-3xl space-y-6 text-lg leading-8 text-ink-soft [&>p:first-child]:text-xl [&>p:first-child]:text-ink">
+                {ha.paragraphs.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </article>
+          </ScrollCard3D>
+
+          <details className="group mt-10">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-line-strong bg-surface/80 px-5 py-2.5 text-sm font-medium text-ink transition hover:border-ink [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">Read the full overview</span>
+              <span className="hidden group-open:inline">Show less</span>
+              <span aria-hidden className="transition-transform group-open:rotate-180">
+                ↓
+              </span>
+            </summary>
+
+            <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {ha.pillarCards.map((card, i) => (
+                <ScrollCard3D
+                  key={keyOf(card as PillarCard, i)}
+                  as="article"
+                  delay={0.06 + i * 0.06}
+                  maxTilt={8}
+                  className="rounded-[22px]"
+                  wrapperClassName={card.colSpanWide ? 'md:col-span-2' : ''}
                 >
-                  {para}
-                </p>
+                  <div className="card-3d-face h-full rounded-[22px] p-8 sm:p-10">
+                    <h3 className="card-3d-pop font-display text-2xl font-semibold tracking-tight text-ink">{card.title}</h3>
+                    <div className="card-3d-pop mt-4 space-y-4 leading-7 text-ink-soft">
+                      {card.paragraphs.map((para, j) => (
+                        <p key={j}>{para}</p>
+                      ))}
+                    </div>
+                  </div>
+                </ScrollCard3D>
               ))}
             </div>
-          ))}
-        </div>
 
-        <div className="mt-8 rounded-3xl border border-blue-100 bg-linear-to-br from-blue-50/70 via-white to-purple-50/60 p-6 sm:p-8">
-          <h2 className="mb-4 text-3xl font-semibold text-gray-900">{ha.closing.title}</h2>
-          {ha.closing.paragraphs.map((para, i) => (
-            <p
-              key={`closing-${i}`}
-              className={`text-lg leading-8 text-gray-700 ${
-                i < ha.closing.paragraphs.length - 1 ? "mb-6" : ""
-              }`}
-            >
-              {replaceSiteUrl(para)}
-            </p>
-          ))}
+            <ScrollCard3D delay={0.2} maxTilt={6} className="mt-4 rounded-[22px]" wrapperClassName="mt-4">
+              <div className="card-3d-face rounded-[22px] bg-gradient-to-br from-brand-soft to-surface p-8 sm:p-10">
+                <h3 className="card-3d-pop font-display text-2xl font-semibold tracking-tight text-ink">{ha.closing.title}</h3>
+                <div className="card-3d-pop mt-4 space-y-4 leading-7 text-ink-soft">
+                  {ha.closing.paragraphs.map((para, i) => (
+                    <p key={i}>{withSite(para)}</p>
+                  ))}
+                </div>
+              </div>
+            </ScrollCard3D>
+          </details>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import { api } from './client';
-import { API_ENDPOINTS, getAssetUrl, getDisplayImageUrl } from './config';
+import { API_ENDPOINTS, getAssetUrl, getDisplayImageUrl, isBrokenCloudinaryUrl, optimizeImageUrl } from './config';
 import { normalizeBackendPagination, pickRawPagination } from '@/lib/pagination';
 
 /**
@@ -8,9 +8,10 @@ import { normalizeBackendPagination, pickRawPagination } from '@/lib/pagination'
 export function getProjectDisplayImage(project: Project | undefined | null): string {
   if (!project) return '';
   const cover = getDisplayImageUrl(project);
-  if (cover) return cover;
+  if (cover && !isBrokenCloudinaryUrl(cover)) return optimizeImageUrl(cover);
   const first = project.images?.[0];
-  return first ? getAssetUrl(first) : '';
+  const gallery = first ? getAssetUrl(first) : '';
+  return optimizeImageUrl(gallery || cover);
 }
 
 export interface Project {

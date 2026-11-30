@@ -2,213 +2,115 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import Image from 'next/image';
-import { images } from '@/images';
+import dynamic from 'next/dynamic';
 import siteContent from '@/data/site-content.json';
 import { BRAND_ALTERNATE, BRAND_NAME } from '@/lib/seo';
 import { getContentIcon } from '@/data/icon-registry';
+import CountUp from './motion/CountUp';
+import ScrollCard3D from './motion/ScrollCard3D';
+
+const PlayCanvasAmbient = dynamic(() => import('./three/PlayCanvasAmbient'), { ssr: false });
 
 const ab = siteContent.aboutSection;
+const stats = siteContent.hero.stats;
 
-const ctaBase =
-  'font-medium rounded-lg transition-colors inline-flex items-center justify-center gap-2 font-sans px-8 py-4 text-lg';
-const ctaPrimary =
-  `${ctaBase} bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg shadow-blue-500/30 hover:from-blue-700 hover:to-purple-700`;
-const ctaOutline = `${ctaBase} border-2 border-white/35 text-white hover:bg-white/10`;
+function Intro() {
+  return (
+    <>
+      {ab.introSpans.map((s, i) => {
+        if (s.type === 'strongBrand') {
+          return (
+            <span key={i} className="text-white">
+              {s.brandKey === 'alternate' ? BRAND_ALTERNATE : BRAND_NAME}
+            </span>
+          );
+        }
+        if (s.type === 'mutedPink' || s.type === 'mutedCyan') {
+          return (
+            <span key={i} className="accent-serif text-white">
+              {s.text}
+            </span>
+          );
+        }
+        return <React.Fragment key={i}>{s.text}</React.Fragment>;
+      })}
+    </>
+  );
+}
 
 export default function AboutSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-  const brandLogo = images.heroSection.pixal1;
-  const brandCube = images.heroSection.pixal3;
-
-  const features = ab.features.map((f) => ({
-    icon: getContentIcon(f.icon),
-    title: f.title,
-    description: f.description,
-    color: f.color,
-  }));
-
   return (
-    <section
-      className="relative w-full overflow-hidden border-b border-white/[0.08] py-16 sm:py-20 lg:py-24"
-      ref={ref}
-    >
-      {/* Cosmic background — complements pixal (1) + pixal (3) */}
-      <div
-        className="absolute inset-0 bg-[linear-gradient(180deg,#030014_0%,#0c0520_35%,#0a0a1a_70%,#020410_100%)]"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_70%_20%,rgba(139,92,246,0.22),transparent_55%),radial-gradient(ellipse_70%_50%_at_15%_80%,rgba(236,72,153,0.14),transparent_50%),radial-gradient(ellipse_50%_40%_at_50%_100%,rgba(251,191,36,0.08),transparent_45%)]"
-        aria-hidden
-      />
-      <motion.div
-        className="pointer-events-none absolute -right-20 top-1/4 h-[420px] w-[420px] rounded-full bg-fuchsia-600/15 blur-[120px]"
-        animate={{ opacity: [0.35, 0.55, 0.35], scale: [1, 1.05, 1] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        aria-hidden
-      />
-      <motion.div
-        className="pointer-events-none absolute -left-24 bottom-1/4 h-[380px] w-[380px] rounded-full bg-violet-600/12 blur-[100px]"
-        animate={{ opacity: [0.3, 0.5, 0.3] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.2]"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.45) 1px, transparent 0)',
-          backgroundSize: '48px 48px',
-        }}
-        aria-hidden
-      />
+    <section aria-labelledby="about-heading" className="section-shell space-y-3 pt-3 text-ink">
+      <div className="section-island-night relative isolate min-h-[400px] overflow-hidden px-5 py-20 sm:px-10 lg:px-14 lg:py-28">
+        <PlayCanvasAmbient intensity="bold" className="opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#060b2e]/92 via-[#060b2e]/75 to-[#060b2e]/35" />
 
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-16 grid grid-cols-1 items-center gap-12 lg:mb-20 lg:grid-cols-2 lg:gap-16">
-          {/* Copy */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.75 }}
-            className="space-y-6 text-center lg:text-left"
-          >
-            <div className="inline-block rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-semibold text-sky-200 backdrop-blur-md">
-              {ab.badge}
-            </div>
-
-            <h2 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4" data-aos="fade-right">
+            <p className="text-sm tracking-wide text-[#8fa5ff]">{ab.badge}</p>
+            <h2 id="about-heading" className="mt-3 font-display text-[clamp(1.75rem,1.3rem+1.4vw,2.75rem)] font-semibold tracking-tight">
               {ab.headlineLead}
-              <span className="bg-gradient-to-r from-fuchsia-400 via-violet-400 to-cyan-300 bg-clip-text text-transparent">
-                {ab.headlineAccent}
-              </span>
+              <span className="accent-serif text-[#a9b9ff]">{ab.headlineAccent}</span>
             </h2>
-
-            <p className="text-lg leading-relaxed text-slate-300 sm:text-xl">
-              {ab.introSpans.map((seg, i) => {
-                if (seg.type === 'text')
-                  return <React.Fragment key={i}>{seg.text}</React.Fragment>;
-                if (seg.type === 'strongBrand') {
-                  const name =
-                    seg.brandKey === 'alternate' ? BRAND_ALTERNATE : BRAND_NAME;
-                  return (
-                    <strong key={i} className="text-white">
-                      {name}
-                    </strong>
-                  );
-                }
-                if (seg.type === 'mutedPink')
-                  return (
-                    <span key={i} className="text-fuchsia-200/90">
-                      {seg.text}
-                    </span>
-                  );
-                if (seg.type === 'mutedCyan')
-                  return (
-                    <span key={i} className="text-cyan-200/90">
-                      {seg.text}
-                    </span>
-                  );
-                return null;
-              })}
+          </div>
+          <div className="lg:col-span-8" data-aos="fade-up" data-aos-delay="100">
+            <p className="font-display text-[clamp(1.45rem,1.05rem+1.5vw,2.5rem)] font-medium leading-[1.2] tracking-[-0.025em] text-white/75">
+              <Intro />
             </p>
-
-            <p className="text-base leading-relaxed text-slate-400 sm:text-lg">{ab.paragraph2}</p>
-
-            <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row lg:justify-start">
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-flex justify-center lg:justify-start">
-                <Link href={ab.ctas.exploreServices.href} className={ctaPrimary}>
-                  {ab.ctas.exploreServices.label}
-                </Link>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-flex justify-center lg:justify-start">
-                <Link href={ab.ctas.viewWork.href} className={ctaOutline}>
-                  {ab.ctas.viewWork.label}
-                </Link>
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* One frame: pixal (1) + pixal (3) — reads as a single partner story */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.75, delay: 0.12 }}
-            className="relative mx-auto w-full max-w-3xl lg:mx-0 lg:max-w-none"
-          >
-            <motion.div
-              className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-cyan-500/20 via-fuchsia-600/25 to-violet-600/20 blur-3xl"
-              animate={{ opacity: [0.45, 0.8, 0.45] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-              aria-hidden
-            />
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.18 }}
-              className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-black/60 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.75)] ring-1 ring-white/[0.06] backdrop-blur-sm sm:rounded-[2rem]"
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-violet-950/35 via-transparent to-cyan-950/20" aria-hidden />
-              <div className="relative flex flex-col items-stretch gap-5 p-5 sm:flex-row sm:items-center sm:justify-center sm:gap-8 sm:p-8 lg:gap-10 lg:p-10">
-                <div className="relative mx-auto min-h-[300px] w-full max-w-[min(100%,400px)] flex-1 sm:mx-0 sm:max-w-none sm:min-h-[380px] lg:min-h-[460px]">
-                  <Image
-                    src={brandLogo}
-                    alt={ab.imageAlts.wordmark}
-                    fill
-                    className="object-contain object-center"
-                    sizes="(max-width: 640px) 95vw, (max-width: 1024px) 42vw, 28vw"
-                  />
-                </div>
-                <div className="relative mx-auto min-h-[280px] w-full max-w-[min(100%,360px)] flex-1 sm:mx-0 sm:max-w-none sm:min-h-[380px] lg:min-h-[460px]">
-                  <Image
-                    src={brandCube}
-                    alt={ab.imageAlts.cube}
-                    fill
-                    className="object-contain object-center"
-                    sizes="(max-width: 640px) 95vw, (max-width: 1024px) 42vw, 28vw"
-                  />
-                </div>
-              </div>
-              <div className="relative border-t border-white/10 bg-black/50 px-4 py-3 text-center backdrop-blur-md">
-                <p className="text-sm font-semibold text-white sm:text-base">
-                  {ab.panelLead}
-                  <span className="bg-gradient-to-r from-cyan-300 to-fuchsia-300 bg-clip-text text-transparent">
-                    {ab.panelAccent}
-                  </span>
-                </p>
-                <p className="mt-1 text-xs text-slate-400 sm:text-sm">{ab.panelSubtext}</p>
-              </div>
-            </motion.div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Feature cards */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 36 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.55, delay: 0.2 + index * 0.08 }}
-                whileHover={{ y: -6 }}
-                className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-lg shadow-black/30 backdrop-blur-md transition-shadow hover:border-white/20 hover:shadow-xl"
+        <dl className="relative z-10 mx-auto mt-14 grid max-w-[1360px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <ScrollCard3D key={s.label} as="div" delay={i * 0.08} maxTilt={9} className="rounded-2xl">
+              <div className="card-3d-face flex items-end justify-between gap-4 rounded-2xl p-6 text-[#070a12]">
+                <dt className="card-3d-pop max-w-[9rem] text-sm leading-snug text-[#5b5e66]">{s.label}</dt>
+                <dd className="card-3d-pop accent-serif text-5xl leading-none text-[#1d45f5]">
+                  <CountUp value={s.value} />
+                </dd>
+              </div>
+            </ScrollCard3D>
+          ))}
+        </dl>
+      </div>
+
+      <div className="section-island px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4" data-aos="slide-right">
+            <p className="text-sm text-muted">Why teams pick us</p>
+            <p className="mt-4 font-display text-[clamp(1.75rem,1.3rem+1.5vw,2.75rem)] font-semibold leading-tight tracking-[-0.03em]">
+              One partner from first sketch to <span className="accent-serif text-brand">growth</span>.
+            </p>
+            <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">{ab.paragraph2}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <Link
+                href={ab.ctas.exploreServices.href}
+                className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper transition hover:bg-brand hover:text-white"
               >
-                <div
-                  className={`mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${feature.color} shadow-lg`}
-                >
-                  <Icon className="text-white" size={28} />
-                </div>
-                <h3 className="mb-2 text-xl font-bold text-white">{feature.title}</h3>
-                <p className="text-sm leading-relaxed text-slate-400 sm:text-base">{feature.description}</p>
-              </motion.div>
-            );
-          })}
+                {ab.ctas.exploreServices.label}
+              </Link>
+              <Link href={ab.ctas.viewWork.href} className="text-sm font-medium underline decoration-line-strong underline-offset-[6px]">
+                {ab.ctas.viewWork.label}
+              </Link>
+            </div>
+          </div>
+
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+            {ab.features.map((f, i) => {
+              const Icon = getContentIcon(f.icon);
+              return (
+                <ScrollCard3D key={f.title} as="li" delay={i * 0.07} maxTilt={10} className="rounded-2xl">
+                  <div className="card-3d-face group rounded-2xl p-6">
+                    <span className="card-3d-pop flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand transition group-hover:bg-brand group-hover:text-white">
+                      <Icon size={20} />
+                    </span>
+                    <h3 className="card-3d-pop mt-5 font-display text-xl font-semibold tracking-tight">{f.title}</h3>
+                    <p className="card-3d-pop mt-2 text-[15px] leading-relaxed text-ink-soft">{f.description}</p>
+                  </div>
+                </ScrollCard3D>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

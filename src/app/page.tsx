@@ -9,6 +9,8 @@ import Testimonials from "@/components/Testimonials";
 import ContactSection from "@/components/ContactSection";
 import FAQ from "@/components/FAQ";
 import HomeArticleSection from "@/components/HomeArticleSection";
+import ProcessStack from "@/components/motion/ProcessStack";
+import { safeJsonLd } from "@/lib/security";
 import { getHomeBlogs, getHomeProjects, getHomeTestimonials } from "@/lib/home-data";
 import { CORE_KEYWORDS, GLOBAL_DESCRIPTION, GLOBAL_TITLE, HOME_FAQS, SITE_URL } from "@/lib/seo";
 
@@ -64,16 +66,17 @@ export default async function Home() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(homeSchema) }} />
       <Hero />
-      <PartnersSection />
       <AboutSection />
+      <PartnersSection />
       <Services />
       <Projects initialProjects={initialProjects} />
-      <BlogSection initialBlogs={initialBlogs} />
+      <ProcessStack />
       <Testimonials initialTestimonials={initialTestimonials} />
-      <HomeArticleSection />
+      <BlogSection initialBlogs={initialBlogs} />
       <FAQ />
+      <HomeArticleSection />
       <ContactSection />
     </>
   );

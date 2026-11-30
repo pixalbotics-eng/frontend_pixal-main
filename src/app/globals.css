@@ -1,33 +1,264 @@
 @import "tailwindcss";
 
+/* ─── Pixalbotics design tokens ─────────────────────────────────────
+   Cool mist paper + electric brand blue. Performance-first motion,
+   fluid type, glass depth. Avoid cream / purple clichés. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eef1f6;
+  --foreground: #070a12;
+
+  --paper: #eef1f6;
+  --paper-2: #e2e7f0;
+  --surface: #ffffff;
+  --ink: #070a12;
+  --ink-soft: #3a4050;
+  --muted: #6a7182;
+  --line: rgba(7, 10, 18, 0.1);
+  --line-strong: rgba(7, 10, 18, 0.2);
+  --brand: #1d45f5;
+  --brand-deep: #0e2aa6;
+  --brand-soft: #dce4ff;
+  --accent: #ff6a2b;
+  --sun: #ffc531;
+  --sun-deep: #d99a00;
+  --stage: #1a3ff0;
+  --stage-2: #0b22a8;
+
+  --night: #060b2e;
+  --night-2: #0c1238;
+  --night-line: rgba(255, 255, 255, 0.1);
+
+  --glass-surface: rgba(255, 255, 255, 0.68);
+  --glass-rim: rgba(255, 255, 255, 0.82);
+  --scrim-canvas: radial-gradient(closest-side, rgba(238, 241, 246, 0.92), transparent);
+  --brand-glow: #8fa5ff;
+  --signal: #ff6a2b;
+
+  /* Fluid type + motion tokens */
+  --font-size-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --font-size-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+  --font-size-base: clamp(1rem, 0.9rem + 0.5vw, 1.2rem);
+  --font-size-lg: clamp(1.25rem, 1.1rem + 0.75vw, 1.75rem);
+  --font-size-xl: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem);
+  --font-size-2xl: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  --font-size-3xl: clamp(3.5rem, 2.5rem + 5vw, 6rem);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  color-scheme: light;
+}
+
+/* Dark theme: deep navy ink, brighter brand for contrast */
+:root[data-theme="dark"] {
+  --background: #070a12;
+  --foreground: #eceef2;
+  --paper: #070a12;
+  --paper-2: #0e121c;
+  --surface: #121722;
+  --ink: #eceef2;
+  --ink-soft: #c4c7cf;
+  --muted: #9096a2;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --brand: #4a6bff;
+  --brand-deep: #1d45f5;
+  --stage: #142fc4;
+  --stage-2: #070f4d;
+  --brand-soft: #18204a;
+  --night: #05071a;
+  --night-2: #0c1238;
+
+  --glass-surface: rgba(18, 23, 34, 0.72);
+  --glass-rim: rgba(255, 255, 255, 0.14);
+  --scrim-canvas: radial-gradient(closest-side, rgba(7, 10, 18, 0.92), transparent);
+  --brand-glow: #8fa5ff;
+  --signal: #ff7e47;
+  color-scheme: dark;
+}
+
+/* Deep cobalt stage surface tokens (used in stage-toned heroes & bands) */
+.stage-surface {
+  --glass-surface: rgba(11, 18, 56, 0.62);
+  --glass-rim: rgba(143, 165, 255, 0.24);
+  --scrim-canvas: radial-gradient(closest-side, rgba(6, 11, 46, 0.88), transparent);
+  --brand-glow: #7fd8ff;
+  --signal: #7fd8ff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-sun: var(--sun);
+  --color-sun-deep: var(--sun-deep);
+  --color-stage: var(--stage);
+  --color-stage-2: var(--stage-2);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-line: var(--night-line);
+  --color-glass-surface: var(--glass-surface);
+  --color-glass-rim: var(--glass-rim);
+  --color-brand-glow: var(--brand-glow);
+  --color-signal: var(--signal);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+/* smooth colour swap when the theme toggles (class added only during the switch) */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease !important;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+/* Public site: let the fixed 3D backdrop show through */
+body:has(.site) {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.site {
+  background: transparent;
+  color: var(--ink);
+}
+.site ::selection { background: var(--brand); color: #fff; }
+
+/* Floating section islands over the 3D site backdrop */
+.section-shell {
+  position: relative;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+@media (min-width: 640px) {
+  .section-shell {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+.section-island {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55) inset,
+    0 30px 80px -40px rgba(7, 10, 18, 0.35);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+@media (min-width: 640px) {
+  .section-island {
+    border-radius: 36px;
+  }
+}
+.section-island-night {
+  background: linear-gradient(160deg, rgba(8, 14, 42, 0.94), rgba(6, 11, 46, 0.92));
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 1px 0 rgba(143, 165, 255, 0.12) inset,
+    0 40px 100px -40px rgba(6, 11, 46, 0.8);
+  color: #fff;
+}
+.section-island-brand {
+  background: linear-gradient(145deg, rgba(10, 26, 110, 0.95), rgba(29, 69, 245, 0.92) 55%, rgba(91, 124, 255, 0.9));
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 40px 100px -36px rgba(29, 69, 245, 0.55);
+}
+
+/* Shared 3D card surface used across homepage sections */
+.card-3d-face {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 24px 50px -32px rgba(7, 10, 18, 0.35);
+  transform: translateZ(0);
+  transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+.card-3d-face:hover {
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55) inset,
+    0 32px 60px -28px rgba(29, 69, 245, 0.4);
+}
+.card-3d-face-night {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(165deg, rgba(13, 22, 63, 0.98), rgba(8, 14, 42, 0.96));
+  color: #fff;
+  box-shadow:
+    0 1px 0 rgba(143, 165, 255, 0.12) inset,
+    0 28px 60px -30px rgba(0, 0, 0, 0.7);
+}
+.card-3d-face-night:hover {
+  border-color: rgba(143, 165, 255, 0.35);
+  box-shadow:
+    0 1px 0 rgba(143, 165, 255, 0.18) inset,
+    0 36px 70px -28px rgba(29, 69, 245, 0.55);
+}
+.card-3d-pop {
+  transform: translateZ(28px);
+}
+
+/* Serif italic accent word inside display headings */
+.accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Tilt card: JS sets --rx/--ry, CSS does the 3D */
+.tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(.2,.8,.2,1);
+}
+.tilt-pop { transform: translateZ(30px); }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 45s linear infinite; }
 
 /* Input/textarea: always dark text on light background for readability */
 input:not([type="file"]):not([type="image"]),
@@ -35,6 +266,13 @@ textarea,
 select {
   color: #171717;
   background-color: #ffffff;
+}
+/* public site: inputs follow the theme (admin keeps the light rule above) */
+.site input:not([type="file"]):not([type="image"]):not([type="checkbox"]):not([type="radio"]),
+.site textarea,
+.site select {
+  color: var(--ink);
+  background-color: var(--surface);
 }
 
 /* Rich text editor (Quill / Summernote-style) */
@@ -298,4 +536,93 @@ select {
   max-width: 100%;
   margin: 0.25rem 0.35rem;
   vertical-align: middle;
+}
+
+/* Public site: theme-aware rich content & project overview (admin keeps light defaults above) */
+.site .rich-content {
+  color: var(--ink-soft);
+}
+.site .rich-content h1,
+.site .rich-content h2,
+.site .rich-content h3 {
+  color: var(--ink);
+}
+.site .rich-content a {
+  color: var(--brand);
+}
+.site .rich-content a:hover {
+  color: var(--brand-deep);
+}
+.site .rich-content blockquote {
+  border-left-color: var(--line-strong);
+  color: var(--muted);
+}
+
+.site .project-overview-content {
+  color: var(--ink-soft);
+}
+.site .project-overview-content h1,
+.site .project-overview-content h2,
+.site .project-overview-content h3 {
+  color: var(--ink);
+}
+.site .project-overview-content li::marker {
+  color: var(--brand);
+}
+.site .project-overview-content a {
+  color: var(--brand);
+}
+.site .project-overview-content a:hover {
+  color: var(--brand-deep);
+}
+.site .project-overview-content blockquote {
+  border-left-color: var(--brand);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 10%, transparent), transparent);
+  color: var(--ink-soft);
+}
+.site .project-overview-content img {
+  border-color: var(--line);
+  background: var(--paper-2);
+  box-shadow: 0 1px 3px rgba(6, 11, 46, 0.08), 0 16px 40px -12px rgba(6, 11, 46, 0.22);
+}
+
+/* ─── utilities ───────────────────────────────────────────────── */
+.ink-grid {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Glass panel — modern depth without heavy cards */
+.glass-panel {
+  background: var(--glass-surface);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid var(--glass-rim);
+}
+
+/* Soft mesh atmosphere for section bands */
+.mesh-band {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 50%),
+    var(--paper);
+}
+
+/* AOS: keep reduced-motion users from waiting on opacity:0 */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
 }

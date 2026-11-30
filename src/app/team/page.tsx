@@ -15,6 +15,7 @@ export default function TeamPage() {
         description="Meet the passionate experts dedicated to delivering exceptional AI and technology solutions"
         badge="Team Members"
         topic="mobile"
+        stageVariant="orbit"
       />
       <TeamSection />
     </>
