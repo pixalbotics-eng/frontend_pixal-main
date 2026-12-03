@@ -7,7 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { projectsApi, type Project, getProjectDisplayImage } from '@/api';
-import { getAssetUrl, getDisplayImageUrl } from '@/api/config';
+import { getAssetUrl, getDisplayImageUrl, optimizedImageUrl } from '@/api/config';
 import EmptyState from '@/components/ui/EmptyState';
 import Button from '@/components/ui/Button';
 import { ArrowLeftIcon } from '@/components/ui/Icons';
@@ -116,7 +116,7 @@ export default function ProjectDetailClient({ id, initialProject }: Props) {
         <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen max-w-[100vw]">
           <div className="relative mx-auto h-[min(70vh,880px)] min-h-[220px] w-full max-w-[1800px] sm:h-[min(78vh,880px)] sm:min-h-[280px] md:min-h-[360px]">
             <Image
-              src={imageSrc}
+              src={optimizedImageUrl(imageSrc, 1600)}
               alt={project.name}
               fill
               priority

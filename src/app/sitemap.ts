@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SEO_BLOG_POSTS, SERVICE_PAGES, SITE_URL } from "@/lib/seo";
+import { SEO_BLOG_POSTS, SERVICE_PAGES, SITE_URL, isRetiredBlog } from "@/lib/seo";
 import { API_BASE_URL } from "@/api/config";
 import { blogPath, projectPath } from "@/lib/slug";
 
@@ -77,7 +77,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  const blogUrls: MetadataRoute.Sitemap = blogs.map((b) => ({
+  const blogUrls: MetadataRoute.Sitemap = blogs.filter((b) => !isRetiredBlog(b)).map((b) => ({
     url: `${baseUrl}${blogPath(b)}`,
     lastModified: lastMod(b),
     changeFrequency: "weekly" as const,

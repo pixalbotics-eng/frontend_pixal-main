@@ -21,3 +21,16 @@ export const SERVICE_PAGES = seoContent.seo.servicePages;
 export const SEO_BLOG_POSTS = seoContent.seo.seoBlogPosts;
 
 export const HOME_FAQS = seoContent.seo.homeFaqs;
+
+/**
+ * Old packaging-business blog posts (backend ids). Pixalbotics no longer sells
+ * packaging, so these off-topic pages are 301-redirected to /blogs and kept out
+ * of the sitemap and blog lists. Deleting them in the admin panel is also fine.
+ */
+export const RETIRED_BLOG_IDS = new Set<string>([
+  "69b5d3efd323407832779eba", // Different Types of Packaging and Their Uses
+  "69b5d1ffd323407832779e6b", // The Importance of Packaging in Modern Business
+]);
+
+export const isRetiredBlog = (blog: { _id?: string } | null | undefined) =>
+  !!blog?._id && RETIRED_BLOG_IDS.has(blog._id);

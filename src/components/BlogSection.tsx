@@ -11,11 +11,12 @@ import Button from './ui/Button';
 import { ArrowRightIcon, BookIcon, RocketIcon, SparklesIcon } from './ui/Icons';
 import EmptyState from './ui/EmptyState';
 import { blogsApi, type Blog } from '@/api';
-import { getDisplayImageUrl } from '@/api/config';
+import { getDisplayImageUrl, optimizedImageUrl } from '@/api/config';
 import { useRefetchOnWindowFocus } from '@/hooks';
 import ListPagination from './ui/ListPagination';
 import { type PaginationMeta } from '@/lib/pagination';
 import { blogPath } from '@/lib/slug';
+import { isRetiredBlog } from '@/lib/seo';
 
 const GRADIENTS = ['from-blue-500 to-cyan-500', 'from-purple-500 to-pink-500', 'from-indigo-500 to-blue-500'] as const;
 const ICONS = [SparklesIcon, RocketIcon, BookIcon];
@@ -51,7 +52,7 @@ export default function BlogSection({ initialBlogs = [] }: { initialBlogs?: Blog
     blogsApi
       .getAll({ page, limit: HOME_PAGE_SIZE, sortBy: '-createdAt' })
       .then((res) => {
-        const list = res.data?.blogs ?? [];
+        const list = (res.data?.blogs ?? []).filter((b) => !isRetiredBlog(b));
         if (list.length === 0 && page > 1) {
           setPage(1);
           return;
@@ -133,7 +134,7 @@ export default function BlogSection({ initialBlogs = [] }: { initialBlogs?: Blog
                     <div className="relative w-full h-56 overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100">
                       <motion.div className="relative w-full h-full" whileHover={{ scale: 1.1 }} transition={{ duration: 0.5 }}>
                         <Image
-                          src={imageSrc}
+                          src={optimizedImageUrl(imageSrc, 900)}
                           alt={blog.name}
                           fill
                           className="object-contain p-6 group-hover:scale-110 transition-transform duration-500"

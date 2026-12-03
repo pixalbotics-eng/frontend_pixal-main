@@ -2,6 +2,7 @@
 
 import type React from 'react';
 import Image from 'next/image';
+import { optimizedImageUrl } from '@/api/config';
 import {
   useCallback,
   useEffect,
@@ -470,7 +471,7 @@ export default function ProjectDetailGallery({ projectName, urls }: ProjectDetai
                   className="group relative aspect-square w-full cursor-pointer overflow-hidden rounded-xl border border-zinc-200/90 bg-zinc-100 text-left shadow-sm ring-1 ring-black/[0.02] transition-all duration-200 hover:border-indigo-300/80 hover:shadow-md hover:ring-indigo-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
                 >
                   <Image
-                    src={src}
+                    src={optimizedImageUrl(src, 800)}
                     alt={`${projectName} — ${i + 1}`}
                     fill
                     className="object-cover transition duration-300 group-hover:scale-105"
@@ -603,7 +604,7 @@ export default function ProjectDetailGallery({ projectName, urls }: ProjectDetai
                       <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/10 border-t-[#60a5fa]" aria-hidden />
                       <p className="text-xs text-white/40">Loading…</p>
                       <img
-                        src={currentSrc}
+                        src={optimizedImageUrl(currentSrc, 2000)}
                         alt=""
                         className="sr-only"
                         decoding="async"
@@ -652,7 +653,7 @@ export default function ProjectDetailGallery({ projectName, urls }: ProjectDetai
                       >
                         <img
                           key={currentSrc}
-                          src={currentSrc}
+                          src={optimizedImageUrl(currentSrc, 2000)}
                           alt={`${projectName} — ${lightbox + 1}`}
                           draggable={false}
                           style={zoom > ZOOM_MIN ? { touchAction: 'pan-x pan-y' } : { touchAction: 'manipulation' }}
@@ -860,7 +861,7 @@ export default function ProjectDetailGallery({ projectName, urls }: ProjectDetai
                             : 'opacity-55 ring-1 ring-white/15 hover:opacity-100'
                         }`}
                       >
-                        <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" decoding="async" />
+                        <img src={optimizedImageUrl(src, 240)} alt="" className="h-full w-full object-cover" loading="lazy" decoding="async" />
                       </button>
                     ))}
                   </div>

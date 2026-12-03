@@ -11,11 +11,11 @@ import { images } from '@/images';
 import Button from '@/components/ui/Button';
 import { ArrowRightIcon, BookIcon, RocketIcon, SparklesIcon } from '@/components/ui/Icons';
 import { blogsApi, type Blog } from '@/api';
-import { getDisplayImageUrl } from '@/api/config';
+import { getDisplayImageUrl, optimizedImageUrl } from '@/api/config';
 import EmptyState from '@/components/ui/EmptyState';
 import ListPagination from '@/components/ui/ListPagination';
 import { useRefetchOnWindowFocus } from '@/hooks';
-import { SEO_BLOG_POSTS } from '@/lib/seo';
+import { SEO_BLOG_POSTS, isRetiredBlog } from '@/lib/seo';
 import { type PaginationMeta } from '@/lib/pagination';
 import { blogPath } from '@/lib/slug';
 
@@ -83,7 +83,7 @@ function BlogsPageInner() {
     blogsApi
       .getAll({ page: pageFromUrl, limit: PAGE_SIZE, sortBy: '-createdAt' })
       .then((res) => {
-        const list = res.data?.blogs ?? [];
+        const list = (res.data?.blogs ?? []).filter((b) => !isRetiredBlog(b));
         if (list.length === 0 && pageFromUrl > 1) {
           setPage(1);
           return;
@@ -189,7 +189,7 @@ function BlogsPageInner() {
                             transition={{ duration: 0.5 }}
                           >
                             <Image
-                              src={imageSrc}
+                              src={optimizedImageUrl(imageSrc, 900)}
                               alt={blog.name}
                               fill
                               className="object-contain p-6 transition-transform duration-500 group-hover:scale-110"
