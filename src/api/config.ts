@@ -124,3 +124,16 @@ export interface ApiResponse<T = any> {
   };
 }
 
+
+/**
+ * Smaller, modern-format version of a Cloudinary image for display.
+ * Cloudinary serves the original upload (often a 2 MB+ PNG) unless the URL asks
+ * otherwise; `f_auto,q_auto` picks WebP/AVIF at good quality and `w_<n>,c_limit`
+ * caps the width without upscaling. Other URLs are returned unchanged.
+ */
+export function optimizedImageUrl<T>(url: T, width = 1200): T {
+  if (typeof url !== 'string' || !url.includes('res.cloudinary.com/') || !url.includes('/image/upload/')) return url;
+  // Leave URLs that already carry transformations alone.
+  if (/\/image\/upload\/[^/]*(?:f_|q_|w_|c_)[^/]*\//.test(url)) return url;
+  return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,w_${width},c_limit/`) as T;
+}

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import PageHero from '@/components/PageHero';
 import Image from 'next/image';
 import { blogsApi, type Blog } from '@/api';
-import { getDisplayImageUrl, getPdfUrl } from '@/api/config';
+import { getDisplayImageUrl, getPdfUrl, optimizedImageUrl } from '@/api/config';
 import EmptyState from '@/components/ui/EmptyState';
 import PdfFlipbook from '@/components/ui/PdfFlipbook';
 import Link from 'next/link';
@@ -114,7 +114,7 @@ export default function BlogDetailClient({ slug, initialBlog }: Props) {
           </div>
           {getDisplayImageUrl(blog) && (
             <div className="relative mb-8 aspect-video w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 shadow-sm">
-              <Image src={getDisplayImageUrl(blog)} alt={blog.name} fill className="object-cover" unoptimized />
+              <Image src={optimizedImageUrl(getDisplayImageUrl(blog), 1600)} alt={blog.name} fill className="object-cover" unoptimized />
             </div>
           )}
           <div className="prose prose-lg max-w-none rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">

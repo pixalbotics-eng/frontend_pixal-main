@@ -60,7 +60,12 @@ export function projectPath(project: { _id: string; name?: string }): string {
 
 const TRAILING_STOPWORDS = new Set([
   "a", "an", "and", "the", "of", "for", "to", "in", "on", "with", "vs", "or", "your", "how", "what", "why", "which", "is", "are", "&", "-", "—", "–",
+  "its", "it's", "isn't", "be", "get", "might", "into", "when", "before", "after", "that", "so", "than", "from", "by", "at", "as", "more", "most", "our", "we", "you",
+  "no", "not", "just", "always", "actually", "really", "half", "right", "all", "some",
 ]);
+
+/** A word with an opening "(" but no closing ")" means the cut fell inside a parenthesis. */
+const opensParen = (w: string) => w.includes("(") && !w.includes(")");
 
 /**
  * Keep <title> within ~60 chars so it isn't cut off in Google results.
@@ -89,8 +94,12 @@ export function seoTitle(name: string, brand: string, max = 60): string {
     if ([...out, w].join(" ").length > max) break;
     out.push(w);
   }
-  while (out.length > 3 && TRAILING_STOPWORDS.has(out[out.length - 1].toLowerCase().replace(/[:,]$/, ""))) {
+  // Drop an unfinished parenthesis ("... a CRM (and") and anything after it.
+  const paren = out.findIndex(opensParen);
+  if (paren > 2) out.splice(paren);
+  while (out.length > 3 && TRAILING_STOPWORDS.has(out[out.length - 1].toLowerCase().replace(/[:,;?]$/, ""))) {
     out.pop();
   }
-  return out.join(" ").replace(/[:,;]$/, "");
+  const cut = out.join(" ").replace(/[:,;]$/, "");
+  return cut;
 }

@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 
 import { ArrowRightIcon } from './ui/Icons';
 import { projectPath } from '@/lib/slug';
+import { optimizedImageUrl } from '@/api/config';
 
 /** Desktop / trackpad: CSS hover flip. Touch phones: tap to flip (hover is unreliable). */
 function usePrefersHoverFlip(): boolean {
@@ -128,7 +129,7 @@ export default function ProjectFlipCard({
 
             <div className="relative min-h-0 flex-1 overflow-hidden bg-gray-100">
               <Image
-                src={imageSrc}
+                src={optimizedImageUrl(imageSrc, 900)}
                 alt={project.name}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
