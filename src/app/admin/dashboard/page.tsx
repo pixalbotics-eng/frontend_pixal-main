@@ -9,7 +9,7 @@ import { getErrorMessage } from '@/api/client';
 
 export default function AdminDashboard() {
   const { token } = useAuth();
-  const toast = useToast();
+  const { error: toastError } = useToast();
   const [stats, setStats] = useState({
     users: 0,
     blogs: 0,
@@ -42,14 +42,14 @@ export default function AdminDashboard() {
           testimonials: testimonialsRes.data?.testimonials?.length || 0,
         });
       } catch (error) {
-        toast.error(getErrorMessage(error));
+        toastError(getErrorMessage(error));
       } finally {
         setLoading(false);
       }
     };
 
     fetchStats();
-  }, [token, toast]);
+  }, [token, toastError]);
 
   const statCards = [
     { label: 'Users', value: stats.users },

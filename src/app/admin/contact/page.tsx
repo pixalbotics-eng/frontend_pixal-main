@@ -43,7 +43,7 @@ export default function ContactPage() {
     } finally {
       setLoading(false);
     }
-  }, [token, page, limit, search, toast]);
+  }, [token, page, limit, search, toast.error]);
 
   useEffect(() => {
     fetchContacts();

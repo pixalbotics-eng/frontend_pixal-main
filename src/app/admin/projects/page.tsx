@@ -136,7 +136,7 @@ export default function ProjectsPage() {
     } finally {
       setLoading(false);
     }
-  }, [toast, page]);
+  }, [toast.error, page]);
 
   useEffect(() => {
     fetchProjects();

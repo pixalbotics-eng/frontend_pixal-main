@@ -8,7 +8,7 @@ import { getErrorMessage } from '@/api/client';
 
 export default function AdminSecurityPage() {
   const { token } = useAuth();
-  const toast = useToast();
+  const { success: toastSuccess, error: toastError } = useToast();
   const [data, setData] = useState<SecurityDashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [ip, setIp] = useState('');
@@ -21,11 +21,11 @@ export default function AdminSecurityPage() {
       const res = await securityApi.dashboard(token);
       setData(res.data || null);
     } catch (e) {
-      toast.error(getErrorMessage(e));
+      toastError(getErrorMessage(e));
     } finally {
       setLoading(false);
     }
-  }, [token, toast]);
+  }, [token, toastError]);
 
   useEffect(() => {
     load();
@@ -36,12 +36,12 @@ export default function AdminSecurityPage() {
     if (!token || !ip.trim()) return;
     try {
       await securityApi.blockIp(token, { ip: ip.trim(), reason: reason.trim() || 'manual' });
-      toast.success('IP blocked');
+      toastSuccess('IP blocked');
       setIp('');
       setReason('');
       load();
     } catch (err) {
-      toast.error(getErrorMessage(err));
+      toastError(getErrorMessage(err));
     }
   };
 
@@ -49,10 +49,10 @@ export default function AdminSecurityPage() {
     if (!token) return;
     try {
       await securityApi.unblockIp(token, blockedIp);
-      toast.success('IP unblocked');
+      toastSuccess('IP unblocked');
       load();
     } catch (err) {
-      toast.error(getErrorMessage(err));
+      toastError(getErrorMessage(err));
     }
   };
 
