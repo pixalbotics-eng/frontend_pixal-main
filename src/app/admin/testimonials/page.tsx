@@ -39,7 +39,7 @@ export default function TestimonialsPage() {
     } finally {
       setLoading(false);
     }
-  }, [toast, page]);
+  }, [toast.error, page]);
 
   useEffect(() => {
     fetchTestimonials();

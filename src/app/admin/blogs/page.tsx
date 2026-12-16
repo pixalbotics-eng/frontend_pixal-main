@@ -45,7 +45,7 @@ export default function BlogsPage() {
     } finally {
       setLoading(false);
     }
-  }, [toast, page]);
+  }, [toast.error, page]);
 
   useEffect(() => {
     fetchBlogs();

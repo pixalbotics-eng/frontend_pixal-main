@@ -47,7 +47,7 @@ export default function TeamPage() {
     } finally {
       setLoading(false);
     }
-  }, [toast, page]);
+  }, [toast.error, page]);
 
   useEffect(() => {
     fetchTeam();

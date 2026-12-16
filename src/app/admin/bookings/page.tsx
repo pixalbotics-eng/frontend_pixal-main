@@ -74,7 +74,7 @@ export default function BookingsAdminPage() {
       toast.error('Google Calendar connection failed. Try again.');
       setTab('settings');
     }
-  }, [searchParams, toast]);
+  }, [searchParams, toast.success, toast.error]);
 
   const fetchBookings = useCallback(async () => {
     if (!token) return;
@@ -92,7 +92,7 @@ export default function BookingsAdminPage() {
     } finally {
       setLoading(false);
     }
-  }, [token, page, search, toast]);
+  }, [token, page, search, toast.error]);
 
   const fetchSettings = useCallback(async () => {
     if (!token) return;
@@ -114,7 +114,7 @@ export default function BookingsAdminPage() {
     } catch (err) {
       toast.error(getErrorMessage(err));
     }
-  }, [token, toast]);
+  }, [token, toast.error]);
 
   useEffect(() => {
     if (tab === 'meetings') fetchBookings();

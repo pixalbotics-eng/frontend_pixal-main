@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useCallback, useState } from 'react';
+import React, { createContext, useCallback, useMemo, useState } from 'react';
 
 export type ToastType = 'success' | 'error';
 
@@ -33,9 +33,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const success = useCallback((message: string) => show(message, 'success'), [show]);
   const error = useCallback((message: string) => show(message, 'error'), [show]);
 
-  return (
-    <ToastContext.Provider value={{ success, error, toast }}>
-      {children}
-    </ToastContext.Provider>
-  );
+  // Keep success/error identity stable so admin load effects that depend on them
+  // do not refetch forever when a toast opens/closes.
+  const value = useMemo(() => ({ success, error, toast }), [success, error, toast]);
+
+  return <ToastContext.Provider value={value}>{children}</ToastContext.Provider>;
 }

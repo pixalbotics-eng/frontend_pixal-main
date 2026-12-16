@@ -26,7 +26,7 @@ function fmtMs(ms: number) {
 
 export default function AdminVisitorsPage() {
   const { token } = useAuth();
-  const toast = useToast();
+  const { error: toastError } = useToast();
   const [days, setDays] = useState(7);
   const [data, setData] = useState<VisitorDashboardData | null>(null);
   const [replays, setReplays] = useState<SessionReplayMeta[]>([]);
@@ -40,18 +40,26 @@ export default function AdminVisitorsPage() {
     if (!token) return;
     setLoading(true);
     try {
-      const [dash, rep] = await Promise.all([
+      const [dash, rep] = await Promise.allSettled([
         analyticsApi.dashboard(token, days),
         analyticsApi.listReplays(token, days),
       ]);
-      setData(dash.data || null);
-      setReplays(rep.data?.replays || []);
-    } catch (e) {
-      toast.error(getErrorMessage(e));
+      if (dash.status === 'fulfilled') {
+        setData(dash.value.data || null);
+      } else {
+        setData(null);
+        toastError(getErrorMessage(dash.reason));
+      }
+      if (rep.status === 'fulfilled') {
+        setReplays(rep.value.data?.replays || []);
+      } else {
+        setReplays([]);
+        toastError(getErrorMessage(rep.reason));
+      }
     } finally {
       setLoading(false);
     }
-  }, [token, days, toast]);
+  }, [token, days, toastError]);
 
   useEffect(() => {
     load();
@@ -67,7 +75,7 @@ export default function AdminVisitorsPage() {
         events: res.data?.replay?.events || [],
       });
     } catch (e) {
-      toast.error(getErrorMessage(e));
+      toastError(getErrorMessage(e));
     } finally {
       setLoadingReplay(false);
     }
