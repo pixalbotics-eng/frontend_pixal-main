@@ -21,5 +21,5 @@ export const TECH_BRAND_COLORS: Record<string, string> = {
 };
 
 export function getTechBrandColor(name: string): string {
-  return TECH_BRAND_COLORS[name] ?? '#7657F6';
+  return TECH_BRAND_COLORS[name] ?? '#0a6cf0';
 }

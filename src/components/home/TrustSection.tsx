@@ -60,7 +60,7 @@ const profiles: Array<{
   {
     label: 'The Manifest',
     href: 'https://themanifest.com/company/pixalbotics',
-    color: '#7657F6',
+    color: '#0a6cf0',
     Icon: ManifestIcon,
   },
   {

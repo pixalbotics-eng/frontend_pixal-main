@@ -17,12 +17,12 @@ export default function DeviceMock({ imageSrc, name, compact = false, className 
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-3xl"
         style={{
-          background: 'radial-gradient(circle, rgba(118,87,246,0.55) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(10,108,240,0.55) 0%, transparent 70%)',
         }}
         aria-hidden
       />
       <div className={`relative z-10 ${compact ? 'w-[78%]' : 'w-full'}`}>
-        <div className="overflow-hidden rounded-t-xl border border-white/15 bg-[#111118] shadow-[0_30px_80px_-30px_rgba(118,87,246,0.65)]">
+        <div className="overflow-hidden rounded-t-xl border border-white/15 bg-[#111118] shadow-[0_30px_80px_-30px_rgba(10,108,240,0.65)]">
           <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
             <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
             <span className="h-1.5 w-1.5 rounded-full bg-white/25" />

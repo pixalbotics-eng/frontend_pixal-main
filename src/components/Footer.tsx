@@ -67,7 +67,7 @@ export default function Footer() {
       <Container>
         {/* One Interchanges-style inset shell */}
         <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-pb-surface">
-          {/* Grid + purple wash */}
+          {/* Grid + blue wash */}
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.12]"
             style={{
@@ -83,7 +83,7 @@ export default function Footer() {
             className="pointer-events-none absolute -right-24 bottom-0 h-[70%] w-[55%] opacity-90"
             style={{
               background:
-                'radial-gradient(ellipse at 70% 80%, rgba(118,87,246,0.45), transparent 68%)',
+                'radial-gradient(ellipse at 70% 80%, rgba(10,108,240,0.45), transparent 68%)',
             }}
             aria-hidden
           />
@@ -109,7 +109,7 @@ export default function Footer() {
               <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
                 {connectChecks.map((item) => (
                   <li key={item} className="flex items-center gap-2.5 text-sm text-white/80">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#8A7EDB]">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#4fa3f7]">
                       <CheckIcon className="h-3.5 w-3.5 text-white" />
                     </span>
                     {item}
@@ -250,7 +250,7 @@ export default function Footer() {
                         href={`tel:${UK_PHONE_E164.replace(/\s/g, '')}`}
                         className="inline-flex items-center gap-2 hover:text-white"
                       >
-                        <PhoneIcon className="h-3.5 w-3.5 text-[#8A7EDB]" />
+                        <PhoneIcon className="h-3.5 w-3.5 text-[#4fa3f7]" />
                         {UK_PHONE_DISPLAY}
                       </a>
                     </li>
@@ -259,7 +259,7 @@ export default function Footer() {
                         href={`tel:${PK_SALES_PHONE_E164.replace(/\s/g, '')}`}
                         className="inline-flex items-center gap-2 hover:text-white"
                       >
-                        <PhoneIcon className="h-3.5 w-3.5 text-[#8A7EDB]" />
+                        <PhoneIcon className="h-3.5 w-3.5 text-[#4fa3f7]" />
                         {PK_SALES_PHONE_DISPLAY}
                       </a>
                     </li>
@@ -271,7 +271,7 @@ export default function Footer() {
                     href={ft.contactEmailHref}
                     className="mt-3 inline-flex items-center gap-2 text-sm text-white/55 hover:text-white"
                   >
-                    <MailIcon className="h-3.5 w-3.5 text-[#8A7EDB]" />
+                    <MailIcon className="h-3.5 w-3.5 text-[#4fa3f7]" />
                     {ft.contactEmailDisplay}
                   </a>
                 </div>

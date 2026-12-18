@@ -5,8 +5,8 @@
   --pb-bg: #09090d;
   --pb-bg-secondary: #141419;
   --pb-surface: #1c1c24;
-  --pb-accent: #7657f6;
-  --pb-accent-blue: #3978e8;
+  --pb-accent: #0a6cf0;
+  --pb-accent-blue: #00a0f0;
   --pb-text: #f5f5f7;
   --pb-text-muted: #a1a1aa;
   --pb-border: #292931;
@@ -675,7 +675,7 @@ textarea::placeholder {
 
 /* Hallmark · v2.0.0 · redesign: full · route /projects/[id] · genre editorial · brand Pixal tokens kept · shape Magazine Cover · signature full-bleed project plate */
 /* critique: photographic cover leads; story as editorial measure; gallery as alternating spreads; no invented proof */
-/* waive 11 (purple accent): locked Pixal --pb-accent brand signal, not a purple-to-indigo wash */
+/* waive 11 (accent): --pb-accent is the logo blue brand signal */
 .project-magazine__ink {
   background:
     linear-gradient(

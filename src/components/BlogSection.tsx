@@ -88,7 +88,7 @@ function InsightsHeroArt() {
         }}
       />
       <div className="absolute left-1/2 top-8 w-[78%] -translate-x-1/2">
-        <div className="rounded-[var(--radius-card-inner)] border border-pb-border bg-pb-secondary/90 p-2 shadow-[0_20px_50px_-20px_rgba(118,87,246,0.55)] backdrop-blur-md">
+        <div className="rounded-[var(--radius-card-inner)] border border-pb-border bg-pb-secondary/90 p-2 shadow-[0_20px_50px_-20px_rgba(10,108,240,0.55)] backdrop-blur-md">
           <div className="relative aspect-[16/10] overflow-hidden rounded-[calc(var(--radius-card-inner)-0.25rem)] bg-pb-bg">
             <div
               className="absolute inset-0 opacity-90"
@@ -300,7 +300,7 @@ export default function BlogSection({ initialBlogs = [] }: { initialBlogs?: Blog
           <div className="order-1 lg:order-2">
             <Link
               href="/blogs"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-pb-accent px-8 text-sm font-semibold text-white transition hover:bg-[#6849e8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pb-accent/60"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-pb-accent px-8 text-sm font-semibold text-white transition hover:bg-[#0057d6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pb-accent/60"
             >
               View all insights
               <ArrowRightIcon className="h-4 w-4" />

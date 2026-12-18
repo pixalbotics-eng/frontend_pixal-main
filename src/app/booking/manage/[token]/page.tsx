@@ -95,7 +95,7 @@ export default function ManageBookingPage() {
               <p className="text-pb-muted">{error}</p>
               <Link
                 href="/booking"
-                className="mt-6 inline-block font-medium text-pb-accent hover:text-[#6849e8]"
+                className="mt-6 inline-block font-medium text-pb-accent hover:text-[#0057d6]"
               >
                 Book a new meeting
               </Link>
@@ -140,7 +140,7 @@ export default function ManageBookingPage() {
                         href={booking.meetingLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="break-all text-pb-accent hover:text-[#6849e8]"
+                        className="break-all text-pb-accent hover:text-[#0057d6]"
                       >
                         {booking.meetingLink}
                       </a>
@@ -180,7 +180,7 @@ export default function ManageBookingPage() {
                 {cancelled && (
                   <Link
                     href="/booking"
-                    className="inline-flex items-center justify-center rounded-full bg-pb-accent px-6 py-2.5 text-sm text-white hover:bg-[#6849e8]"
+                    className="inline-flex items-center justify-center rounded-full bg-pb-accent px-6 py-2.5 text-sm text-white hover:bg-[#0057d6]"
                   >
                     Book a new meeting
                   </Link>

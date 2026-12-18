@@ -149,7 +149,7 @@ export default function CountryLandingPage({ path }: { path: string }) {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/contact"
-              className="inline-flex rounded-full bg-pb-accent px-6 py-3 text-sm font-medium text-white transition hover:bg-[#6849e8]"
+              className="inline-flex rounded-full bg-pb-accent px-6 py-3 text-sm font-medium text-white transition hover:bg-[#0057d6]"
             >
               Get a project quote
             </Link>

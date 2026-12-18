@@ -24,7 +24,7 @@ export default function BookingPage() {
               Can&apos;t find a suitable time?{' '}
               <Link
                 href="/contact"
-                className="font-medium text-pb-accent hover:text-[#6849e8]"
+                className="font-medium text-pb-accent hover:text-[#0057d6]"
               >
                 Contact us directly
               </Link>

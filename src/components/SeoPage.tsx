@@ -102,7 +102,7 @@ export default function SeoPage({
           ))}
           <Link
             href={ctaHref}
-            className="inline-flex rounded-full bg-pb-accent px-6 py-3 text-sm font-medium text-white transition hover:bg-[#6849e8]"
+            className="inline-flex rounded-full bg-pb-accent px-6 py-3 text-sm font-medium text-white transition hover:bg-[#0057d6]"
           >
             {ctaText}
           </Link>

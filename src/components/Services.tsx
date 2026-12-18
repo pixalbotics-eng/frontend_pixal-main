@@ -134,7 +134,7 @@ function ServiceFlipCard({ service }: { service: (typeof services)[number] }) {
               className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.1rem] text-white sm:h-[3.75rem] sm:w-[3.75rem]"
               style={{
                 background:
-                  'linear-gradient(145deg, #9b8af5 0%, #7657f6 55%, #5a4fd4 100%)',
+                  'linear-gradient(145deg, #38a8ff 0%, #0a6cf0 55%, #0044c2 100%)',
               }}
             >
               <Icon className="h-6 w-6" />
@@ -163,7 +163,7 @@ function ServiceFlipCard({ service }: { service: (typeof services)[number] }) {
                 className="flex h-12 w-12 items-center justify-center rounded-full text-white sm:h-[3.25rem] sm:w-[3.25rem]"
                 style={{
                   background:
-                    'linear-gradient(135deg, #8b7cf5 0%, #7657f6 48%, #3978e8 100%)',
+                    'linear-gradient(135deg, #38a8ff 0%, #0a6cf0 48%, #3978e8 100%)',
                 }}
                 aria-hidden
               >
@@ -180,7 +180,7 @@ function ServiceFlipCard({ service }: { service: (typeof services)[number] }) {
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[1rem] text-white"
               style={{
                 background:
-                  'linear-gradient(145deg, #9b8af5 0%, #7657f6 55%, #5a4fd4 100%)',
+                  'linear-gradient(145deg, #38a8ff 0%, #0a6cf0 55%, #0044c2 100%)',
               }}
             >
               <Icon className="h-5 w-5" />
@@ -207,7 +207,7 @@ function ServiceFlipCard({ service }: { service: (typeof services)[number] }) {
 
           <Link
             href={service.href}
-            className="relative z-20 mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-pb-accent px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#6849e8]"
+            className="relative z-20 mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-pb-accent px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#0057d6]"
             onClick={(e) => e.stopPropagation()}
           >
             Explore service
