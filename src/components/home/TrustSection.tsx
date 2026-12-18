@@ -53,7 +53,7 @@ const profiles: Array<{
   },
   {
     label: 'Trustpilot',
-    href: 'https://www.trustpilot.com/review/pixalbotics.com',
+    href: 'https://www.trustpilot.com/review/pixalbotic.com',
     color: '#00B67A',
     Icon: SiTrustpilot,
   },
@@ -65,7 +65,7 @@ const profiles: Array<{
   },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/pixalbotics',
+    href: 'https://www.linkedin.com/company/pixalbotic',
     color: '#0A66C2',
     Icon: SiLinkedin,
   },

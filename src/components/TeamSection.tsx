@@ -149,7 +149,7 @@ export default function TeamSection() {
                       <motion.a href="https://www.instagram.com/Pixal_Botics" target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05, y: -1 }} whileTap={{ scale: 0.95 }} className="flex h-9 w-9 items-center justify-center rounded-lg border border-pb-border bg-pb-surface text-pb-muted transition-colors hover:border-pb-accent/40 hover:text-pb-accent" aria-label="Instagram">
                         <InstagramIcon size={18} />
                       </motion.a>
-                      <motion.a href="https://www.linkedin.com/company/pixalbotics" target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05, y: -1 }} whileTap={{ scale: 0.95 }} className="flex h-9 w-9 items-center justify-center rounded-lg border border-pb-border bg-pb-surface text-pb-muted transition-colors hover:border-pb-accent/40 hover:text-pb-accent" aria-label="LinkedIn">
+                      <motion.a href="https://www.linkedin.com/company/pixalbotic" target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05, y: -1 }} whileTap={{ scale: 0.95 }} className="flex h-9 w-9 items-center justify-center rounded-lg border border-pb-border bg-pb-surface text-pb-muted transition-colors hover:border-pb-accent/40 hover:text-pb-accent" aria-label="LinkedIn">
                         <LinkedinIcon size={18} />
                       </motion.a>
                     </div>
