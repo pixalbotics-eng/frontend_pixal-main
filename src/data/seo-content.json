@@ -14,7 +14,7 @@
   },
   "seo": {
     "globalTitle": "Pixalbotics | Custom Software & AI Development Company",
-    "globalDescription": "Pixalbotics builds custom software, web and mobile apps, AI automation and CRMs for businesses in the US, UK, UAE, Australia and Pakistan.",
+    "globalDescription": "Pixalbotics builds custom software, web and mobile apps, AI automation, digital signage and app security fixes for businesses worldwide, from the US, UK, UAE and Australia to Pakistan.",
     "coreKeywords": [
       "pixalbotic",
       "pixalbotics",
@@ -32,14 +32,19 @@
       "GoHighLevel setup and management",
       "digital marketing agency",
       "SaaS development",
-      "MERN stack development"
+      "MERN stack development",
+      "app security audit",
+      "vibe coded app security",
+      "digital signage software"
     ],
     "servicePages": [
       "/services/web-development",
       "/services/mobile-app-development",
       "/services/ai-solutions",
       "/services/crm-gohighlevel",
-      "/services/digital-marketing"
+      "/services/digital-marketing",
+      "/services/app-security",
+      "/services/digital-signage"
     ],
     "seoBlogPosts": [],
     "homeFaqs": [

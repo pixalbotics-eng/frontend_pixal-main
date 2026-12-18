@@ -7,7 +7,7 @@ import { CORE_KEYWORDS, SITE_URL } from "@/lib/seo";
 export const metadata: Metadata = {
   title: { absolute: "Software Development & AI Services | Pixalbotics" },
   description:
-    "Explore Pixalbotics software services, including web development, mobile app development, AI solutions, CRM & GoHighLevel, and digital marketing.",
+    "Explore Pixalbotics software services, including web development, mobile app development, AI solutions, app security, digital signage, CRM & GoHighLevel, and digital marketing.",
   keywords: [...CORE_KEYWORDS, "software services"],
   alternates: { canonical: `${SITE_URL}/services` },
 };

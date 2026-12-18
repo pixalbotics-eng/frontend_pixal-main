@@ -62,6 +62,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
         paragraphs: [
           "Most of our US work falls into four areas: MVPs and SaaS platforms for founders who need to launch, custom web applications that replace spreadsheets and manual processes, mobile apps for iOS and Android, and AI automation such as chatbots trained on company data, AI voice agents and workflow automation.",
           "We also take on rescue work. If your app was built quickly with AI coding tools and now has exposed API keys, weak authentication or an open database, our security audit finds the problems and fixes them before they cost you customers.",
+         "For retail, fitness and hospitality brands with screens in their locations, we also build custom digital signage software and an admin panel to control every display remotely.",
         ],
       },
       {
@@ -133,6 +134,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
         paragraphs: [
           "We build custom web applications and client portals, e-commerce and booking platforms, iOS and Android apps, and SaaS products. Our AI team builds chatbots trained on your own documents, AI voice agents that handle bookings and calls, and automations that connect your CRM, inbox and back-office tools.",
           "For marketing and sales teams we set up and manage GoHighLevel and other CRMs, build landing pages and funnels, and handle technical SEO so your site can be found in Google and in AI answer engines.",
+         "We also build custom digital signage systems for UK gyms, shops and offices, and run security audits on web and mobile apps, including apps built quickly with AI coding tools.",
         ],
       },
       {
@@ -203,6 +205,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
         paragraphs: [
           "Common UAE projects include real estate and property platforms, booking and service apps, e-commerce stores, internal dashboards, and customer portals. We build mobile apps for iOS and Android, and web platforms on modern stacks such as Next.js, Node.js and PostgreSQL.",
           "On the AI side we build chatbots that answer customer questions from your own data, WhatsApp Business API automation for sales follow-up, and AI voice agents that qualify leads and book appointments.",
+         "We also secure existing apps — including ones built with AI coding tools — by fixing exposed keys, weak sign-in and open databases, and build custom digital signage for malls, restaurants, gyms and showrooms.",
         ],
       },
       {
@@ -274,6 +277,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
         paragraphs: [
           "We build booking and service platforms for trades, clinics and studios, e-commerce stores, SaaS products, client portals and internal tools that replace spreadsheets. Our mobile team builds iOS and Android apps, and our AI team builds chatbots, AI voice agents that answer calls and book jobs, and automations that connect your CRM, email and accounting tools.",
           "We also set up GoHighLevel and other CRMs for agencies and service businesses, and handle technical SEO so your site is easier to find in Google and AI search.",
+         "Gyms, retailers and venues use our custom digital signage software to manage screens across sites from one dashboard.",
         ],
       },
       {
@@ -344,6 +348,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
         paragraphs: [
           "We build custom web applications, e-commerce stores, school and business management systems, ERP-style internal tools, SaaS products, and Android and iOS apps. Our AI team builds chatbots trained on your own data, WhatsApp Business API automation for sales and support, and AI voice agents.",
           "For marketing teams we set up GoHighLevel and other CRMs, build landing pages and funnels, and handle technical SEO, branding and logo design so a new business can launch end to end with one partner.",
+         "We also fix security problems in apps built with AI coding tools, run app security audits, and build custom digital signage software for shops, restaurants and offices.",
         ],
       },
       {

@@ -52,6 +52,16 @@
         "description": "Automation and intelligent workflows"
       },
       {
+        "label": "App Security",
+        "href": "/services/app-security",
+        "description": "Fix vibe-coded apps, audits and pentests"
+      },
+      {
+        "label": "Digital Signage",
+        "href": "/services/digital-signage",
+        "description": "Custom signage software and devices"
+      },
+      {
         "label": "CRM & GoHighLevel",
         "href": "/services/crm-gohighlevel",
         "description": "Pipelines, funnels, and revenue ops"

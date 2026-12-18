@@ -44,6 +44,8 @@ const serviceLinks = [
   { label: 'AI Solutions', href: '/services/ai-solutions' },
   { label: 'Web Development', href: '/services/web-development' },
   { label: 'Mobile Apps', href: '/services/mobile-app-development' },
+  { label: 'App Security', href: '/services/app-security' },
+  { label: 'Digital Signage', href: '/services/digital-signage' },
   { label: 'Digital Marketing', href: '/services/digital-marketing' },
 ];
 

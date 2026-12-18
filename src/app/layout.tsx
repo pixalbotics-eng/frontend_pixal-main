@@ -200,6 +200,10 @@ export default function RootLayout({
           "CRM Development",
           "GoHighLevel Setup and Management",
           "Digital Marketing and Design",
+          "Application Security",
+          "AI-Generated Code Security Audits",
+          "Penetration Testing",
+          "Digital Signage Software",
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -247,6 +251,24 @@ export default function RootLayout({
                 "@type": "Service",
                 name: "Digital Marketing & Design",
                 url: `${siteUrl}/services/digital-marketing`,
+                provider: { "@id": `${siteUrl}/#organization` },
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "App Security & Vibe-Coded App Fixes",
+                url: `${siteUrl}/services/app-security`,
+                provider: { "@id": `${siteUrl}/#organization` },
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Custom Digital Signage Software",
+                url: `${siteUrl}/services/digital-signage`,
                 provider: { "@id": `${siteUrl}/#organization` },
               },
             },

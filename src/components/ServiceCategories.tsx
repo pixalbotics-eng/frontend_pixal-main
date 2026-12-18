@@ -11,6 +11,8 @@ import {
   SparklesIcon,
   UsersIcon,
   TrendingUpIcon,
+  ShieldIcon,
+  SettingsIcon,
   ArrowRightIcon,
 } from '@/components/ui/Icons';
 import { PB_EASE, PB_VIEWPORT } from '@/lib/motion';
@@ -35,6 +37,12 @@ const categories = [
     Icon: SparklesIcon,
   },
   {
+    href: '/services/app-security',
+    label: 'App Security & Vibe-Coded App Fixes',
+    blurb: 'Audits, pentests, and fixes for AI-built apps.',
+    Icon: ShieldIcon,
+  },
+  {
     href: '/services/crm-gohighlevel',
     label: 'CRM & GoHighLevel',
     blurb: 'Pipelines, funnels, and revenue operations.',
@@ -45,6 +53,12 @@ const categories = [
     label: 'Digital Marketing & Design',
     blurb: 'Brand systems and campaigns that support the build.',
     Icon: TrendingUpIcon,
+  },
+  {
+    href: '/services/digital-signage',
+    label: 'Digital Signage Software',
+    blurb: 'Custom screen software, players, and your own CMS.',
+    Icon: SettingsIcon,
     wide: true,
   },
 ];
