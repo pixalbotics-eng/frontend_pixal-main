@@ -3,6 +3,7 @@ import { BRAND_NAME, SITE_URL } from "@/lib/seo";
 import { getDisplayImageUrl } from "@/api/config";
 import { getBlogServer, stripHtml } from "@/lib/server-api";
 import { blogPath, idFromSegment, seoTitle } from "@/lib/slug";
+import { isOffTopicBlog } from "@/lib/off-topic";
 
 const siteUrl = SITE_URL.replace(/\/$/, "");
 const siteName = BRAND_NAME;
@@ -44,7 +45,8 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
       ...(imageUrl && { images: [imageUrl] }),
     },
     alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    // Leftover posts from the old packaging business dilute the site's software topic.
+    robots: isOffTopicBlog(blog.name) ? { index: false, follow: true } : { index: true, follow: true },
   };
 }
 

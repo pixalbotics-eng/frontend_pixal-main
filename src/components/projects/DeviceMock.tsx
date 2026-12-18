@@ -51,7 +51,7 @@ export default function DeviceMock({ imageSrc, name, compact = false, className 
         <div className="relative m-1.5 aspect-[9/16] overflow-hidden rounded-[0.85rem]">
           <Image
             src={imageSrc}
-            alt=""
+            alt={`${name} — mobile view`}
             fill
             className="object-cover object-left"
             sizes="120px"

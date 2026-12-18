@@ -7,6 +7,8 @@ const SERVICES: Array<{ path: string; name: string }> = [
   { path: "/services/web-development", name: "Web Development" },
   { path: "/services/mobile-app-development", name: "Mobile App Development" },
   { path: "/services/ai-solutions", name: "AI Solutions & Automation" },
+  { path: "/services/app-security", name: "App Security & Vibe-Coded App Fixes" },
+  { path: "/services/digital-signage", name: "Digital Signage Software" },
   { path: "/services/crm-gohighlevel", name: "CRM & GoHighLevel" },
   { path: "/services/digital-marketing", name: "Digital Marketing & Design" },
 ];
@@ -61,6 +63,7 @@ export default function SeoPage({
                     "United Kingdom",
                     "Australia",
                     "United Arab Emirates",
+                    "Pakistan",
                     "Worldwide",
                   ],
                 },
