@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Careers — Software & AI Jobs",
-  description: "Join Pixalbotics, a software development and AI agency in Pakistan. See open roles in engineering, design and marketing.",
+  description: "Careers at Pixalbotics, a UK-headquartered software, AI and app security company. See open roles in engineering, AI, design and marketing.",
   alternates: { canonical: "/careers" },
 };
 

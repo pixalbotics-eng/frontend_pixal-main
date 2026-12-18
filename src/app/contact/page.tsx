@@ -3,7 +3,7 @@ import ContactSection from '@/components/ContactSection';
 
 export const metadata = {
   title: 'Contact Us — Hire a Software Development Team',
-  description: 'Contact Pixalbotics for custom software, web and mobile apps, AI automation and GoHighLevel CRM projects. Serving clients in the US, UK, Australia and UAE.',
+  description: 'Contact Pixalbotics for custom software, apps, AI automation, app security and digital signage. Serving clients in the US, UK, UAE, Australia and Pakistan.',
   alternates: { canonical: '/contact' },
 };
 
