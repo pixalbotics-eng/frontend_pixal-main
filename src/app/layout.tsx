@@ -101,7 +101,6 @@ export async function generateMetadata(): Promise<Metadata> {
         { url: "/icon.png", sizes: "96x96", type: "image/png" },
         { url: "/icon.png", sizes: "192x192", type: "image/png" },
       ],
-      apple: "/icon.png",
       shortcut: "/icon.png",
     },
     robots: {
