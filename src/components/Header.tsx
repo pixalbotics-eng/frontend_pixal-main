@@ -86,7 +86,7 @@ export default function Header() {
     >
       <div className="mx-auto flex h-[4.75rem] max-w-[var(--page-max)] items-center justify-between gap-6 px-[var(--page-gutter)] sm:h-[5.5rem] lg:h-[95px]">
         <div className="flex h-full min-w-0 shrink-0 items-center">
-          <Logo />
+          <Logo imageClassName="h-[2.9rem]" />
         </div>
 
         <nav
