@@ -1,0 +1,42 @@
+<p>Tools like Lovable, Bolt, Cursor and Claude Code can turn an idea into a working app in a weekend, and many of those apps use Supabase or Firebase as the backend. That combination is fast and genuinely useful. It also produces one of the most common security problems we see in AI-built apps: <strong>a database that anyone on the internet can read or change</strong>.</p>
+<p>This guide explains why it happens, how to check your own app in a few minutes, and what a properly locked-down database looks like.</p>
+<h2>Why AI-built apps end up with open databases</h2>
+<p>Supabase and Firebase are both designed so your frontend can talk to the database directly. That is what makes them fast to build with. The trade-off is that your <em>security rules</em> are the only thing standing between a stranger and your data, because the connection details are visible in the browser by design.</p>
+<p>When an AI tool hits an error such as "permission denied" or "missing or insufficient permissions", the quickest fix is to loosen the rules until the error goes away. The feature starts working, the app looks finished, and nobody notices that the rules now say "everyone can do everything".</p>
+<h2>Supabase: Row Level Security is the whole story</h2>
+<p>Supabase gives every project a public <code>anon</code> key. That key is <strong>meant</strong> to be in your frontend code. What protects your data is <strong>Row Level Security (RLS)</strong> on each table.</p>
+<ul>
+<li><strong>If RLS is disabled on a table</strong>, anyone with your public anon key can read and write every row through Supabase's auto-generated API.</li>
+<li><strong>If RLS is enabled but a policy says <code>using (true)</code></strong>, the result is the same: every row is open.</li>
+<li><strong>If the <code>service_role</code> key appears anywhere in frontend code</strong>, it bypasses RLS entirely. This key must only ever live on a server.</li>
+</ul>
+<h3>How to check your Supabase project</h3>
+<ol>
+<li>Open the Supabase dashboard, go to the Table Editor and look for tables marked as unrestricted or with RLS disabled.</li>
+<li>Open each table's policies and read them. Any policy that allows <code>select</code>, <code>update</code> or <code>delete</code> for everyone, without checking <code>auth.uid()</code>, is a red flag.</li>
+<li>Search your frontend code and your Git history for <code>service_role</code>. If it was ever committed, rotate it, even if you have since deleted it.</li>
+</ol>
+<h3>What good Supabase policies look like</h3>
+<p>For a typical table where users own their own records, a safe pattern is: users can only <code>select</code>, <code>update</code> and <code>delete</code> rows where the owner column equals <code>auth.uid()</code>, and can only <code>insert</code> rows that set themselves as the owner. Admin actions go through a server function or edge function that checks the user's role, never through a wide-open policy.</p>
+<h2>Firebase: test mode that never ended</h2>
+<p>When you create a Firestore database in test mode, Firebase writes rules that allow all reads and writes until a date roughly 30 days away. Many apps either never replace those rules before going live, or replace them with <code>allow read, write: if true;</code> to stop errors once the date passes.</p>
+<h3>How to check your Firebase project</h3>
+<ol>
+<li>In the Firebase console, open Firestore (and Realtime Database and Storage, if you use them) and read the Rules tab.</li>
+<li>Look for <code>if true</code>, a date-based rule, or rules that only check <code>request.auth != null</code>. The last one means any signed-in user, including one who signed up five minutes ago, can read everyone's data.</li>
+<li>Use the Rules Playground to simulate a request from a different user and confirm it is refused.</li>
+</ol>
+<h3>What good Firebase rules look like</h3>
+<p>Rules should match on the document path and compare <code>request.auth.uid</code> to the owner of that document. Validate the shape of incoming data too, so a user cannot quietly set <code>role: "admin"</code> on their own profile.</p>
+<h2>Other problems that usually come with an open database</h2>
+<p>When we audit AI-built apps, an open database is rarely the only issue. We usually also find:</p>
+<ul>
+<li>Third-party API keys (payments, email, AI providers) in frontend code, where anyone can copy them and run up your bill.</li>
+<li>Admin pages that are hidden from the menu but not actually protected.</li>
+<li>Storage buckets where uploaded files, such as ID documents or invoices, are publicly listable.</li>
+<li>Server functions that trust a user ID sent from the browser instead of reading it from the verified session.</li>
+</ul>
+<h2>If you find a problem</h2>
+<p>Fix the rules first, then assume anything that was exposed may already have been copied. Rotate keys that were public, check your logs for unusual activity, and consider whether you need to tell affected users. Do this before your launch, your fundraise or your first enterprise customer's security questionnaire, not after.</p>
+<h2>Get a second pair of eyes</h2>
+<p>Pixalbotics checks and fixes AI-built and vibe-coded apps for clients worldwide: database rules, leaked keys, authentication, APIs and file storage. You get a clear findings list ranked by severity, and we can fix the issues for you and retest. See our <a href="https://www.pixalbotic.com/services/app-security">app security and vibe-coded app fixes</a> service, or <a href="https://www.pixalbotic.com/contact">contact us</a> for an audit.</p>

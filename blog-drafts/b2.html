@@ -1,0 +1,53 @@
+<p>If a client, investor or enterprise customer has asked whether your app is "secure", you have probably been told to get a <strong>security audit</strong> or a <strong>penetration test</strong>. The two terms are often used as if they mean the same thing. They don't, and picking the wrong one can waste money or leave real problems unfound.</p>
+<h2>The short answer</h2>
+<ul>
+<li>A <strong>security audit</strong> (or security review) looks at <em>how your app is built</em>: the code, configuration, database rules, access control and dependencies. It finds problems from the inside.</li>
+<li>A <strong>penetration test</strong> looks at <em>how your app can be attacked</em>: a tester tries to break in from the outside, the way a real attacker would, and proves which weaknesses can actually be exploited.</li>
+</ul>
+<p>An audit tends to find more issues, including ones that are hard to exploit today. A pentest tends to find fewer, but shows clearly what an attacker could actually do.</p>
+<h2>What a security audit covers</h2>
+<p>A good application security audit usually includes:</p>
+<ul>
+<li><strong>Code review</strong> of authentication, authorisation and any code that handles payments, personal data or file uploads.</li>
+<li><strong>Configuration review</strong> of cloud settings, database rules (such as Supabase Row Level Security or Firebase rules), storage buckets and environment variables.</li>
+<li><strong>Secrets scanning</strong> of the codebase and Git history for API keys, tokens and passwords.</li>
+<li><strong>Dependency checks</strong> for libraries with known vulnerabilities.</li>
+<li><strong>Architecture review</strong>: who can reach what, and what happens if one piece is compromised.</li>
+</ul>
+<p>Because the reviewer can see the code, an audit is the fastest way to find systemic problems, for example "no API endpoint checks the user's role", rather than discovering them one by one.</p>
+<h2>What a penetration test covers</h2>
+<p>A penetration test is time-boxed and goal-driven. Within an agreed scope, the tester tries to:</p>
+<ul>
+<li>Access other users' data by changing IDs in requests.</li>
+<li>Bypass sign-in, escalate from a normal user to an admin, or reuse expired sessions.</li>
+<li>Inject code through forms, URLs and APIs.</li>
+<li>Upload files that should be rejected, or reach files that should be private.</li>
+<li>Abuse business logic, such as applying a discount twice or skipping a payment step.</li>
+</ul>
+<p>Pentests can be <em>black-box</em> (the tester knows nothing in advance), <em>grey-box</em> (the tester has normal user accounts and some documentation) or <em>white-box</em> (full access to code). For most web and mobile apps, grey-box gives the best value.</p>
+<h2>Which one do you need?</h2>
+<h3>Choose a security audit if…</h3>
+<ul>
+<li>Your app was built quickly, especially with AI coding tools, and you are not sure what is in the code.</li>
+<li>You are about to launch and want to fix problems before anyone looks for them.</li>
+<li>You inherited a codebase from another developer or agency.</li>
+</ul>
+<h3>Choose a penetration test if…</h3>
+<ul>
+<li>A customer or partner specifically requires a pentest report.</li>
+<li>Your app is already mature and has been reviewed, and you want independent proof it holds up.</li>
+<li>You have made major changes, such as new payment flows or a new public API, since the last test.</li>
+</ul>
+<h3>Often the right answer is both, in order</h3>
+<p>For many products the best sequence is an audit first, fix the findings, then a pentest to confirm. Running a pentest on an app full of basic issues mostly produces a long report of things an audit would have found faster and more cheaply.</p>
+<h2>What a useful report looks like</h2>
+<p>Whichever you choose, insist on a report that:</p>
+<ul>
+<li>Ranks each finding by severity (critical, high, medium, low).</li>
+<li>Explains how the issue could be exploited, in plain language.</li>
+<li>Gives a concrete fix, not just a link to a generic standard.</li>
+<li>Includes a retest after fixes, so you can show the problems are closed.</li>
+</ul>
+<p>And make sure testing only happens on systems you own or are authorised to test, under a written scope.</p>
+<h2>How we can help</h2>
+<p>Pixalbotics runs application security audits and penetration tests on web apps, mobile apps and APIs for clients worldwide, and specialises in fixing apps built with AI coding tools. Critical findings, such as leaked keys, are flagged immediately rather than waiting for the final report. Learn more on our <a href="https://www.pixalbotic.com/services/app-security">app security service page</a> or <a href="https://www.pixalbotic.com/contact">get in touch</a>.</p>
