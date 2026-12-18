@@ -34,7 +34,7 @@ const CORNER_LINES: Record<
   },
 };
 
-/** Corner-zone inward tilt + purple corner outline on hover. */
+/** Corner-zone inward tilt + blue corner outline on hover. */
 export default function CornerTilt({
   children,
   className = '',
@@ -114,7 +114,7 @@ export default function CornerTilt({
       >
         {children}
 
-        {/* Purple L-outline on active corner — draws along both edges */}
+        {/* Blue L-outline on active corner — draws along both edges */}
         <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-sm" aria-hidden>
           {(['tl', 'tr', 'bl', 'br'] as const).map((corner) => {
             const on = activeCorner === corner;
@@ -122,12 +122,12 @@ export default function CornerTilt({
             return (
               <React.Fragment key={corner}>
                 <span
-                  className={`absolute h-[2px] bg-pb-accent shadow-[0_0_10px_rgba(118,87,246,0.85)] transition-[width,opacity] duration-300 ease-out ${pos.h} ${
+                  className={`absolute h-[2px] bg-pb-accent shadow-[0_0_10px_rgba(10,108,240,0.85)] transition-[width,opacity] duration-300 ease-out ${pos.h} ${
                     on ? 'w-[42%] opacity-100' : 'w-0 opacity-0'
                   }`}
                 />
                 <span
-                  className={`absolute w-[2px] bg-pb-accent shadow-[0_0_10px_rgba(118,87,246,0.85)] transition-[height,opacity] duration-300 ease-out ${pos.v} ${
+                  className={`absolute w-[2px] bg-pb-accent shadow-[0_0_10px_rgba(10,108,240,0.85)] transition-[height,opacity] duration-300 ease-out ${pos.v} ${
                     on ? 'h-[42%] opacity-100' : 'h-0 opacity-0'
                   }`}
                 />

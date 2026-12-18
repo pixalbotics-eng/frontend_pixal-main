@@ -131,7 +131,7 @@ export default function BlogDetailClient({ slug, initialBlog }: Props) {
                 <h2 className="mt-2 font-display text-2xl font-semibold text-pb-text">{hub.name} by Pixalbotics</h2>
                 <p className="mt-2 text-pb-muted">{hub.pitch}</p>
                 <div className="mt-4 flex flex-wrap gap-3">
-                  <Link href={hub.path} className="rounded-full bg-pb-accent px-5 py-2.5 font-medium text-white transition hover:bg-[#6849e8]">
+                  <Link href={hub.path} className="rounded-full bg-pb-accent px-5 py-2.5 font-medium text-white transition hover:bg-[#0057d6]">
                     Explore {hub.name}
                   </Link>
                   <Link href="/booking" className="rounded-full border border-pb-border bg-pb-surface px-5 py-2.5 font-medium text-pb-text transition hover:border-pb-accent/40">
@@ -150,7 +150,7 @@ export default function BlogDetailClient({ slug, initialBlog }: Props) {
           <div className="mt-12 border-t border-pb-border pt-8">
             <h3 className="mb-4 font-display text-xl font-semibold text-pb-text">Share this article</h3>
             <div className="flex flex-wrap gap-3">
-              <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(blog.name)}&url=${encodeURIComponent(`${SITE_URL}${blogPath(blog)}`)}`} target="_blank" rel="noopener noreferrer" className="rounded-full bg-pb-accent px-5 py-2.5 font-medium text-white transition hover:bg-[#6849e8]">
+              <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(blog.name)}&url=${encodeURIComponent(`${SITE_URL}${blogPath(blog)}`)}`} target="_blank" rel="noopener noreferrer" className="rounded-full bg-pb-accent px-5 py-2.5 font-medium text-white transition hover:bg-[#0057d6]">
                 Twitter
               </a>
               <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${SITE_URL}${blogPath(blog)}`)}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-pb-border bg-pb-surface px-5 py-2.5 font-medium text-pb-text transition hover:border-pb-accent/40">

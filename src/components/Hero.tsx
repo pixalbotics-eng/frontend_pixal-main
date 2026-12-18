@@ -80,8 +80,8 @@ export default function Hero() {
           backgroundImage: [
             'radial-gradient(ellipse 70% 80% at 78% 48%, rgba(8,18,36,0.95) 0%, transparent 62%)',
             'radial-gradient(ellipse 45% 50% at 72% 42%, rgba(57,120,232,0.12) 0%, transparent 55%)',
-            'radial-gradient(ellipse 40% 45% at 68% 55%, rgba(118,87,246,0.14) 0%, transparent 58%)',
-            'radial-gradient(ellipse 35% 40% at 12% 70%, rgba(118,87,246,0.06) 0%, transparent 55%)',
+            'radial-gradient(ellipse 40% 45% at 68% 55%, rgba(10,108,240,0.14) 0%, transparent 58%)',
+            'radial-gradient(ellipse 35% 40% at 12% 70%, rgba(10,108,240,0.06) 0%, transparent 55%)',
           ].join(', '),
         }}
         aria-hidden
@@ -148,7 +148,7 @@ export default function Hero() {
               className="pointer-events-none absolute left-1/2 top-[38%] h-[55%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-90 blur-[70px]"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(90,180,255,0.28) 0%, rgba(118,87,246,0.18) 35%, transparent 70%)',
+                  'radial-gradient(circle, rgba(90,180,255,0.28) 0%, rgba(10,108,240,0.18) 35%, transparent 70%)',
               }}
               aria-hidden
             />
@@ -199,7 +199,7 @@ export default function Hero() {
                 className="pointer-events-none absolute inset-0 mix-blend-soft-light opacity-40"
                 style={{
                   background:
-                    'radial-gradient(ellipse 50% 45% at 52% 40%, rgba(118,87,246,0.45), transparent 70%)',
+                    'radial-gradient(ellipse 50% 45% at 52% 40%, rgba(10,108,240,0.45), transparent 70%)',
                 }}
                 aria-hidden
               />

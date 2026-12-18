@@ -11,7 +11,7 @@ type Particle = {
   r: number;
 };
 
-const ACCENT = '118, 87, 246';
+const ACCENT = '10, 108, 240';
 const BLUE = '57, 120, 232';
 
 export default function HeroParticleNetwork() {

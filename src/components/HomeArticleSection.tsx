@@ -51,7 +51,7 @@ export default function HomeArticleSection() {
           ))}
         </div>
 
-        <div className="mt-8 rounded-3xl border border-blue-100 bg-linear-to-br from-blue-50/70 via-white to-purple-50/60 p-6 sm:p-8">
+        <div className="mt-8 rounded-3xl border border-blue-100 bg-linear-to-br from-blue-50/70 via-white to-sky-50/60 p-6 sm:p-8">
           <h2 className="mb-4 text-3xl font-semibold text-gray-900">{ha.closing.title}</h2>
           {ha.closing.paragraphs.map((para, i) => (
             <p

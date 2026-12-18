@@ -203,7 +203,7 @@ export default function Projects({ initialProjects = [] }: { initialProjects?: P
                 }}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${
                   active
-                    ? 'bg-gradient-to-r from-pb-accent to-pb-blue text-white shadow-[0_10px_30px_-12px_rgba(118,87,246,0.7)]'
+                    ? 'bg-gradient-to-r from-pb-accent to-pb-blue text-white shadow-[0_10px_30px_-12px_rgba(10,108,240,0.7)]'
                     : 'border border-pb-border bg-transparent text-pb-text hover:border-pb-accent/40'
                 }`}
               >

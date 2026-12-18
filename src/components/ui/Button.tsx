@@ -25,7 +25,7 @@ export default function Button({
     'font-medium inline-flex items-center justify-center gap-2 font-sans transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pb-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-pb-bg disabled:opacity-50 disabled:pointer-events-none';
 
   const variants = {
-    primary: 'bg-pb-accent text-white hover:bg-[#6849e8] rounded-full',
+    primary: 'bg-pb-accent text-white hover:bg-[#0057d6] rounded-full',
     secondary: 'bg-pb-surface text-pb-text border border-pb-border hover:border-pb-accent/40 rounded-full',
     outline:
       'border border-white/25 bg-transparent text-pb-text hover:border-white/50 hover:bg-white/5 rounded-full',

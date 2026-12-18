@@ -130,7 +130,7 @@ export default function ServiceCategories() {
                     className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                     style={{
                       background:
-                        'radial-gradient(420px circle at 85% 0%, rgba(118,87,246,0.18), transparent 50%)',
+                        'radial-gradient(420px circle at 85% 0%, rgba(10,108,240,0.18), transparent 50%)',
                     }}
                     aria-hidden
                   />
@@ -140,7 +140,7 @@ export default function ServiceCategories() {
                       className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white transition-transform duration-300 group-hover:scale-105"
                       style={{
                         background:
-                          'linear-gradient(145deg, #9b8af5 0%, #7657f6 55%, #5a4fd4 100%)',
+                          'linear-gradient(145deg, #38a8ff 0%, #0a6cf0 55%, #0044c2 100%)',
                       }}
                     >
                       <Icon className="h-5 w-5" />

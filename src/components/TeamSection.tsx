@@ -218,7 +218,7 @@ export default function TeamSection() {
               href="/contact"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-block rounded-full bg-pb-accent px-8 py-4 font-medium text-white transition-colors hover:bg-[#6849e8]"
+              className="inline-block rounded-full bg-pb-accent px-8 py-4 font-medium text-white transition-colors hover:bg-[#0057d6]"
             >
               View Open Positions
             </motion.a>

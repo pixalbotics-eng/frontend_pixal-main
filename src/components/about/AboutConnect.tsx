@@ -39,12 +39,12 @@ export default function AboutConnect() {
         }}
         aria-hidden
       />
-      {/* Center purple beam / glow */}
+      {/* Center blue beam / glow */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 top-1/3"
         style={{
           background:
-            'radial-gradient(ellipse 55% 70% at 50% 100%, rgba(118,87,246,0.45) 0%, rgba(57,120,232,0.12) 40%, transparent 70%)',
+            'radial-gradient(ellipse 55% 70% at 50% 100%, rgba(10,108,240,0.45) 0%, rgba(57,120,232,0.12) 40%, transparent 70%)',
         }}
         aria-hidden
       />
@@ -82,14 +82,14 @@ export default function AboutConnect() {
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/contact"
-              className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#5b7cfa] via-[#7657f6] to-[#8b5cf6] px-8 text-sm font-semibold text-white shadow-[0_0_40px_rgba(118,87,246,0.45)] transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pb-accent/60"
+              className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#00a0f0] via-[#0a6cf0] to-[#0050f0] px-8 text-sm font-semibold text-white shadow-[0_0_40px_rgba(10,108,240,0.45)] transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pb-accent/60"
             >
               Get A Quote
               <ChevronRightIcon className="h-4 w-4" />
             </Link>
             <Link
               href="/services"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#7657f6]/50 bg-[#7657f6]/15 px-8 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#7657f6]/80 hover:bg-[#7657f6]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pb-accent/60"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#0a6cf0]/50 bg-[#0a6cf0]/15 px-8 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#0a6cf0]/80 hover:bg-[#0a6cf0]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pb-accent/60"
             >
               View All Services
             </Link>

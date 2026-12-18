@@ -50,7 +50,7 @@ export default function PageHero({
               className="pointer-events-none absolute -left-16 -top-24 h-72 w-72 rounded-full opacity-70 blur-3xl"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(118,87,246,0.45) 0%, transparent 70%)',
+                  'radial-gradient(circle, rgba(10,108,240,0.45) 0%, transparent 70%)',
               }}
               aria-hidden
             />
