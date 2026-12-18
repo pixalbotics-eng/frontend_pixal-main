@@ -551,7 +551,7 @@
       "title": "Trustpilot Reviews",
       "subtitle": "Read and write reviews for Pixalbotics.",
       "linkLabel": "Trustpilot",
-      "linkHref": "https://www.trustpilot.com/review/pixalbotics.com"
+      "linkHref": "https://www.trustpilot.com/review/pixalbotic.com"
     }
   },
   "footer": {
@@ -627,7 +627,7 @@
       },
       {
         "name": "LinkedIn",
-        "href": "https://www.linkedin.com/company/pixalbotics",
+        "href": "https://www.linkedin.com/company/pixalbotic",
         "color": "hover:text-blue-400"
       },
       {

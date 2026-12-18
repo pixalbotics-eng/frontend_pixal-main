@@ -49,12 +49,13 @@ function getSeoEnv() {
 }
 
 const DEFAULT_SAME_AS = [
-  "https://www.linkedin.com/company/pixalbotics",
+  "https://www.linkedin.com/company/pixalbotic",
   "https://www.instagram.com/Pixal_Botics",
   "https://www.facebook.com/share/1CaExqPQG4",
   "https://clutch.co/profile/pixalbotics",
   "https://themanifest.com/company/pixalbotics",
-  "https://www.trustpilot.com/review/pixalbotics.com",
+  "https://www.trustpilot.com/review/pixalbotic.com",
+  "https://www.goodfirms.co/company/pixalbotics",
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
