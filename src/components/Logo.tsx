@@ -1,55 +1,28 @@
-'use client';
-
-import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useReducedMotion } from 'framer-motion';
-import { NAV_LOGO } from '@/images';
+import { HEADER_LOGO } from '@/images';
 
 interface LogoProps {
   className?: string;
-  showText?: boolean;
 }
 
-export default function Logo({ className = '', showText = true }: LogoProps) {
-  const reduceMotion = useReducedMotion();
-  const [introFlip, setIntroFlip] = useState(false);
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    const id = window.requestAnimationFrame(() => setIntroFlip(true));
-    return () => window.cancelAnimationFrame(id);
-  }, [reduceMotion]);
-
+/** Full transparent PIXALBOTICS lockup used in the navbar and footer. */
+export default function Logo({ className = '' }: LogoProps) {
   return (
     <Link
       href="/"
-      className={`group inline-flex h-auto items-center gap-2.5 sm:gap-3 ${className}`}
+      className={`inline-flex h-auto shrink-0 items-center ${className}`}
       aria-label="Pixalbotics home"
     >
-      <span className="relative block h-9 w-11 shrink-0 [perspective:480px] sm:h-10 sm:w-12">
-        <span
-          className={`pb-logo-mark relative block h-full w-full ${
-            introFlip ? 'pb-logo-mark--intro' : ''
-          }`}
-          onAnimationEnd={() => setIntroFlip(false)}
-        >
-          <Image
-            src={NAV_LOGO}
-            alt="Pixalbotics"
-            fill
-            sizes="48px"
-            className="object-contain object-center"
-            priority
-          />
-        </span>
-      </span>
-      {showText && (
-        <span className="pb-logo-wordmark inline-flex items-center leading-none">
-          <span className="pb-logo-wordmark__title">PIXALBOTICS</span>
-          <span className="pb-logo-wordmark__dot">.</span>
-        </span>
-      )}
+      <Image
+        src={HEADER_LOGO}
+        alt="Pixalbotics — World of AI"
+        width={1200}
+        height={252}
+        sizes="(min-width: 1024px) 280px, 220px"
+        className="h-10 w-auto sm:h-12 lg:h-[3.9rem]"
+        priority
+      />
     </Link>
   );
 }

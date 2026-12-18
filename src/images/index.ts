@@ -10,6 +10,8 @@ import heroSoftware from '@/assets/hero1.png';
 export const BRAND_LOGO = '/images/Logo/Logo.jpeg';
 /** Icon mark only, transparent bg — navbar + footer */
 export const NAV_LOGO = '/images/Logo/nav-logo.png';
+/** Full "PIXALBOTICS · World of AI" lockup, transparent bg — navbar + footer */
+export const HEADER_LOGO = '/images/Logo/pixalbotics-logo-transparent.png';
 
 export const images = {
   logo: BRAND_LOGO,
