@@ -21,6 +21,7 @@ import {
 } from './ui/Icons';
 import siteContent from '@/data/site-content.json';
 import Container from './ui/Container';
+import { COUNTRY_PAGES } from '@/data/country-pages';
 
 const ft = siteContent.footer;
 
@@ -275,6 +276,19 @@ export default function Footer() {
               </div>
             </div>
           </div>
+
+          {/* Regions we serve — sitewide links to the country landing pages */}
+          <nav
+            aria-label="Regions we serve"
+            className="relative z-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 px-6 py-4 text-sm text-white/45 sm:px-8 lg:px-12 xl:px-16"
+          >
+            <span className="font-semibold text-white/70">Where we work:</span>
+            {COUNTRY_PAGES.map((c) => (
+              <Link key={c.path} href={c.path} className="hover:text-white">
+                {c.label}
+              </Link>
+            ))}
+          </nav>
 
           {/* Copyright */}
           <div className="relative z-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 px-6 py-5 sm:flex-row sm:px-8 lg:px-12 xl:px-16">

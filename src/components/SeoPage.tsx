@@ -61,6 +61,7 @@ export default function SeoPage({
                     "United Kingdom",
                     "Australia",
                     "United Arab Emirates",
+                    "Pakistan",
                     "Worldwide",
                   ],
                 },

@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { SEO_BLOG_POSTS, SERVICE_PAGES, SITE_URL } from "@/lib/seo";
 import { API_BASE_URL } from "@/api/config";
 import { blogPath, projectPath } from "@/lib/slug";
+import { COUNTRY_PAGE_PATHS } from "@/data/country-pages";
+import { isOffTopicBlog } from "@/lib/off-topic";
 
 const baseUrl = SITE_URL;
 const apiUrl = API_BASE_URL.replace(/\/$/, "");
@@ -69,6 +71,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // AI solutions is the primary commercial / AI-SEO landing page.
       priority: path.includes("ai-solutions") ? 0.95 : 0.85,
     })),
+    ...COUNTRY_PAGE_PATHS.map((path) => ({
+      url: `${baseUrl}${path}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     ...SEO_BLOG_POSTS.map((post) => ({
       url: `${baseUrl}/blogs/${post.slug}`,
       lastModified: new Date(),
@@ -77,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  const blogUrls: MetadataRoute.Sitemap = blogs.map((b) => ({
+  const blogUrls: MetadataRoute.Sitemap = blogs.filter((b) => !isOffTopicBlog(b.name)).map((b) => ({
     url: `${baseUrl}${blogPath(b)}`,
     lastModified: lastMod(b),
     changeFrequency: "weekly" as const,

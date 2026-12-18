@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "Pixalbotics",
-    images: [{ url: "/pixalbotics-logo.png", width: 512, height: 512, alt: "Pixalbotics logo" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pixalbotics — custom software & AI development company" }],
   },
 };
 

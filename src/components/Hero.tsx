@@ -93,15 +93,15 @@ export default function Hero() {
           data-hero-copy
           className="relative z-20 max-w-none min-w-0 lg:col-span-7 xl:col-span-7"
         >
-          <motion.p
+          <motion.h1
             {...fade(0)}
             className="pb-section-label mb-5 flex items-center gap-3 text-pb-text"
           >
             <span className="inline-block h-px w-8 bg-pb-accent" aria-hidden />
             {heroCopy.badge}
-          </motion.p>
+          </motion.h1>
 
-          <motion.h1
+          <motion.p
             id="hero-heading"
             {...fade(0.08)}
             className="font-display max-w-[18ch] min-w-0 overflow-wrap-anywhere font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:max-w-none"
@@ -114,7 +114,7 @@ export default function Hero() {
               <span className="text-pb-accent">{heroCopy.titleAccent}</span>{' '}
               {heroCopy.titleLine3After}
             </span>
-          </motion.h1>
+          </motion.p>
 
           <motion.p
             {...fade(0.16)}
