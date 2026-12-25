@@ -47,6 +47,7 @@ const serviceLinks = [
   { label: 'App Security', href: '/services/app-security' },
   { label: 'Digital Signage', href: '/services/digital-signage' },
   { label: 'Digital Marketing', href: '/services/digital-marketing' },
+  { label: 'HRMS', href: '/hrms' },
 ];
 
 const connectChecks = [

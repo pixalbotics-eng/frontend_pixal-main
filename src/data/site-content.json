@@ -70,6 +70,11 @@
         "label": "Digital Marketing",
         "href": "/services/digital-marketing",
         "description": "Brand systems and growth campaigns"
+      },
+      {
+        "label": "HRMS (Early Access)",
+        "href": "/hrms",
+        "description": "HR, ERP and team chat in one system"
       }
     ],
     "cta": {
