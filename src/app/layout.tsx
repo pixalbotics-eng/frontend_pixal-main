@@ -181,6 +181,13 @@ export default function RootLayout({
           },
           {
             "@type": "ContactPoint",
+            contactType: "sales",
+            telephone: "+1-945-403-8225",
+            areaServed: ["US", "CA"],
+            availableLanguage: ["English"],
+          },
+          {
+            "@type": "ContactPoint",
             contactType: "customer support",
             telephone: "+92-343-1743916",
             areaServed: ["US", "GB", "AU", "AE", "PK", "Worldwide"],

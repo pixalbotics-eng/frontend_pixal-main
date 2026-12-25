@@ -10,6 +10,8 @@ import { MailIcon, PhoneIcon, ClockIcon, StarIcon, WhatsAppIcon } from './ui/Ico
 import {
   UK_PHONE_DISPLAY,
   UK_PHONE_E164,
+  US_PHONE_DISPLAY,
+  US_PHONE_E164,
   UK_PHONE_WA_DIGITS,
   PK_SALES_PHONE_DISPLAY,
   PK_SALES_PHONE_E164,
@@ -360,6 +362,15 @@ export default function ContactSection() {
                         className="text-pb-accent hover:text-blue-700 transition-colors block"
                       >
                         {UK_PHONE_DISPLAY}
+                      </a>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-pb-muted uppercase tracking-wide mb-1">USA</p>
+                      <a
+                        href={`tel:${US_PHONE_E164}`}
+                        className="text-pb-accent hover:text-blue-700 transition-colors block"
+                      >
+                        {US_PHONE_DISPLAY}
                       </a>
                     </div>
                     <div>

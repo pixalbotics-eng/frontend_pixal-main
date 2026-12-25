@@ -7,6 +7,8 @@ import Logo from './Logo';
 import {
   UK_PHONE_DISPLAY,
   UK_PHONE_E164,
+  US_PHONE_DISPLAY,
+  US_PHONE_E164,
   PK_SALES_PHONE_DISPLAY,
   PK_SALES_PHONE_E164,
 } from '@/config/contact';
@@ -253,6 +255,15 @@ export default function Footer() {
                       >
                         <PhoneIcon className="h-3.5 w-3.5 text-[#4fa3f7]" />
                         {UK_PHONE_DISPLAY}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href={`tel:${US_PHONE_E164}`}
+                        className="inline-flex items-center gap-2 hover:text-white"
+                      >
+                        <PhoneIcon className="h-3.5 w-3.5 text-[#4fa3f7]" />
+                        {US_PHONE_DISPLAY}
                       </a>
                     </li>
                     <li>
