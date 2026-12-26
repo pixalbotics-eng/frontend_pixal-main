@@ -1,0 +1,51 @@
+{
+  "slug": "own-ai-without-gpu",
+  "title": "Can You Build Your Own AI Without a GPU or an API? We Tried",
+  "question": "Can a small business or a person at home make a working AI from zero, with no graphics card, no paid API and no ready-made model?",
+  "finding": "Yes, for one clear job. We trained a spam filter from zero in about a second on a small server, and it was right on about 98 percent of new messages. A general chat assistant still needs a model someone else has trained.",
+  "area": "AI",
+  "publishedAt": "2026-12-26",
+  "updatedAt": "2026-12-26",
+  "setup": "Python 3.13, PyTorch 2.16.0, Intel Xeon 2.10 GHz with 2 cores, 7 GB memory, no GPU. Five runs of the spam filter, three runs of the writer. Download the spam data from the UCI link below. The writer reads any plain text file; we used a 1 MB collection of Shakespeare.",
+  "files": [
+    {
+      "label": "Spam filter script",
+      "href": "/research/own-ai-without-gpu/spam_filter.py"
+    },
+    {
+      "label": "Writer script",
+      "href": "/research/own-ai-without-gpu/tiny_writer.py"
+    },
+    {
+      "label": "Server speed script",
+      "href": "/research/own-ai-without-gpu/server_speed.py"
+    },
+    {
+      "label": "Full results with writing samples (JSON)",
+      "href": "/research/own-ai-without-gpu/results.json"
+    }
+  ],
+  "sources": [
+    {
+      "title": "UCI Machine Learning Repository: SMS Spam Collection by Almeida, Hidalgo and Yamakami (CC BY 4.0)",
+      "url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection"
+    },
+    {
+      "title": "Meta: Introducing Meta Llama 3",
+      "url": "https://ai.meta.com/blog/meta-llama-3/"
+    },
+    {
+      "title": "Reconciling Kaplan and Chinchilla Scaling Laws (training cost rule)",
+      "url": "https://arxiv.org/pdf/2406.12907"
+    },
+    {
+      "title": "llama.cpp project guide",
+      "url": "https://github.com/ggml-org/llama.cpp"
+    },
+    {
+      "title": "It's FOSS: Can You Run LLMs Locally Without a GPU?",
+      "url": "https://itsfoss.com/testing-local-llms-without-gpu/"
+    }
+  ],
+  "content": "<p><strong>Short answer:</strong> yes, if the AI has one clear job. On a small server with no graphics card, we trained a spam filter from zero in about one second, and it was right on about 98 of every 100 new messages. A general assistant that chats about anything is a different story. You can run one at home without a GPU, but you need a model that somebody else has already trained.</p>\n<h2>Three ways to have your own AI</h2>\n<table>\n<thead><tr><th>Way</th><th>GPU needed</th><th>Ready-made model needed</th><th>Good for</th></tr></thead>\n<tbody>\n<tr><td>Train a small model for one job</td><td>No</td><td>No</td><td>Sorting messages, spotting spam, routing requests</td></tr>\n<tr><td>Run a free open model on your own machine</td><td>No, but slower without one</td><td>Yes, downloaded once</td><td>Private chat, summaries, drafts</td></tr>\n<tr><td>Train a ChatGPT-style model from zero</td><td>Yes, a very large number</td><td>No</td><td>Very large companies and labs</td></tr>\n</tbody>\n</table>\n<p>None of the three needs a paid API.</p>\n<h2>Test 1: an AI with one job, trained from zero</h2>\n<p>We used a public set of text messages marked as spam or not spam. After removing repeats, 5,171 messages were left. We trained on 80 percent and tested on the rest, which the model had never seen. We did this five times with different splits.</p>\n<table>\n<thead><tr><th>What we measured</th><th>Result</th></tr></thead>\n<tbody>\n<tr><td>Training time</td><td>0.95 to 0.98 seconds</td></tr>\n<tr><td>Correct answers on new messages</td><td>97.58 to 98.74 percent</td></tr>\n<tr><td>Score if you always guess \"not spam\"</td><td>87.15 to 89.28 percent</td></tr>\n<tr><td>Spam caught, all five tests together</td><td>568 of 631</td></tr>\n<tr><td>Good messages blocked by mistake</td><td>40 of 4,544</td></tr>\n<tr><td>Size of the finished model</td><td>1.28 MB</td></tr>\n</tbody>\n</table>\n<p>It is not perfect. It missed 63 spam messages and blocked 40 good ones, so a real inbox still needs a folder where a person can check. But this is a working AI, made from nothing, with no model from anyone else.</p>\n<h2>Test 2: an AI that writes, trained from zero</h2>\n<p>Next we built a tiny version of the type of model behind modern chat tools. We gave it about one million characters of Shakespeare and six minutes of training. We ran it three times.</p>\n<table>\n<thead><tr><th>Training time</th><th>Real words in its writing</th></tr></thead>\n<tbody>\n<tr><td>1 minute</td><td>48.0 to 55.5 percent</td></tr>\n<tr><td>3 minutes</td><td>74.9 to 82.7 percent</td></tr>\n<tr><td>6 minutes</td><td>88.7 to 90.6 percent</td></tr>\n</tbody>\n</table>\n<p>It learned spelling, line breaks and how a play looks on the page. It did not learn meaning. We asked, \"What is the capital of France?\" One answer began: \"Or accord we bawd to set alone, That yet she gettled and stands supple thee to be\".</p>\n<p>That is the honest limit of a small home-made writer. It copies the shape of the text it saw, and it knows nothing else.</p>\n<h2>Why not just train it for longer?</h2>\n<p>Because the gap is enormous. Our writer has 826,433 adjustable numbers and read about one million characters. Meta says its Llama 3 models were trained on more than 15 trillion tokens, which are pieces of words, and the smaller version has 8 billion adjustable numbers.</p>\n<p>We measured the speed of our server and used a common rule for training cost. By that rough estimate, training a model of that size on our server would take about 66,000 years.</p>\n<h2>How to use AI at home without a GPU or an API</h2>\n<p>For chat, use an open model that is already trained. A free program called llama.cpp runs such models on a normal processor. Its guide gives this command to start with a small model:</p>\n<pre><code>llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF</code></pre>\n<p>The model is downloaded the first time. After that, your questions are answered on your own computer. We did not test this part ourselves. The website It's FOSS did, on an older laptop with about 12 GB of memory and no graphics card in use. It measured roughly 34 to 36 tokens per second with a very small model and about 3 to 4 with models of 7 billion numbers and more. Small models are quick but make more mistakes. Large ones answer better and make you wait.</p>\n<h2>How to put it on your own server</h2>\n<ol>\n<li><strong>Write down one job.</strong> \"Sort support emails into five groups\" is a job. \"Do AI\" is not.</li>\n<li><strong>Collect examples.</strong> Export old messages with the right answer next to each one. Remove names, phone numbers and other private details first.</li>\n<li><strong>Beat a simple guess.</strong> Compare the model with the easiest possible answer, as we did with \"not spam\". If it does not win clearly, do not use it.</li>\n<li><strong>Test on examples it has not seen.</strong> Remove repeated messages, or the score will look better than it is.</li>\n<li><strong>Keep it private.</strong> Let only your own app reach the model. Do not open its port to the internet without a login.</li>\n<li><strong>Keep a person in the loop.</strong> Send unsure cases to someone, and use their corrections to train the next version.</li>\n</ol>\n<h2>Which way should you choose?</h2>\n<ul>\n<li>You have examples and a repeated decision: train a small model for that job.</li>\n<li>You need text written or explained, and the data must stay with you: run an open model on your own machine.</li>\n<li>You need the strongest answers and the data may leave your company: a paid API can still be the sensible choice.</li>\n</ul>\n<h2>Limits of this test</h2>\n<ul>\n<li>We used one rented server with 2 processor cores and 7 GB of memory. Your computer will be faster or slower.</li>\n<li>The spam messages are in English and were collected years ago. New spam, or other languages, will give different scores.</li>\n<li>Our writer only read Shakespeare, so it could not have known the capital of France. We asked to show that writing well and knowing facts are different things.</li>\n<li>\"Real words\" means words that appear in the training text. It does not mean the sentences make sense.</li>\n<li>The 66,000 years figure is a rough estimate that ignores memory limits. The model would not even fit on this server.</li>\n</ul>"
+}

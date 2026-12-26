@@ -122,9 +122,9 @@ export default async function StudyPage({ params }: Props) {
           </section>
 
           <p className="mt-10 border-t border-pb-border pt-8 leading-7 text-pb-muted">
-            Want this checked in your own app? See our{" "}
-            <Link href="/services/app-security" className={link}>
-              app security service
+            {s.area.startsWith("AI") ? "Have a repeated job that a small AI could do?" : "Want this checked in your own app?"} See our{" "}
+            <Link href={s.area.startsWith("AI") ? "/services/ai-solutions" : "/services/app-security"} className={link}>
+              {s.area.startsWith("AI") ? "AI solutions" : "app security service"}
             </Link>{" "}
             or{" "}
             <Link href="/booking" className={link}>

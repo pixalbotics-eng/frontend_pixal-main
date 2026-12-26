@@ -1,0 +1,196 @@
+{
+  "server": {
+    "cpu": "Intel Xeon 2.10 GHz, 2 cores",
+    "memoryGB": 7,
+    "gpu": null,
+    "python": "3.13.18"
+  },
+  "spamFilter": {
+    "torch": "2.16.0+cu132",
+    "messagesAfterRemovingRepeats": 5171,
+    "parameters": 320017,
+    "sizeMB": 1.28,
+    "runs": [
+      {
+        "seed": 0,
+        "trainMessages": 4136,
+        "testMessages": 1035,
+        "trainSeconds": 0.97,
+        "accuracyPercent": 97.58,
+        "alwaysSayNotSpamPercent": 87.15,
+        "spamInTest": 133,
+        "spamCaught": 119,
+        "goodMessagesBlocked": 11,
+        "millisecondsPerMessage": 0.033
+      },
+      {
+        "seed": 1,
+        "trainMessages": 4136,
+        "testMessages": 1035,
+        "trainSeconds": 0.95,
+        "accuracyPercent": 98.16,
+        "alwaysSayNotSpamPercent": 87.44,
+        "spamInTest": 130,
+        "spamCaught": 121,
+        "goodMessagesBlocked": 10,
+        "millisecondsPerMessage": 0.034
+      },
+      {
+        "seed": 2,
+        "trainMessages": 4136,
+        "testMessages": 1035,
+        "trainSeconds": 0.97,
+        "accuracyPercent": 97.87,
+        "alwaysSayNotSpamPercent": 87.54,
+        "spamInTest": 129,
+        "spamCaught": 118,
+        "goodMessagesBlocked": 11,
+        "millisecondsPerMessage": 0.034
+      },
+      {
+        "seed": 3,
+        "trainMessages": 4136,
+        "testMessages": 1035,
+        "trainSeconds": 0.98,
+        "accuracyPercent": 97.68,
+        "alwaysSayNotSpamPercent": 87.63,
+        "spamInTest": 128,
+        "spamCaught": 110,
+        "goodMessagesBlocked": 6,
+        "millisecondsPerMessage": 0.033
+      },
+      {
+        "seed": 4,
+        "trainMessages": 4136,
+        "testMessages": 1035,
+        "trainSeconds": 0.97,
+        "accuracyPercent": 98.74,
+        "alwaysSayNotSpamPercent": 89.28,
+        "spamInTest": 111,
+        "spamCaught": 100,
+        "goodMessagesBlocked": 2,
+        "millisecondsPerMessage": 0.034
+      }
+    ]
+  },
+  "tinyWriter": {
+    "torch": "2.16.0+cu132",
+    "parameters": 826433,
+    "sizeMB": 3.31,
+    "trainingCharacters": 1003854,
+    "peakMemoryMB": 1033,
+    "runs": [
+      {
+        "seed": 0,
+        "scoreBeforeTraining": 4.29,
+        "checks": [
+          {
+            "minutes": 1,
+            "steps": 475,
+            "heldOutLoss": 2.065,
+            "percentRealWords": 55.5,
+            "charactersPerSecond": 472,
+            "sample": "And you; o\nThe mose slon, where mice hare the and bend of forn\nI pray, my ast so of heaven barpen to low!\n\nThis my whand of hat he hawnes sh ken.\n\nQUCASTIO:\nYeave here gad my such! met grerous its,\nMer with o my foorenw thon droshon af hasom this sear ancry\nDuce merout sarte the caingnt.\n\nQUCOMETEO:\nThat come is a abert he with toll that it so my sars\nKice cromes his kee ony.\n keal as and cond lan"
+          },
+          {
+            "minutes": 3,
+            "steps": 1434,
+            "heldOutLoss": 1.709,
+            "percentRealWords": 74.9,
+            "charactersPerSecond": 469,
+            "sample": "By heaventless:\nNot for than us the prince,\nI would not the days to poor ealt, so? I'll the\nhave the givest that her for the whomeound them.\n\nWARWICK:\nDo merce; but which have men\nTo the sun strinks an hither tear death.\n\nLADY ANDUS:\nNo, measuret of Muntague to; faund we wontay,\nKing and the deauty brittly to me with a worm.\n\nNORIUS:\nO towell that's liver childge atterlenger,\nYou and that shame to"
+          },
+          {
+            "minutes": 6,
+            "steps": 2859,
+            "heldOutLoss": 1.585,
+            "percentRealWords": 90.6,
+            "charactersPerSecond": 482,
+            "sample": "Lord Paulenary:\n'Twill I spoke you the loves let it to rule\nOf it it will sleepon me some so them, do woy.\n\nBENVOLIO:\nMadam, if they incriment again; and I must\nAnd may be at in devileted to seem, when the colour,\nHe day some not that right it be bold.\n\nSIR MONTAGUE:\nO your lord, my lord, and to him.--Kind,\nWhat I could begging in heaven. See, these heavensed?\n\nGREGORY:\nFor hother desired we till "
+          }
+        ],
+        "questionTest": {
+          "asked": "What is the capital of France?",
+          "answer": "Master to do answer, shall not our oaths tation.\n\nROMEO:\nHa! and bround did heavy and post.\n\nLUCIO:\n'Twill a I richer fire grant, bosom you,\nlet your Rome accus"
+        }
+      },
+      {
+        "seed": 1,
+        "scoreBeforeTraining": 4.355,
+        "checks": [
+          {
+            "minutes": 1,
+            "steps": 479,
+            "heldOutLoss": 2.04,
+            "percentRealWords": 53.5,
+            "charactersPerSecond": 475,
+            "sample": "Cio, shann to dandem my, whll no shace of my hathes for hom;\nOn thrake it rights frerences: bul co\nmakers your or be the wally onot wilt yould loveld deather ald,\nYomen.\n\nDORINUS:\nAnd lod and whablo by atke dord and comard.\n\nSARY:\nBe a must, to and the chine rester:\nThathe flion priends mavill our of hers?\n\nProod fere:ce as and forence sim,\nWhatt uns no he, the bere dre so.\n\nLers Prawnce, jue. I h"
+          },
+          {
+            "minutes": 3,
+            "steps": 1467,
+            "heldOutLoss": 1.711,
+            "percentRealWords": 81.1,
+            "charactersPerSecond": 497,
+            "sample": "Ay\nHAR II:\nIrad, see.\n\nBRUTUS:\nThen if thy soles here rest rever you; let to one,\nI see, an igh play one in the sight.\n\nWARWICK:\n\nSound Welre's gond, both\nAnd allike tongue,\nAnd I when have where leaven and founts sign: low she\nThyself hear in else finess thou\nPard hitel of dear uncle sucpenty-'\nBrest thy balest unsues any sue shame she,\nO'll seet think,' thou hast with thy Lady heart of\nrichie a "
+          },
+          {
+            "minutes": 6,
+            "steps": 2932,
+            "heldOutLoss": 1.592,
+            "percentRealWords": 88.7,
+            "charactersPerSecond": 485,
+            "sample": "\nCLIFFORD:\nIt is that?\n\nBUCKINGHAM:\nHelp the life! away art that fellows. There in steep,\nThey shall will dead to apparent of me; nor I'll aid.\n\nGLOUCESTER:\nI now that shed a priltion of my reconsel; the worse:\nWhere never side, not departing and doom live,\nFor here I was our fair into the orators;\nWhere comes doth the rrook of your leaved\nMargaret, marks in our bornshmen's senses\nHere slain nor s"
+          }
+        ],
+        "questionTest": {
+          "asked": "What is the capital of France?",
+          "answer": "The smoth than of the rock of good my cause.\n\nSLY:\nSay I am servant for Came is the fietty;\nWe must laced to be sun out of the adothers, and\nWis ild bed?\n\nVIRGI"
+        }
+      },
+      {
+        "seed": 2,
+        "scoreBeforeTraining": 4.284,
+        "checks": [
+          {
+            "minutes": 1,
+            "steps": 493,
+            "heldOutLoss": 2.058,
+            "percentRealWords": 48.0,
+            "charactersPerSecond": 478,
+            "sample": "Se stere, Throu fromstantion, fee for blies,\nThat the why with not that the by your stooddnother.\n\nKIVING MARD SI:\nSome of thave I shall say sthim he andsthronicen,\nYour my mantere wold, as Compule sond to thale stly cambly\nThat sut las buciond ta somone uped mases ises,\nAs save, dary shal had the stlees night tery de he meare tommoned dle:\nOf that umblit and seacitiolaomon:\ns somake thy sonsore w"
+          },
+          {
+            "minutes": 3,
+            "steps": 1478,
+            "heldOutLoss": 1.706,
+            "percentRealWords": 82.7,
+            "charactersPerSecond": 499,
+            "sample": "Jull not as steen the given an the east.\n\nPRINCE:\nBy, I dear Parent me.\n\nDUKENTIO:\nFor the given me use is here to fear;\nOf their the mother, it centrant to creast.\n\nPAULINA:\nWhy, iun with this post love give man,\nWhate do tear you and the death?\nOur lord twent, the poor undo, my kin,\nAnd lambout of for grie?\n\nISABELLA:\nWith thithe long than usand meet.\n\nThird Cituse in the countrysh,\nFor well as "
+          },
+          {
+            "minutes": 6,
+            "steps": 2960,
+            "heldOutLoss": 1.585,
+            "percentRealWords": 89.4,
+            "charactersPerSecond": 495,
+            "sample": "I could indeed to report all strepartion earth,\nAnd this commend asses my service flight\nWhere to that will I loved as it; he set\nFor ound us for up and my fellow man-\nThat Tyrant, the offerench, that the aims\nTo might, name, that make of'er his exceless!\nThy house\nOf yound him inform as this he, the other war.\n\nPETRUCIIO:\nPetrunally, dost thou accessort love?\n\nCAGE:\nAnd gentle you wounds away the"
+          }
+        ],
+        "questionTest": {
+          "asked": "What is the capital of France?",
+          "answer": "Or accord we bawd to set alone,\nThat yet she gettled and stands supple thee to be\nAs it the king, what this her with the purses: and the arm\nThat is bler and th"
+        }
+      }
+    ]
+  },
+  "serverSpeed": {
+    "billionOperationsPerSecond": [
+      344.2,
+      336.9,
+      303.9
+    ],
+    "operationsNeeded": 7.2e+23,
+    "yearsAtBestSpeed": 66285
+  }
+}
