@@ -1,5 +1,6 @@
 import { API_BASE_URL } from "@/api/config";
 import type { Blog, Project, Testimonial } from "@/api";
+import { getBlogFeed, toCard } from "@/lib/blog-feed";
 
 /**
  * Server-side fetch for homepage sections so their content is present in the
@@ -26,8 +27,9 @@ export function getHomeProjects() {
   return getList<Project>("/api/projects?page=1&limit=6&sortBy=-createdAt", "projects");
 }
 
-export function getHomeBlogs() {
-  return getList<Blog>("/api/blogs?page=1&limit=3&sortBy=-createdAt", "blogs");
+export async function getHomeBlogs(): Promise<Blog[]> {
+  const { blogs } = await getBlogFeed(8000);
+  return blogs.slice(0, 3).map(toCard);
 }
 
 export function getHomeTestimonials() {

@@ -70,7 +70,7 @@ function BlogsPageInner() {
   const fetchBlogs = useCallback(() => {
     setLoading(true);
     blogsApi
-      .getAll({ page: pageFromUrl, limit: PAGE_SIZE, sortBy: '-createdAt' })
+      .getFeed({ page: pageFromUrl, limit: PAGE_SIZE })
       .then((res) => {
         const list = res.data?.blogs ?? [];
         if (list.length === 0 && pageFromUrl > 1) {
@@ -114,6 +114,7 @@ function BlogsPageInner() {
         className="pb-section relative w-full overflow-hidden border-b border-pb-border bg-pb-bg"
       >
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+          {SEO_BLOG_POSTS.length > 0 && (
           <div className="mb-12">
             <h2 className="mb-4 font-display text-2xl font-semibold text-pb-text sm:text-3xl">Featured SEO Guides</h2>
             <div className="grid gap-4 md:grid-cols-3">
@@ -129,6 +130,7 @@ function BlogsPageInner() {
               ))}
             </div>
           </div>
+          )}
           {loading ? (
             <div className="flex flex-col items-center justify-center py-16 text-pb-muted">
               <div className="mb-3 h-10 w-10 animate-spin rounded-full border-2 border-pb-border border-t-pb-accent" />

@@ -58,6 +58,17 @@ export const blogsApi = {
     };
   },
 
+  /** Public cards: backend posts and the posts kept in this repo, newest first. */
+  getFeed: async (params: { page: number; limit: number }) => {
+    const res = await fetch(`/api/blog-feed?page=${params.page}&limit=${params.limit}`);
+    if (!res.ok) throw new Error(`Blog feed ${res.status}`);
+    const json = await res.json();
+    return {
+      data: { blogs: (json?.data?.blogs ?? []) as Blog[] },
+      pagination: normalizeBackendPagination(json?.pagination, params.limit),
+    };
+  },
+
   getById: async (id: string) => {
     const response = await api.get<{ blog: Blog }>(API_ENDPOINTS.BLOG_BY_ID(id));
     return response;

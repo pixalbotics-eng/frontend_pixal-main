@@ -4,6 +4,7 @@ import { API_BASE_URL } from "@/api/config";
 import { blogPath, projectPath } from "@/lib/slug";
 import { COUNTRY_PAGE_PATHS } from "@/data/country-pages";
 import { isOffTopicBlog } from "@/lib/off-topic";
+import { localBlogs } from "@/lib/blog-feed";
 
 const baseUrl = SITE_URL;
 const apiUrl = API_BASE_URL.replace(/\/$/, "");
@@ -86,7 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  const blogUrls: MetadataRoute.Sitemap = blogs.filter((b) => !isOffTopicBlog(b.name)).map((b) => ({
+  const blogUrls: MetadataRoute.Sitemap = [...localBlogs, ...blogs].filter((b) => !isOffTopicBlog(b.name)).map((b) => ({
     url: `${baseUrl}${blogPath(b)}`,
     lastModified: lastMod(b),
     changeFrequency: "weekly" as const,

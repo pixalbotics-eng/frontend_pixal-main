@@ -14,6 +14,7 @@ import { blogPath } from '@/lib/slug';
 
 /** Each article links to the service hub it belongs to (topic clusters). */
 const SERVICE_HUBS: Array<{ path: string; name: string; pitch: string; words: RegExp }> = [
+  { path: '/services/app-security', name: 'App Security', pitch: 'We audit, test and fix web apps, including apps built with AI tools.', words: /security|secure|\bidor\b|penetration|leak|vulnerab|hack/i },
   { path: '/services/crm-gohighlevel', name: 'GoHighLevel & CRM', pitch: 'We set up and manage GoHighLevel and custom CRM systems that turn leads into booked calls.', words: /gohighlevel|\bghl\b|crm|speed to lead|lead follow|pipeline|snapshot/i },
   { path: '/services/digital-marketing', name: 'SEO, Branding & Marketing', pitch: 'We handle SEO, branding and landing pages so the right customers find you.', words: /\bseo\b|branding|logo|marketing|landing page|conversion/i },
   { path: '/services/mobile-app-development', name: 'Mobile App Development', pitch: 'We design and ship cross-platform mobile apps for iOS and Android.', words: /mobile app|react native|flutter|ios|android|app store/i },
@@ -119,7 +120,7 @@ export default function BlogDetailClient({ slug, initialBlog }: Props) {
           )}
           <div className="prose prose-invert prose-lg max-w-none rounded-sm border border-pb-border bg-pb-secondary p-5 sm:p-7">
             <div
-              className="space-y-6 text-base leading-relaxed text-pb-muted sm:text-lg prose-headings:font-display prose-headings:font-semibold prose-headings:text-pb-text prose-p:my-2 prose-a:text-pb-accent prose-strong:text-pb-text prose-ul:my-2 prose-ol:my-2"
+              className="pb-article space-y-6 text-base leading-relaxed text-pb-muted sm:text-lg prose-headings:font-display prose-headings:font-semibold prose-headings:text-pb-text prose-p:my-2 prose-a:text-pb-accent prose-strong:text-pb-text prose-ul:my-2 prose-ol:my-2"
               dangerouslySetInnerHTML={{ __html: blog.content ? prepareContent(blog.content, blog.name) : '<p>No content.</p>' }}
             />
           </div>

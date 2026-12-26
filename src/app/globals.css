@@ -717,3 +717,15 @@ textarea::placeholder {
     transform: none !important;
   }
 }
+
+/* Blog article body: the HTML comes from posts, so style the plain tags here. */
+.pb-article h2 { font-size: 1.6rem; line-height: 1.25; margin-top: 2.5rem; }
+.pb-article h3 { font-size: 1.2rem; line-height: 1.35; margin-top: 1.75rem; }
+.pb-article ul { list-style: disc; padding-left: 1.4rem; }
+.pb-article ol { list-style: decimal; padding-left: 1.6rem; }
+.pb-article li { margin-block: 0.5rem; }
+.pb-article a { color: var(--color-pb-accent, #3b82f6); text-decoration: underline; text-underline-offset: 3px; }
+.pb-article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+.pb-article pre { overflow-x: auto; padding: 1rem 1.2rem; border-radius: 6px; background: rgb(0 0 0 / 0.35); border: 1px solid rgb(255 255 255 / 0.1); line-height: 1.6; }
+.pb-article table { display: block; overflow-x: auto; border-collapse: collapse; }
+.pb-article th, .pb-article td { border: 1px solid rgb(255 255 255 / 0.15); padding: 0.5rem 0.75rem; text-align: left; }

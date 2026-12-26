@@ -1,6 +1,7 @@
 import { API_BASE_URL } from "@/api/config";
 import type { Blog } from "@/api/blogs";
 import type { Project } from "@/api/projects";
+import { getLocalBlog } from "@/lib/blog-feed";
 
 const apiUrl = API_BASE_URL.replace(/\/$/, "");
 
@@ -31,6 +32,8 @@ async function getJson(path: string, revalidate = 300): Promise<unknown> {
 type Wrapped<K extends string, T> = { data?: Record<K, T>; } & Partial<Record<K, T>>;
 
 export async function getBlogServer(idOrSlug: string): Promise<Blog | null> {
+  const local = getLocalBlog(idOrSlug);
+  if (local) return local;
   const json = (await getJson(`/api/blogs/${encodeURIComponent(idOrSlug)}`)) as Wrapped<"blog", Blog> | null;
   return json?.data?.blog ?? json?.blog ?? null;
 }

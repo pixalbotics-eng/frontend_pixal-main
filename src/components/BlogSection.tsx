@@ -126,7 +126,7 @@ export default function BlogSection({ initialBlogs = [] }: { initialBlogs?: Blog
   const fetchBlogs = useCallback(() => {
     if (!hasDataRef.current) setLoading(true);
     blogsApi
-      .getAll({ page, limit: HOME_PAGE_SIZE, sortBy: '-createdAt' })
+      .getFeed({ page, limit: HOME_PAGE_SIZE })
       .then((res) => {
         const list = res.data?.blogs ?? [];
         if (list.length === 0 && page > 1) {
