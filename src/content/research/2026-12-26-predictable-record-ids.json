@@ -1,0 +1,35 @@
+{
+  "slug": "predictable-record-ids",
+  "title": "How Much of a New Record ID Can You Predict From an Old One?",
+  "question": "Apps often rely on long IDs in links to keep records private. How much of a new ID is really new?",
+  "finding": "In our test, 19 of the 24 characters in a MongoDB ObjectId stayed the same across 100,000 IDs. An ID tells you which record you want. It should never decide who may open it.",
+  "area": "App security",
+  "publishedAt": "2026-12-26",
+  "updatedAt": "2026-12-26",
+  "setup": "Node.js 22.24.0, bson 8.0.0, uuid 14.0.3. 100,000 IDs of each type, three runs.",
+  "files": [
+    {
+      "label": "Test script",
+      "href": "/research/predictable-record-ids/measure.mjs"
+    },
+    {
+      "label": "Full results (JSON)",
+      "href": "/research/predictable-record-ids/results.json"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MongoDB Manual: ObjectId()",
+      "url": "https://www.mongodb.com/docs/v7.0/reference/method/objectid/"
+    },
+    {
+      "title": "RFC 9562: Universally Unique IDentifiers (UUIDs)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9562.html"
+    },
+    {
+      "title": "OWASP Top 10 2025: Broken Access Control",
+      "url": "https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/"
+    }
+  ],
+  "content": "<h2>Why we looked at this</h2>\n<p>Many apps put a record's ID in the page address, for example <code>/invoices/507f1f77bcf86cd799439011</code>. The ID looks random, so it is easy to treat it as a lock: nobody can open the page unless they have the link. We wanted to measure how much of a new ID is really new.</p>\n<h2>What we measured</h2>\n<p>We made 100,000 IDs of each type in a row, in one running program, and compared them. We repeated the whole test three times.</p>\n<table>\n<thead><tr><th>ID type</th><th>Length in hex characters</th><th>Characters that never changed</th><th>Average leading characters shared with the previous ID</th></tr></thead>\n<tbody>\n<tr><td>MongoDB ObjectId</td><td>24</td><td>19</td><td>22.93</td></tr>\n<tr><td>UUID version 7</td><td>32</td><td>10</td><td>20.71</td></tr>\n<tr><td>UUID version 4</td><td>32</td><td>1</td><td>0.07</td></tr>\n</tbody>\n</table>\n<p>The table shows the first run. The full results of all three runs are in the file below.</p>\n<h3>Inside the ObjectId</h3>\n<ul>\n<li>All 100,000 ObjectIds from one program carried the same 5-byte \"random\" part.</li>\n<li>The counter at the end went up by exactly one every time.</li>\n<li>When we started 50 separate programs, we got 50 different random parts. The value changes when an app restarts, not with each record.</li>\n</ul>\n<p>This is how ObjectIds are designed. MongoDB's documentation describes a timestamp, a random value generated once per process and a counter. They are built to be unique and to sort by time, and they did both in our test.</p>\n<h2>What it means for your app</h2>\n<p>Someone who can see one ObjectId from your app already knows most of the next one, as long as the same program made both. The parts that change are the time in seconds and a counter that moves in steps of one.</p>\n<p>UUID version 4 did far better here, because almost every character changed. Even so, the UUID standard, RFC 9562, tells developers not to assume that UUIDs are hard to guess and not to use them as a pass that grants access. Links also get forwarded, saved in browser history and written to logs, so a long ID can leak without anyone guessing it.</p>\n<h2>What we recommend</h2>\n<ol>\n<li>Check on the server that the logged-in user may open the record, on every request. This matters more than the type of ID.</li>\n<li>For links that must work without a login, such as a shared document, use a separate long random token that can expire and be cancelled.</li>\n<li>Keep ObjectIds if they suit your database. There is no need to replace them once the access check is in place.</li>\n<li>Remember that an ObjectId also shows when the record was created. Decide whether that is fine to share.</li>\n</ol>\n<p>Our guide on <a href=\"/blogs/can-your-users-see-each-other-s-data-how-to-test-for-idor-6b2eb08505d50132185dd4bf\">testing your own app for this problem</a> explains the two-account check step by step.</p>\n<h2>Limits of this test</h2>\n<ul>\n<li>We tested one library for each ID type, in Node.js, on one machine. Other languages and versions may behave differently.</li>\n<li>We made the IDs one after another as fast as possible. In a real app, time passes between records and several servers may create them, so neighbouring IDs will usually differ more.</li>\n<li>We did not try to guess IDs on any live system, and we do not claim how long that would take.</li>\n<li>This is not a flaw in MongoDB. The behaviour is documented. The risk comes from using an ID as if it were a password.</li>\n</ul>"
+}

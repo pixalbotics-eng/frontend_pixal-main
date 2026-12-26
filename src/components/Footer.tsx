@@ -38,6 +38,7 @@ const companyLinks = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Projects', href: '/projects' },
+  { label: 'Research', href: '/research' },
   { label: 'Team', href: '/team' },
   { label: 'Contact', href: '/contact' },
 ];

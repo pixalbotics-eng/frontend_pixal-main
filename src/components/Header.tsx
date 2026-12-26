@@ -84,13 +84,13 @@ export default function Header() {
           : 'border-b border-transparent bg-pb-bg/80 backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex h-[4.75rem] max-w-[var(--page-max)] items-center justify-between gap-6 px-[var(--page-gutter)] sm:h-[5.5rem] lg:h-[95px]">
+      <div className="mx-auto flex h-[4.75rem] max-w-[var(--page-max)] items-center justify-between gap-4 xl:gap-6 px-[var(--page-gutter)] sm:h-[5.5rem] lg:h-[95px]">
         <div className="flex h-full min-w-0 shrink-0 items-center">
           <Logo imageClassName="h-[2.9rem]" />
         </div>
 
         <nav
-          className="hidden items-center gap-6 xl:gap-8 lg:flex"
+          className="hidden items-center max-xl:[&_a[href='/booking']]:hidden gap-4 min-[1140px]:gap-6 xl:gap-8 lg:flex"
           aria-label="Primary"
         >
           {navLinks.map((link) => {
@@ -105,7 +105,7 @@ export default function Header() {
                 >
                   <button
                     type="button"
-                    className={`inline-flex items-center gap-1 text-base font-medium tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pb-accent/60 ${
+                    className={`inline-flex items-center gap-1 text-[15px] font-medium min-[1140px]:text-base tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pb-accent/60 ${
                       servicesActive || servicesOpen
                         ? 'text-pb-accent'
                         : 'text-pb-text/90 hover:text-pb-accent'
@@ -183,7 +183,7 @@ export default function Header() {
               <Link
                 key={link.label}
                 href={link.href}
-                className={`text-base font-medium tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pb-accent/60 ${
+                className={`text-[15px] font-medium min-[1140px]:text-base tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pb-accent/60 ${
                   isActive
                     ? 'text-pb-accent'
                     : 'text-pb-text/90 hover:text-pb-accent'

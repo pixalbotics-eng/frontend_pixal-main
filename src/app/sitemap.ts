@@ -5,6 +5,7 @@ import { blogPath, projectPath } from "@/lib/slug";
 import { COUNTRY_PAGE_PATHS } from "@/data/country-pages";
 import { isOffTopicBlog } from "@/lib/off-topic";
 import { localBlogs } from "@/lib/blog-feed";
+import { studies } from "@/lib/research";
 
 const baseUrl = SITE_URL;
 const apiUrl = API_BASE_URL.replace(/\/$/, "");
@@ -56,6 +57,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: baseUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/blogs`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/research`, lastModified: new Date(studies[0]?.updatedAt ?? Date.now()), changeFrequency: "weekly", priority: 0.9 },
+    ...studies.map((s) => ({ url: `${baseUrl}/research/${s.slug}`, lastModified: new Date(s.updatedAt), changeFrequency: "monthly" as const, priority: 0.85 })),
     { url: `${baseUrl}/projects`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/team`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },

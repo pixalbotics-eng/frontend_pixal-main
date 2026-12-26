@@ -51,6 +51,7 @@ We serve clients worldwide. Headquarters: Byfleet, England (UK). Second office: 
 - [Booking / start a project](https://www.pixalbotic.com/booking)
 - [Projects](https://www.pixalbotic.com/projects)
 - [Blog](https://www.pixalbotic.com/blogs)
+- [Research](https://www.pixalbotic.com/research): repeatable software and security tests with scripts and raw results
 - [Team](https://www.pixalbotic.com/team)
 
 ## Service detail pages (software & AI)

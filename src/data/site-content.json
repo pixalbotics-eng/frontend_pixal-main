@@ -26,6 +26,10 @@
         "href": "/blogs"
       },
       {
+        "label": "Research",
+        "href": "/research"
+      },
+      {
         "label": "Booking",
         "href": "/booking"
       }

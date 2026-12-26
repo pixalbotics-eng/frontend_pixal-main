@@ -10,6 +10,7 @@ import { randomBytes } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkHtml } from "./check-html.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dir = path.join(root, "src/content/blogs");
@@ -23,11 +24,6 @@ if (process.argv[2] === "id") {
 const errors = [];
 const seen = { _id: new Map(), name: new Map() };
 const files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
-const VOID = new Set(["br", "hr", "img"]);
-const ALLOWED = new Set(["p", "h2", "h3", "ul", "ol", "li", "strong", "em", "a", "code", "pre", "blockquote", "table", "thead", "tbody", "tr", "th", "td", "br", "hr", "img"]);
-const pageExists = (p) =>
-  p === "/" || ["page.tsx", "page.ts"].some((f) => existsSync(path.join(root, "src/app", p, f))) || /^\/(blogs|projects)\/[a-z0-9-]*[0-9a-f]{24}$/.test(p) || /^\/services\/[a-z-]+$/.test(p);
-
 for (const file of files) {
   const fail = (m) => errors.push(`${file}: ${m}`);
   let post;
@@ -52,19 +48,7 @@ for (const file of files) {
   if (words < 600) fail(`only ${words} words`);
   if ((html.match(/<h2/g) || []).length < 3) fail("needs at least 3 <h2> sections");
   if (!/href="\/services\/|href="\/hrms/.test(html)) fail("needs a link to a service page");
-  if (/<[^>]*(\son\w+\s*=|javascript:)/i.test(html)) fail("contains script or an event handler");
-  const open = [];
-  for (const [, close, tag] of html.matchAll(/<(\/?)([a-z0-9]+)\b[^>]*>/gi)) {
-    const t = tag.toLowerCase();
-    if (!ALLOWED.has(t)) fail(`<${t}> is not allowed`);
-    if (VOID.has(t)) continue;
-    if (!close) open.push(t);
-    else if (open.pop() !== t) { fail(`</${t}> does not match`); break; }
-  }
-  if (open.length) fail(`unclosed <${open.join(">, <")}>`);
-  for (const [, href] of html.matchAll(/href="([^"]*)"/g)) {
-    if (href.startsWith("/") ? !pageExists(href.split(/[?#]/)[0]) : !/^(https:\/\/|mailto:info@pixalbotic\.com$)/.test(href)) fail(`bad link ${href}`);
-  }
+  checkHtml(html, fail);
   for (const k of ["_id", "name"]) {
     const v = String(post[k]).trim().toLowerCase();
     if (seen[k].has(v)) fail(`same ${k} as ${seen[k].get(v)}`);

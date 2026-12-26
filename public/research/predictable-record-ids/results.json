@@ -1,0 +1,105 @@
+{
+  "bson": "8.0.0",
+  "uuid": "14.0.3",
+  "runs": [
+    {
+      "node": "v22.24.0",
+      "idsPerType": 100000,
+      "types": {
+        "objectid": {
+          "hexCharacters": 24,
+          "charactersThatNeverChanged": 19,
+          "averageLeadingCharactersShared": 22.93,
+          "percentLargerThanPrevious": 100,
+          "uniqueIds": 100000
+        },
+        "uuidv7": {
+          "hexCharacters": 32,
+          "charactersThatNeverChanged": 10,
+          "averageLeadingCharactersShared": 20.71,
+          "percentLargerThanPrevious": 100,
+          "uniqueIds": 100000
+        },
+        "uuidv4": {
+          "hexCharacters": 32,
+          "charactersThatNeverChanged": 1,
+          "averageLeadingCharactersShared": 0.07,
+          "percentLargerThanPrevious": 49.99,
+          "uniqueIds": 100000
+        }
+      },
+      "objectidParts": {
+        "differentRandomValuesInOneProcess": 1,
+        "percentCounterWentUpByOne": 100,
+        "processesStarted": 50,
+        "differentRandomValuesAcrossProcesses": 50
+      }
+    },
+    {
+      "node": "v22.24.0",
+      "idsPerType": 100000,
+      "types": {
+        "objectid": {
+          "hexCharacters": 24,
+          "charactersThatNeverChanged": 19,
+          "averageLeadingCharactersShared": 22.93,
+          "percentLargerThanPrevious": 100,
+          "uniqueIds": 100000
+        },
+        "uuidv7": {
+          "hexCharacters": 32,
+          "charactersThatNeverChanged": 10,
+          "averageLeadingCharactersShared": 20.71,
+          "percentLargerThanPrevious": 100,
+          "uniqueIds": 100000
+        },
+        "uuidv4": {
+          "hexCharacters": 32,
+          "charactersThatNeverChanged": 1,
+          "averageLeadingCharactersShared": 0.07,
+          "percentLargerThanPrevious": 49.91,
+          "uniqueIds": 100000
+        }
+      },
+      "objectidParts": {
+        "differentRandomValuesInOneProcess": 1,
+        "percentCounterWentUpByOne": 100,
+        "processesStarted": 50,
+        "differentRandomValuesAcrossProcesses": 50
+      }
+    },
+    {
+      "node": "v22.24.0",
+      "idsPerType": 100000,
+      "types": {
+        "objectid": {
+          "hexCharacters": 24,
+          "charactersThatNeverChanged": 19,
+          "averageLeadingCharactersShared": 22.93,
+          "percentLargerThanPrevious": 100,
+          "uniqueIds": 100000
+        },
+        "uuidv7": {
+          "hexCharacters": 32,
+          "charactersThatNeverChanged": 10,
+          "averageLeadingCharactersShared": 20.71,
+          "percentLargerThanPrevious": 100,
+          "uniqueIds": 100000
+        },
+        "uuidv4": {
+          "hexCharacters": 32,
+          "charactersThatNeverChanged": 1,
+          "averageLeadingCharactersShared": 0.07,
+          "percentLargerThanPrevious": 49.95,
+          "uniqueIds": 100000
+        }
+      },
+      "objectidParts": {
+        "differentRandomValuesInOneProcess": 1,
+        "percentCounterWentUpByOne": 100,
+        "processesStarted": 50,
+        "differentRandomValuesAcrossProcesses": 50
+      }
+    }
+  ]
+}

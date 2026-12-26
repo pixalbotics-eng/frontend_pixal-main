@@ -33,7 +33,7 @@ export async function GET(request: Request) {
     .filter((e) => {
       if (all) return true;
       // Only content that actually changes: blogs and projects with a real lastModified.
-      if (!/\/(blogs|projects)\//.test(e.url)) return false;
+      if (!/\/(blogs|projects|research)\//.test(e.url)) return false;
       const t = e.lastModified ? new Date(e.lastModified).getTime() : 0;
       return t >= since;
     })
