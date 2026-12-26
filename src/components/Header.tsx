@@ -90,7 +90,7 @@ export default function Header() {
         </div>
 
         <nav
-          className="hidden items-center max-xl:[&_a[href='/booking']]:hidden gap-4 min-[1140px]:gap-6 xl:gap-8 lg:flex"
+          className="hidden items-center gap-4 min-[1140px]:gap-6 xl:gap-8 lg:flex"
           aria-label="Primary"
         >
           {navLinks.map((link) => {
