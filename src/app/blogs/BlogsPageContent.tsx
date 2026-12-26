@@ -15,10 +15,11 @@ import EmptyState from '@/components/ui/EmptyState';
 import ListPagination from '@/components/ui/ListPagination';
 import { useRefetchOnWindowFocus } from '@/hooks';
 import { SEO_BLOG_POSTS } from '@/lib/seo';
+import { BLOGS_PAGE_SIZE } from './page-size';
 import { type PaginationMeta } from '@/lib/pagination';
 import { blogPath } from '@/lib/slug';
 
-const PAGE_SIZE = 9;
+
 
 function getBlogImage(blog: Blog, index: number) {
   const url = getDisplayImageUrl(blog);
@@ -42,15 +43,18 @@ function formatDate(s: string) {
   }
 }
 
-function BlogsPageInner() {
+type InitialBlogs = { blogs: Blog[]; pagination: PaginationMeta };
+
+function BlogsPageInner({ initial }: { initial: InitialBlogs }) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const pageFromUrl = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1);
 
-  const [blogs, setBlogs] = useState<Blog[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [pagination, setPagination] = useState<PaginationMeta | null>(null);
+  const [blogs, setBlogs] = useState<Blog[]>(initial.blogs);
+  const [loading, setLoading] = useState(initial.blogs.length === 0);
+  const hasDataRef = useRef(initial.blogs.length > 0);
+  const [pagination, setPagination] = useState<PaginationMeta | null>(initial.pagination);
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-100px' });
   const skipScrollRef = useRef(true);
@@ -68,9 +72,9 @@ function BlogsPageInner() {
   );
 
   const fetchBlogs = useCallback(() => {
-    setLoading(true);
+    if (!hasDataRef.current) setLoading(true);
     blogsApi
-      .getFeed({ page: pageFromUrl, limit: PAGE_SIZE })
+      .getFeed({ page: pageFromUrl, limit: BLOGS_PAGE_SIZE })
       .then((res) => {
         const list = res.data?.blogs ?? [];
         if (list.length === 0 && pageFromUrl > 1) {
@@ -78,9 +82,12 @@ function BlogsPageInner() {
           return;
         }
         setBlogs(list);
+        hasDataRef.current = list.length > 0;
         setPagination(res.pagination ?? null);
       })
       .catch(() => {
+        // Keep the posts already on screen if a refresh fails.
+        if (hasDataRef.current) return;
         setBlogs([]);
         setPagination(null);
       })
@@ -157,7 +164,7 @@ function BlogsPageInner() {
                       className="group relative"
                     >
                       <article className="relative flex h-full flex-col overflow-hidden rounded-sm border border-pb-border bg-pb-secondary transition-colors hover:border-pb-accent/40">
-                        <div className="relative aspect-[16/10] overflow-hidden border-b border-pb-border bg-pb-bg">
+                        <div className="relative aspect-[1200/630] overflow-hidden border-b border-pb-border bg-pb-bg">
                           <Image
                             src={imageSrc}
                             alt={blog.name}
@@ -223,10 +230,10 @@ function BlogsPageFallback() {
   );
 }
 
-export default function BlogsPageContent() {
+export default function BlogsPageContent({ initial }: { initial: InitialBlogs }) {
   return (
     <Suspense fallback={<BlogsPageFallback />}>
-      <BlogsPageInner />
+      <BlogsPageInner initial={initial} />
     </Suspense>
   );
 }

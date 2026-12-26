@@ -114,7 +114,7 @@ export default function BlogDetailClient({ slug, initialBlog }: Props) {
             </div>
           </div>
           {getDisplayImageUrl(blog) && (
-            <div className="relative mb-8 aspect-video w-full overflow-hidden rounded-sm border border-pb-border bg-pb-secondary">
+            <div className="relative mb-8 aspect-[1200/630] w-full overflow-hidden rounded-sm border border-pb-border bg-pb-secondary">
               <Image src={getDisplayImageUrl(blog)} alt={blog.name} fill className="object-cover" unoptimized />
             </div>
           )}

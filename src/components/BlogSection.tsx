@@ -211,7 +211,7 @@ export default function BlogSection({ initialBlogs = [] }: { initialBlogs?: Blog
               return (
                 <StaggerItem key={blog._id}>
                   <article className="pb-card group flex h-full flex-col overflow-hidden">
-                    <div className="relative aspect-[16/10] overflow-hidden bg-pb-bg">
+                    <div className="relative aspect-[1200/630] overflow-hidden bg-pb-bg">
                       <Image
                         src={imageSrc}
                         alt={blog.name}
