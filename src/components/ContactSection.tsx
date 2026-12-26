@@ -8,11 +8,8 @@ import Card from './ui/Card';
 import Button from './ui/Button';
 import { MailIcon, PhoneIcon, ClockIcon, StarIcon, WhatsAppIcon } from './ui/Icons';
 import {
-  UK_PHONE_DISPLAY,
-  UK_PHONE_E164,
   US_PHONE_DISPLAY,
   US_PHONE_E164,
-  UK_PHONE_WA_DIGITS,
   PK_SALES_PHONE_DISPLAY,
   PK_SALES_PHONE_E164,
   PK_SALES_WHATSAPP_DIGITS,
@@ -298,7 +295,7 @@ export default function ContactSection() {
                       id="phone"
                       name="phone"
                       className="w-full rounded-sm border border-pb-border bg-pb-surface px-4 py-3 text-pb-text outline-none transition-colors focus:border-pb-accent/50 focus:ring-1 focus:ring-pb-accent/40"
-                      placeholder={`${UK_PHONE_DISPLAY} or ${PK_SALES_PHONE_DISPLAY}`}
+                      placeholder={`${US_PHONE_DISPLAY} or ${PK_SALES_PHONE_DISPLAY}`}
                     />
                   </div>
                   <div>
@@ -356,21 +353,18 @@ export default function ContactSection() {
                   <div className="space-y-3">
                     <div>
                       <h4 className="text-lg font-semibold text-pb-text mb-1">{cc.infoCard.phoneHeading}</h4>
-                      <p className="text-xs font-semibold text-pb-muted uppercase tracking-wide mb-1">{cc.infoCard.ukBranch}</p>
-                      <a
-                        href={`tel:${UK_PHONE_E164.replace(/\s/g, '')}`}
-                        className="text-pb-accent hover:text-blue-700 transition-colors block"
-                      >
-                        {UK_PHONE_DISPLAY}
-                      </a>
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-pb-muted uppercase tracking-wide mb-1">USA</p>
+                      <p className="text-xs font-semibold text-pb-muted uppercase tracking-wide mb-1">USA: call or message</p>
                       <a
                         href={`tel:${US_PHONE_E164}`}
                         className="text-pb-accent hover:text-blue-700 transition-colors block"
                       >
                         {US_PHONE_DISPLAY}
+                      </a>
+                      <a
+                        href={`sms:${US_PHONE_E164}`}
+                        className="mt-1 inline-block text-sm text-pb-muted underline underline-offset-4 hover:text-pb-text transition-colors"
+                      >
+                        Send a text message
                       </a>
                     </div>
                     <div>
@@ -391,17 +385,6 @@ export default function ContactSection() {
                   <div className="space-y-3">
                     <div>
                       <h4 className="text-lg font-semibold text-pb-text mb-1">{cc.infoCard.whatsappHeading}</h4>
-                      <p className="text-xs font-semibold text-pb-muted uppercase tracking-wide mb-1">{cc.infoCard.ukBranch}</p>
-                      <a
-                        href={`https://wa.me/${UK_PHONE_WA_DIGITS}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-pb-accent hover:text-blue-700 transition-colors block"
-                      >
-                        {UK_PHONE_DISPLAY}
-                      </a>
-                    </div>
-                    <div>
                       <p className="text-xs font-semibold text-pb-muted uppercase tracking-wide mb-1">{cc.infoCard.pkBranch}</p>
                       <a
                         href={`https://wa.me/${PK_SALES_WHATSAPP_DIGITS}`}

@@ -175,16 +175,9 @@ export default function RootLayout({
             "@type": "ContactPoint",
             contactType: "sales",
             email: "info@pixalbotic.com",
-            telephone: "+44-7769-649531",
+            telephone: "+1-945-403-8225",
             areaServed: ["US", "GB", "AU", "AE", "PK", "Worldwide"],
             availableLanguage: ["English", "Urdu"],
-          },
-          {
-            "@type": "ContactPoint",
-            contactType: "sales",
-            telephone: "+1-945-403-8225",
-            areaServed: ["US", "CA"],
-            availableLanguage: ["English"],
           },
           {
             "@type": "ContactPoint",

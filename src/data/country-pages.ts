@@ -117,7 +117,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     intro:
       "Pixalbotics is headquartered in Byfleet, Surrey, and works with UK businesses on custom software, web platforms, mobile apps and AI automation. You get a UK point of contact and a delivery team that works through your business day.",
     highlights: [
-      { title: "UK headquarters", text: "Registered base in Byfleet, England, with a UK phone line for sales and project calls." },
+      { title: "UK headquarters", text: "Registered base in Byfleet, England, with calls and meetings during UK working hours." },
       { title: "Full UK-day overlap", text: "Our delivery hours cover the UK working day, so questions are answered the same day." },
       { title: "Privacy by design", text: "We build with UK GDPR in mind: data minimisation, access control and clear data flows." },
     ],
