@@ -15,6 +15,7 @@ import { blogPath } from '@/lib/slug';
 /** Each article links to the service hub it belongs to (topic clusters). */
 const SERVICE_HUBS: Array<{ path: string; name: string; pitch: string; words: RegExp }> = [
   { path: '/services/app-security', name: 'App Security', pitch: 'We audit, test and fix web apps, including apps built with AI tools.', words: /security|secure|\bidor\b|penetration|leak|vulnerab|hack/i },
+  { path: '/services/digital-signage', name: 'Digital Signage Software', pitch: 'We build custom digital signage software, player apps and the admin panel that controls every screen.', words: /signage|brightsign/i },
   { path: '/services/crm-gohighlevel', name: 'GoHighLevel & CRM', pitch: 'We set up and manage GoHighLevel and custom CRM systems that turn leads into booked calls.', words: /gohighlevel|\bghl\b|crm|speed to lead|lead follow|pipeline|snapshot/i },
   { path: '/services/digital-marketing', name: 'SEO, Branding & Marketing', pitch: 'We handle SEO, branding and landing pages so the right customers find you.', words: /\bseo\b|branding|logo|marketing|landing page|conversion/i },
   { path: '/services/mobile-app-development', name: 'Mobile App Development', pitch: 'We design and ship cross-platform mobile apps for iOS and Android.', words: /mobile app|react native|flutter|ios|android|app store/i },
@@ -54,9 +55,10 @@ function formatDate(s: string) {
 interface Props {
   slug: string;
   initialBlog: Blog | null;
+  related?: Array<{ name: string; href: string }>;
 }
 
-export default function BlogDetailClient({ slug, initialBlog }: Props) {
+export default function BlogDetailClient({ slug, initialBlog, related = [] }: Props) {
   const [blog, setBlog] = useState<Blog | null>(initialBlog);
   const [loading, setLoading] = useState(!initialBlog);
   const [notFound, setNotFound] = useState(false);
@@ -142,6 +144,20 @@ export default function BlogDetailClient({ slug, initialBlog }: Props) {
               </aside>
             );
           })()}
+          {related.length > 0 && (
+            <nav aria-label="Related articles" className="mt-10">
+              <h2 className="mb-4 font-display text-xl font-semibold text-pb-text">Related articles</h2>
+              <ul className="space-y-3">
+                {related.map((r) => (
+                  <li key={r.href}>
+                    <Link href={r.href} className="text-lg leading-7 text-pb-accent hover:underline">
+                      {r.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
           {getPdfUrl(blog) && (
             <div className="mt-10">
               <h3 className="mb-4 font-display text-xl font-semibold text-pb-text">Read as flipbook</h3>

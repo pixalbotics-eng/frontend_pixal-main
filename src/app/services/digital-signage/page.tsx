@@ -3,7 +3,7 @@ import SeoPage from "@/components/SeoPage";
 import { BRAND_NAME, CORE_KEYWORDS, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: { absolute: "Custom Digital Signage Software & Device Development | Pixalbotics" },
+  title: { absolute: "Custom Digital Signage Development & Software | Pixalbotics" },
   description:
     "Pixalbotics builds custom digital signage software and content management systems for screens and signage players, including BrightSign, with remote updates, scheduling and your own admin panel.",
   keywords: [
@@ -23,7 +23,7 @@ export default function DigitalSignagePage() {
   return (
     <SeoPage
       path="/services/digital-signage"
-      title="Custom Digital Signage Software & Devices"
+      title="Custom Digital Signage Development"
       intro={`${BRAND_NAME} builds custom digital signage systems: the software that runs on the screen, the player setup, and your own admin panel to control what every display shows, from one location to hundreds.`}
       imageAlt="digital signage screens controlled from a custom CMS"
       ctaText="Discuss your signage project"

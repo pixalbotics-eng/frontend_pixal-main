@@ -1,6 +1,7 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { getBlogServer } from "@/lib/server-api";
 import { blogSegment, idFromSegment } from "@/lib/slug";
+import { linkedBlog } from "@/lib/blog-links";
 import BlogDetailClient from "./BlogDetailClient";
 
 export const revalidate = 300;
@@ -21,5 +22,6 @@ export default async function BlogDetailPage({ params }: PageProps) {
   const canonical = blogSegment(blog);
   if (decodeURIComponent(slug) !== canonical) permanentRedirect(`/blogs/${canonical}`);
 
-  return <BlogDetailClient slug={id} initialBlog={blog} />;
+  const linked = await linkedBlog(blog);
+  return <BlogDetailClient slug={id} initialBlog={linked.blog} related={linked.related} />;
 }

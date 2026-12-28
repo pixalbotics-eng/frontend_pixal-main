@@ -127,16 +127,18 @@ export default function Header() {
                     />
                   </button>
 
-                  <AnimatePresence>
-                    {servicesOpen ? (
+                  {/* Always in the page, only hidden, so search engines find the links to every service. */}
                       <motion.div
                         id={servicesMenuId}
                         role="menu"
                         aria-label="Services"
-                        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={reduceMotion ? undefined : { opacity: 0, y: 6 }}
-                        transition={{ duration: 0.18, ease: PB_EASE }}
+                        initial={false}
+                        animate={
+                          servicesOpen
+                            ? { opacity: 1, y: 0, visibility: 'visible' }
+                            : { opacity: 0, y: 8, transitionEnd: { visibility: 'hidden' } }
+                        }
+                        transition={{ duration: reduceMotion ? 0 : 0.18, ease: PB_EASE }}
                         className="absolute left-1/2 top-full z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-[var(--radius-card)] border border-pb-border bg-pb-bg/98 p-2 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl"
                         onMouseEnter={openServices}
                         onMouseLeave={scheduleCloseServices}
@@ -170,8 +172,6 @@ export default function Header() {
                           );
                         })}
                       </motion.div>
-                    ) : null}
-                  </AnimatePresence>
                 </div>
               );
             }

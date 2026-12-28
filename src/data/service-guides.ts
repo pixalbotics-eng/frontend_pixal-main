@@ -1,7 +1,7 @@
 import { blogPath } from "@/lib/slug";
 
 /** Articles that answer what buyers of each service ask first. `name` must match the live post title. */
-const POSTS: Record<string, Array<{ _id: string; name: string }>> = {
+export const POSTS: Record<string, Array<{ _id: string; name: string }>> = {
   "/services/app-security": [
     { _id: "6b200455410036d758967dcd", name: "Why AI-Generated Code Needs a Security Audit Before Launch" },
     { _id: "6b2552185c4c3686caa8d356", name: "Security Audit vs Penetration Test: What's the Difference and Which Do You Need?" },

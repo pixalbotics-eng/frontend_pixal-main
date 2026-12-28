@@ -36,6 +36,7 @@ const companyLinks = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Projects', href: '/projects' },
+  { label: 'Blog', href: '/blogs' },
   { label: 'Research', href: '/research' },
   { label: 'Team', href: '/team' },
   { label: 'Contact', href: '/contact' },
@@ -47,6 +48,7 @@ const serviceLinks = [
   { label: 'Mobile Apps', href: '/services/mobile-app-development' },
   { label: 'App Security', href: '/services/app-security' },
   { label: 'Digital Signage', href: '/services/digital-signage' },
+  { label: 'CRM & GoHighLevel', href: '/services/crm-gohighlevel' },
   { label: 'Digital Marketing', href: '/services/digital-marketing' },
   { label: 'HRMS', href: '/hrms' },
 ];

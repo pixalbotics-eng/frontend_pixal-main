@@ -4,6 +4,7 @@ import { getDisplayImageUrl } from "@/api/config";
 import { getBlogServer, stripHtml } from "@/lib/server-api";
 import { blogPath, idFromSegment, seoTitle } from "@/lib/slug";
 import { isOffTopicBlog } from "@/lib/off-topic";
+import { BLOG_SNIPPETS } from "@/data/blog-search-snippets";
 
 const siteUrl = SITE_URL.replace(/\/$/, "");
 const siteName = BRAND_NAME;
@@ -20,10 +21,11 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     return { title: { absolute: `Blog Not Found | ${siteName}` }, robots: { index: false, follow: true } };
   }
   const title = blog.name || "Blog";
-  const description = stripHtml(blog.content, 158) || `Read more on the ${siteName} blog.`;
+  const snippet = BLOG_SNIPPETS[blog._id];
+  const description = snippet?.description || stripHtml(blog.content, 158) || `Read more on the ${siteName} blog.`;
   const url = `${siteUrl}${blogPath(blog)}`;
   const imageUrl = getDisplayImageUrl(blog) || undefined;
-  const fullTitle = seoTitle(title, siteName);
+  const fullTitle = snippet?.title || seoTitle(title, siteName);
 
   return {
     title: { absolute: fullTitle },
