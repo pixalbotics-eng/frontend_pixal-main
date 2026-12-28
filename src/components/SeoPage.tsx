@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import { guidesFor } from "@/data/service-guides";
 import { BRAND_NAME, SITE_URL } from "@/lib/seo";
 
 const SERVICES: Array<{ path: string; name: string }> = [
@@ -39,6 +40,7 @@ export default function SeoPage({
   const siteUrl = SITE_URL.replace(/\/$/, "");
   const url = path ? `${siteUrl}${path}` : undefined;
   const related = path ? SERVICES.filter((s) => s.path !== path) : [];
+  const guides = guidesFor(path);
   const jsonLd = url
     ? {
         "@context": "https://schema.org",
@@ -106,6 +108,22 @@ export default function SeoPage({
           >
             {ctaText}
           </Link>
+          {guides.length > 0 && (
+            <nav aria-label="Related guides" className="mt-14 border-t border-pb-border pt-8">
+              <h2 className="mb-4 font-display text-xl font-semibold text-pb-text">
+                Guides to read before you decide
+              </h2>
+              <ul className="space-y-3">
+                {guides.map((g) => (
+                  <li key={g.href}>
+                    <Link href={g.href} className="text-lg leading-7 text-pb-accent hover:underline">
+                      {g.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
           {related.length > 0 && (
             <nav aria-label="Related services" className="mt-14 border-t border-pb-border pt-8">
               <h2 className="mb-4 font-display text-xl font-semibold text-pb-text">
