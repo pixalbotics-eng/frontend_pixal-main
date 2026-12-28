@@ -45,7 +45,7 @@ function prepareContent(html: string, title: string): string {
 
 function formatDate(s: string) {
   try {
-    return new Date(s).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return new Date(s).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
   } catch {
     return s;
   }

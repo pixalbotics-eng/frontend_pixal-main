@@ -54,6 +54,7 @@ const PROCESS_STEPS = [
 function formatDate(s: string) {
   try {
     return new Date(s).toLocaleDateString('en-US', {
+      timeZone: 'UTC',
       year: 'numeric',
       month: 'short',
     });
