@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import PageHero from '@/components/PageHero';
 import { motion } from 'framer-motion';
@@ -45,7 +45,7 @@ function formatDate(s: string) {
 
 type InitialBlogs = { blogs: Blog[]; pagination: PaginationMeta };
 
-function BlogsPageInner({ initial }: { initial: InitialBlogs }) {
+export default function BlogsPageContent({ initial }: { initial: InitialBlogs }) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -202,38 +202,12 @@ function BlogsPageInner({ initial }: { initial: InitialBlogs }) {
                 meta={pagination}
                 onPageChange={setPage}
                 isLoading={loading}
+                hrefFor={(n) => (n <= 1 ? pathname : `${pathname}?page=${n}`)}
               />
             </>
           )}
         </div>
       </section>
     </>
-  );
-}
-
-function BlogsPageFallback() {
-  return (
-    <>
-      <PageHero
-        title="Our Blog"
-        description="Stay updated with the latest trends, insights, and best practices in AI, technology, and software development"
-        badge="Latest Updates"
-        topic="frontend"
-      />
-      <section className="w-full border-b border-pb-border bg-pb-bg py-16 sm:py-20">
-        <div className="container mx-auto flex flex-col items-center justify-center px-4 py-16 text-pb-muted">
-          <div className="mb-3 h-10 w-10 animate-spin rounded-full border-2 border-pb-border border-t-pb-accent" />
-          <p>Loading blogs...</p>
-        </div>
-      </section>
-    </>
-  );
-}
-
-export default function BlogsPageContent({ initial }: { initial: InitialBlogs }) {
-  return (
-    <Suspense fallback={<BlogsPageFallback />}>
-      <BlogsPageInner initial={initial} />
-    </Suspense>
   );
 }
