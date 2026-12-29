@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
@@ -31,8 +31,9 @@ import {
   inferTech,
   projectSummary,
 } from '@/lib/projectMeta';
+import { PROJECTS_PAGE_SIZE } from './page-size';
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = PROJECTS_PAGE_SIZE;
 const FILTERS = PROJECT_FILTERS;
 
 function getProjectImage(project: Project, index: number) {
@@ -49,7 +50,9 @@ function getProjectImage(project: Project, index: number) {
   return fallbacks[index % fallbacks.length];
 }
 
-function ProjectsPageInner() {
+type InitialProjects = { projects: Project[]; pagination: PaginationMeta | null; page: number } | null;
+
+export default function ProjectsPageContent({ initial }: { initial: InitialProjects }) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -57,9 +60,11 @@ function ProjectsPageInner() {
   const qFromUrl = searchParams.get('q') || '';
   const filterFromUrl = searchParams.get('filter') || 'all';
 
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [pagination, setPagination] = useState<PaginationMeta | null>(null);
+  const [projects, setProjects] = useState<Project[]>(initial?.projects ?? []);
+  const [loading, setLoading] = useState(!initial);
+  /** Which page and search the list on screen belongs to. */
+  const loadedKeyRef = useRef(initial ? `${initial.page}|` : '');
+  const [pagination, setPagination] = useState<PaginationMeta | null>(initial?.pagination ?? null);
   const [searchInput, setSearchInput] = useState(qFromUrl);
   const [activeFilter, setActiveFilter] = useState(filterFromUrl);
   const sectionRef = useRef<HTMLElement>(null);
@@ -86,7 +91,8 @@ function ProjectsPageInner() {
   );
 
   const fetchProjects = useCallback(() => {
-    setLoading(true);
+    const key = `${pageFromUrl}|${qFromUrl}`;
+    if (loadedKeyRef.current !== key) setLoading(true);
     projectsApi
       .getAll({
         page: pageFromUrl,
@@ -101,9 +107,12 @@ function ProjectsPageInner() {
           return;
         }
         setProjects(list);
+        loadedKeyRef.current = key;
         setPagination(res.pagination ?? null);
       })
       .catch(() => {
+        // Keep the projects already on screen if a refresh of the same list fails.
+        if (loadedKeyRef.current === key) return;
         setProjects([]);
         setPagination(null);
       })
@@ -364,6 +373,13 @@ function ProjectsPageInner() {
                 meta={pagination}
                 onPageChange={(page) => setQuery({ page })}
                 isLoading={loading}
+                hrefFor={(n) => {
+                  const params = new URLSearchParams(searchParams.toString());
+                  if (n <= 1) params.delete('page');
+                  else params.set('page', String(n));
+                  const qs = params.toString();
+                  return qs ? `${pathname}?${qs}` : pathname;
+                }}
               />
             </>
           )}
@@ -411,24 +427,5 @@ function ProjectsPageInner() {
         </Container>
       </section>
     </>
-  );
-}
-
-function ProjectsPageFallback() {
-  return (
-    <section className="w-full border-b border-pb-border bg-pb-bg py-24">
-      <div className="container mx-auto flex flex-col items-center justify-center px-4 text-pb-muted">
-        <div className="mb-3 h-10 w-10 animate-spin rounded-full border-2 border-pb-border border-t-pb-accent" />
-        <p>Loading projects...</p>
-      </div>
-    </section>
-  );
-}
-
-export default function ProjectsPageContent() {
-  return (
-    <Suspense fallback={<ProjectsPageFallback />}>
-      <ProjectsPageInner />
-    </Suspense>
   );
 }
