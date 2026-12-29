@@ -3,5 +3,6 @@ import type { Blog } from "@/api/blogs";
 import p0 from "./2026-12-26-test-for-idor.json";
 import p1 from "./2026-12-27-who-owns-the-code.json";
 import p2 from "./2026-12-28-spreadsheets-to-internal-tool.json";
+import p3 from "./2026-12-29-prompt-injection-explained.json";
 
-export const LOCAL_BLOGS: Blog[] = [p0, p1, p2];
+export const LOCAL_BLOGS: Blog[] = [p0, p1, p2, p3];
