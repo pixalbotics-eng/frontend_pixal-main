@@ -1,0 +1,39 @@
+{
+  "slug": "database-index-list-speed",
+  "title": "How Much Does a Missing Database Index Slow Down Your App?",
+  "question": "A page that lists a customer's latest orders is fast today. What happens when the table grows and more people use it, with and without a database index?",
+  "finding": "With 1,000,000 orders and 20 connections asking at once, a typical list took 570.87 ms without an index and 1.71 ms with the right one. With 10,000 orders and one user, nobody would notice the difference.",
+  "area": "Databases",
+  "publishedAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "setup": "PostgreSQL 16.16 with default settings, Node.js 22.24.0, pg 8.23.1, 2 processor cores, 8 GB memory. Made-up orders, three runs.",
+  "files": [
+    {
+      "label": "Test script",
+      "href": "/research/database-index-list-speed/measure.mjs"
+    },
+    {
+      "label": "Full results (JSON)",
+      "href": "/research/database-index-list-speed/results.json"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PostgreSQL documentation: Indexes and ORDER BY",
+      "url": "https://www.postgresql.org/docs/current/indexes-ordering.html"
+    },
+    {
+      "title": "PostgreSQL documentation: Constraints (foreign keys and indexes)",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    },
+    {
+      "title": "PostgreSQL documentation: CREATE INDEX",
+      "url": "https://www.postgresql.org/docs/current/sql-createindex.html"
+    },
+    {
+      "title": "MySQL Reference Manual: Optimization and Indexes",
+      "url": "https://dev.mysql.com/doc/refman/8.0/en/optimization-indexes.html"
+    }
+  ],
+  "content": "<h2>Why we looked at this</h2>\n<p>Almost every business app has a page like \"this customer's latest orders\". It feels instant while the app is new. Then the data grows, more people log in, and one day the page is slow. A common cause is a missing database index. An index is a sorted lookup list, like the one at the back of a book. Without it, the database reads every row to find the few you asked for.</p>\n<p>We wanted to see how much this really matters, and at what size.</p>\n<h2>What we measured</h2>\n<p>We filled a PostgreSQL table with made-up orders for 1,000 customers and asked for one customer's 20 newest orders. We did this 200 times for each setup, at three table sizes. We repeated the whole test three times with new data. The tables show the middle result of the three runs.</p>\n<table>\n<thead><tr><th>Orders in the table</th><th>No index</th><th>Index on customer</th><th>Index on customer and date</th></tr></thead>\n<tbody>\n<tr><td>10,000</td><td>0.65 ms</td><td>0.13 ms</td><td>0.12 ms</td></tr>\n<tr><td>100,000</td><td>4.23 ms</td><td>0.24 ms</td><td>0.14 ms</td></tr>\n<tr><td>1,000,000</td><td>30.5 ms</td><td>1.29 ms</td><td>0.19 ms</td></tr>\n</tbody>\n</table>\n<p>One thousand milliseconds (ms) make a second, so even the slowest number here would feel fast to one person. That is why this problem is easy to miss in testing.</p>\n<h3>Then we added more users</h3>\n<p>Next, 20 connections asked for lists at the same time, without a pause, for 5 seconds. This was on the table with 1,000,000 orders.</p>\n<table>\n<thead><tr><th>Setup</th><th>Typical wait for one list</th><th>Lists served per second</th></tr></thead>\n<tbody>\n<tr><td>No index</td><td>570.87 ms</td><td>37</td></tr>\n<tr><td>Index on customer</td><td>12.17 ms</td><td>1,552</td></tr>\n<tr><td>Index on customer and date</td><td>1.71 ms</td><td>11,063</td></tr>\n</tbody>\n</table>\n<p>Without an index, a wait of 30.5 ms became more than half a second. Every request was reading the whole table, and they all had to share the same two processor cores.</p>\n<h3>What the index cost</h3>\n<ul>\n<li><strong>Slower writing.</strong> Adding 10,000 orders to the largest table took 26.21 ms with no extra index, 40.66 ms with the customer index and 45.84 ms with the customer and date index.</li>\n<li><strong>More space.</strong> The largest table took 101,728 KB. The customer index added 7,096 KB and the customer and date index added 30,824 KB.</li>\n</ul>\n<h2>What it means for your app</h2>\n<p>A missing index gives no warning. With 10,000 rows, no user would see a difference. The trouble appears later, when there is more data and more people use the app together. A bigger server may hide it for a while, but the database still reads far more than it needs.</p>\n<p>The second index did better because it matches the whole question: which customer, and in what order. PostgreSQL's documentation says that when an index matches the sort order, the first rows can be fetched directly without scanning the rest.</p>\n<p>One detail catches many teams. PostgreSQL makes an index for the primary key by itself. It does not make one for a foreign key, which is the column that links an order to its customer. Someone has to add it.</p>\n<h2>What we recommend</h2>\n<ol>\n<li>List the pages your users open most. For each one, ask your developer which index supports it.</li>\n<li>Test with the amount of data you expect in two years, and with many users at once. A nearly empty test database will not show this problem.</li>\n<li>Ask to see the query plan. In PostgreSQL the command is <code>EXPLAIN</code>. \"Seq Scan\" on a large table, for a page that shows only a few rows, is worth a closer look.</li>\n<li>Build the index to match the filter first and the sort order second.</li>\n<li>Do not index everything. Each index takes space and slows down writing, so remove the ones nobody uses.</li>\n<li>On a live PostgreSQL system, a normal index build blocks changes to that table until it finishes. Ask about <code>CREATE INDEX CONCURRENTLY</code>, which avoids that but takes longer.</li>\n</ol>\n<p>If your data is about to leave a spreadsheet, our guide on <a href=\"/blogs/how-to-move-from-spreadsheets-to-a-custom-internal-tool-6b320f02144fcd25072a5083\">moving to a custom internal tool</a> covers the steps before this one.</p>\n<h2>Limits of this test</h2>\n<ul>\n<li>We used one machine with two processor cores, one database version and default settings. Your times will differ. The pattern matters more than the exact numbers.</li>\n<li>The test program and the database shared that machine. There was no network delay, and the program used some of the processor time in the busy test.</li>\n<li>All the data fitted in memory. When a table is too big for memory, reading all of it can be much slower.</li>\n<li>Our 20 connections never paused. Real people do, so 20 connections here stand for more than 20 real users.</li>\n<li>Orders were spread evenly between customers, and we tested one simple query. The insert test added rows in one large batch and did not include the time to save them permanently.</li>\n<li>Results moved between runs. In the busy test, the best setup served between 9,647 and 12,749 lists per second, and the setup with no index between 33 and 43.</li>\n</ul>"
+}
