@@ -1,0 +1,43 @@
+{
+  "slug": "page-compression-load-time",
+  "title": "How Much Faster Does a Page Load When the Server Compresses It?",
+  "question": "Servers can shrink a page before sending it, with gzip or Brotli. How much waiting does that save a user, and does it matter which one you choose?",
+  "finding": "On a slow phone line, our test page appeared in 1,106 ms with gzip and 2,560 ms without compression. Having it switched on mattered far more than choosing between gzip and Brotli.",
+  "area": "Web performance",
+  "publishedAt": "2026-12-31",
+  "updatedAt": "2026-12-31",
+  "setup": "Node.js 22.24.0, Chromium 159, React 18.3.1, 2 processor cores, 7.84 GB memory. Simulated connections, made-up orders, three runs.",
+  "files": [
+    {
+      "label": "Test script",
+      "href": "/research/page-compression-load-time/measure.mjs"
+    },
+    {
+      "label": "Full results (JSON)",
+      "href": "/research/page-compression-load-time/results.json"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MDN Web Docs: Compression in HTTP",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Compression"
+    },
+    {
+      "title": "web.dev: Optimize the encoding and transfer size of text-based assets",
+      "url": "https://web.dev/articles/reduce-network-payloads-using-text-compression"
+    },
+    {
+      "title": "NGINX documentation: Compression and Decompression",
+      "url": "https://docs.f5.com/nginx/admin-guide/web-server/compression/"
+    },
+    {
+      "title": "RFC 7932: Brotli Compressed Data Format",
+      "url": "https://datatracker.ietf.org/doc/html/rfc7932"
+    },
+    {
+      "title": "RFC 9113: HTTP/2 (Use of Compression)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9113.html"
+    }
+  ],
+  "content": "<h2>Why we looked at this</h2>\n<p>When someone opens your app, the server sends text: the page, the code and the data. A server can squeeze that text before sending it, and the browser opens it again by itself. The user sees the same page. The two common methods are called gzip and Brotli.</p>\n<p>It is often a small server setting, so it is easy to assume someone switched it on. We wanted to know what it is worth if they did not.</p>\n<h2>What we measured</h2>\n<p>We built a small order page. It loads a common code library (React) and a list of 1,000 made-up orders, then draws the list. We opened it in a real browser with the connection slowed down on purpose, and timed how long it took until the list was on the screen. We did this 7 times for each setting and repeated the whole test 3 times with new data. The tables show the middle result of the three runs.</p>\n<table>\n<thead><tr><th>Setting</th><th>Downloaded</th><th>Slow phone line (1.6 Mbps)</th><th>Good line (20 Mbps)</th></tr></thead>\n<tbody>\n<tr><td>No compression</td><td>392,685 bytes</td><td>2,560 ms</td><td>404 ms</td></tr>\n<tr><td>gzip, level 6</td><td>103,797 bytes</td><td>1,106 ms</td><td>293 ms</td></tr>\n<tr><td>Brotli, level 4</td><td>103,536 bytes</td><td>1,124 ms</td><td>300 ms</td></tr>\n<tr><td>Brotli, level 11</td><td>85,246 bytes</td><td>1,018 ms</td><td>291 ms</td></tr>\n</tbody>\n</table>\n<p>One thousand milliseconds (ms) make a second. On the slow line, the wait fell to less than half. On the good line the gain was real but small. There, the three compressed settings were too close together to name a winner.</p>\n<h3>What shrinks and what does not</h3>\n<table>\n<thead><tr><th>What we compressed</th><th>Original</th><th>gzip, level 6</th><th>Brotli, level 11</th></tr></thead>\n<tbody>\n<tr><td>Order list, 1,000 orders</td><td>249,411 bytes</td><td>55,948 bytes</td><td>43,957 bytes</td></tr>\n<tr><td>Code library (react-dom)</td><td>131,835 bytes</td><td>43,121 bytes</td><td>37,180 bytes</td></tr>\n<tr><td>JPEG picture from our blog</td><td>72,054 bytes</td><td>67,194 bytes</td><td>66,618 bytes</td></tr>\n<tr><td>Tiny reply</td><td>21 bytes</td><td>41 bytes</td><td>25 bytes</td></tr>\n</tbody>\n</table>\n<p>Text shrinks a lot because it repeats itself. A JPEG is already compressed, so there is little left to gain. The tiny reply got bigger, because the packaging weighs more than the content.</p>\n<h3>The strongest setting has a price</h3>\n<p>Compressing the order list took 3.46 ms with gzip level 6 and 331.29 ms with Brotli level 11. In our test the files were compressed before the visit, so the load times above do not include this. If a server did that work for every request, the strongest setting would cost more time than it saved, even on the slow line.</p>\n<h2>What it means for your app</h2>\n<p>If compression is off, your users on weak connections wait longer than they need to, and a faster server will not make the download smaller. If it is on, choosing between gzip and Brotli matters much less than having one of them.</p>\n<p>It can also be half on. The documentation for NGINX, a widely used web server, says that by default it compresses only responses of the type <code>text/html</code>. Code files and data lists need to be added to the settings. In our test, those two were almost all of the download.</p>\n<h2>What we recommend</h2>\n<ol>\n<li>Check it yourself. Open your app in Chrome, open the developer tools, choose Network and reload. Click a large code or data file and look for <code>content-encoding: gzip</code> or <code>br</code> under the response headers.</li>\n<li>Ask your developer to check data replies (JSON) too, not only the page.</li>\n<li>Compress files that rarely change once, at the strongest level, when you publish. Use a middle level for data that is created on request.</li>\n<li>Leave out photos, videos and very small replies.</li>\n<li>Ask if the page needs the whole list at once. Data you do not send is the only data nobody has to wait for.</li>\n</ol>\n<p>Compression is one cause of a slow site among several. Our guide on <a href=\"/blogs/the-real-cost-of-a-slow-website-and-how-to-fix-it-6a96780595f940c68383e0c9\">the real cost of a slow website</a> covers the others, and our <a href=\"/services/web-development\">web development</a> page shows how we work.</p>\n<h2>Limits of this test</h2>\n<ul>\n<li>The slow and good lines were simulated by the browser, with a fixed delay of 150 ms and 40 ms. Real phone networks go up and down.</li>\n<li>The server and browser ran on one machine with two processor cores. A real phone is slower at drawing the page.</li>\n<li>Our orders were made up from short lists of names and cities, so they repeat more than real data might. Your list may shrink less.</li>\n<li>We tested one page, one code library and one picture. A page made mostly of photos would gain far less.</li>\n<li>We did not test the time a busy server spends compressing for many users at once.</li>\n<li>We did not test security. The HTTP/2 standard warns against compressing secret data together with text an attacker can control, so ask your developer about pages that contain both.</li>\n<li>Results moved a little. On the slow line, single loads took between 2,544 and 2,588 ms without compression and between 1,084 and 1,148 ms with gzip.</li>\n</ul>"
+}

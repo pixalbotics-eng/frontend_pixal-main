@@ -1,0 +1,830 @@
+{
+ "setup": {
+  "node": "v22.24.0",
+  "zlib": "1.4-02826db",
+  "brotli": "1.1.0",
+  "chromium": "159.0.8154.112",
+  "react": "18.3.1",
+  "cores": 2,
+  "memoryGB": 7.84,
+  "runs": 3,
+  "loadsPerSettingPerRun": 7,
+  "compressRepeats": 31,
+  "lines": {
+   "slow": {
+    "mbps": 1.6,
+    "latencyMs": 150
+   },
+   "fast": {
+    "mbps": 20,
+    "latencyMs": 40
+   }
+  },
+  "note": "summary holds the middle value of the three runs"
+ },
+ "summary": {
+  "sizes": {
+   "Order list (JSON, 1,000 orders)": {
+    "none": {
+     "bytes": 249411
+    },
+    "gzip-6": {
+     "bytes": 55948,
+     "savedPercent": 77.56,
+     "compressMs": 3.46
+    },
+    "brotli-4": {
+     "bytes": 55239,
+     "savedPercent": 77.85,
+     "compressMs": 1.84
+    },
+    "brotli-11": {
+     "bytes": 43957,
+     "savedPercent": 82.38,
+     "compressMs": 331.29
+    }
+   },
+   "Code library (react-dom)": {
+    "none": {
+     "bytes": 131835
+    },
+    "gzip-6": {
+     "bytes": 43121,
+     "savedPercent": 67.29,
+     "compressMs": 2.73
+    },
+    "brotli-4": {
+     "bytes": 43509,
+     "savedPercent": 67,
+     "compressMs": 1.52
+    },
+    "brotli-11": {
+     "bytes": 37180,
+     "savedPercent": 71.8,
+     "compressMs": 155.27
+    }
+   },
+   "Tiny reply (JSON)": {
+    "none": {
+     "bytes": 21
+    },
+    "gzip-6": {
+     "bytes": 41,
+     "savedPercent": -95.24,
+     "compressMs": 0.01
+    },
+    "brotli-4": {
+     "bytes": 25,
+     "savedPercent": -19.05,
+     "compressMs": 0.01
+    },
+    "brotli-11": {
+     "bytes": 25,
+     "savedPercent": -19.05,
+     "compressMs": 0.23
+    }
+   },
+   "Photo (JPEG)": {
+    "none": {
+     "bytes": 72054
+    },
+    "gzip-6": {
+     "bytes": 67194,
+     "savedPercent": 6.74,
+     "compressMs": 1.27
+    },
+    "brotli-4": {
+     "bytes": 67695,
+     "savedPercent": 6.05,
+     "compressMs": 0.5
+    },
+    "brotli-11": {
+     "bytes": 66618,
+     "savedPercent": 7.54,
+     "compressMs": 185.85
+    }
+   },
+   "Random bytes (100,000)": {
+    "none": {
+     "bytes": 100000
+    },
+    "gzip-6": {
+     "bytes": 100053,
+     "savedPercent": -0.05,
+     "compressMs": 1.59
+    },
+    "brotli-4": {
+     "bytes": 100005,
+     "savedPercent": -0.01,
+     "compressMs": 0.13
+    },
+    "brotli-11": {
+     "bytes": 100005,
+     "savedPercent": -0.01,
+     "compressMs": 18.83
+    }
+   }
+  },
+  "loads": {
+   "slow": {
+    "none": {
+     "downloadBytes": 392685,
+     "medianMs": 2560,
+     "fastestMs": 2544,
+     "slowestMs": 2588
+    },
+    "gzip-6": {
+     "downloadBytes": 103797,
+     "medianMs": 1106,
+     "fastestMs": 1084,
+     "slowestMs": 1148
+    },
+    "brotli-4": {
+     "downloadBytes": 103536,
+     "medianMs": 1124,
+     "fastestMs": 1095,
+     "slowestMs": 1171
+    },
+    "brotli-11": {
+     "downloadBytes": 85246,
+     "medianMs": 1018,
+     "fastestMs": 987,
+     "slowestMs": 1047
+    }
+   },
+   "fast": {
+    "none": {
+     "downloadBytes": 392685,
+     "medianMs": 404,
+     "fastestMs": 394,
+     "slowestMs": 444
+    },
+    "gzip-6": {
+     "downloadBytes": 103797,
+     "medianMs": 293,
+     "fastestMs": 274,
+     "slowestMs": 321
+    },
+    "brotli-4": {
+     "downloadBytes": 103536,
+     "medianMs": 300,
+     "fastestMs": 280,
+     "slowestMs": 337
+    },
+    "brotli-11": {
+     "downloadBytes": 85246,
+     "medianMs": 291,
+     "fastestMs": 270,
+     "slowestMs": 322
+    }
+   }
+  }
+ },
+ "runs": [
+  {
+   "run": 1,
+   "sizes": {
+    "Order list (JSON, 1,000 orders)": {
+     "none": {
+      "bytes": 249411
+     },
+     "gzip-6": {
+      "bytes": 56204,
+      "savedPercent": 77.47,
+      "compressMs": 3.48
+     },
+     "brotli-4": {
+      "bytes": 55239,
+      "savedPercent": 77.85,
+      "compressMs": 2.58
+     },
+     "brotli-11": {
+      "bytes": 43957,
+      "savedPercent": 82.38,
+      "compressMs": 324.33
+     }
+    },
+    "Code library (react-dom)": {
+     "none": {
+      "bytes": 131835
+     },
+     "gzip-6": {
+      "bytes": 43121,
+      "savedPercent": 67.29,
+      "compressMs": 2.76
+     },
+     "brotli-4": {
+      "bytes": 43509,
+      "savedPercent": 67,
+      "compressMs": 1.57
+     },
+     "brotli-11": {
+      "bytes": 37180,
+      "savedPercent": 71.8,
+      "compressMs": 204.69
+     }
+    },
+    "Tiny reply (JSON)": {
+     "none": {
+      "bytes": 21
+     },
+     "gzip-6": {
+      "bytes": 41,
+      "savedPercent": -95.24,
+      "compressMs": 0.01
+     },
+     "brotli-4": {
+      "bytes": 25,
+      "savedPercent": -19.05,
+      "compressMs": 0.01
+     },
+     "brotli-11": {
+      "bytes": 25,
+      "savedPercent": -19.05,
+      "compressMs": 0.22
+     }
+    },
+    "Photo (JPEG)": {
+     "none": {
+      "bytes": 72054
+     },
+     "gzip-6": {
+      "bytes": 67194,
+      "savedPercent": 6.74,
+      "compressMs": 1.27
+     },
+     "brotli-4": {
+      "bytes": 67695,
+      "savedPercent": 6.05,
+      "compressMs": 0.5
+     },
+     "brotli-11": {
+      "bytes": 66618,
+      "savedPercent": 7.54,
+      "compressMs": 185.85
+     }
+    },
+    "Random bytes (100,000)": {
+     "none": {
+      "bytes": 100000
+     },
+     "gzip-6": {
+      "bytes": 100053,
+      "savedPercent": -0.05,
+      "compressMs": 1.59
+     },
+     "brotli-4": {
+      "bytes": 100005,
+      "savedPercent": -0.01,
+      "compressMs": 0.1
+     },
+     "brotli-11": {
+      "bytes": 100005,
+      "savedPercent": -0.01,
+      "compressMs": 18.7
+     }
+    }
+   },
+   "loads": {
+    "slow": {
+     "none": {
+      "ms": [
+       2560,
+       2544,
+       2547,
+       2556,
+       2562,
+       2560,
+       2573
+      ],
+      "downloadBytes": 392685,
+      "medianMs": 2560
+     },
+     "gzip-6": {
+      "ms": [
+       1104,
+       1084,
+       1092,
+       1095,
+       1099,
+       1148,
+       1105
+      ],
+      "downloadBytes": 104053,
+      "medianMs": 1099
+     },
+     "brotli-4": {
+      "ms": [
+       1099,
+       1095,
+       1095,
+       1123,
+       1108,
+       1107,
+       1108
+      ],
+      "downloadBytes": 103536,
+      "medianMs": 1107
+     },
+     "brotli-11": {
+      "ms": [
+       987,
+       1021,
+       1040,
+       1012,
+       1012,
+       1008,
+       1002
+      ],
+      "downloadBytes": 85246,
+      "medianMs": 1012
+     }
+    },
+    "fast": {
+     "none": {
+      "ms": [
+       414,
+       397,
+       404,
+       404,
+       398,
+       430,
+       418
+      ],
+      "downloadBytes": 392685,
+      "medianMs": 404
+     },
+     "gzip-6": {
+      "ms": [
+       285,
+       280,
+       282,
+       315,
+       292,
+       288,
+       285
+      ],
+      "downloadBytes": 104053,
+      "medianMs": 285
+     },
+     "brotli-4": {
+      "ms": [
+       302,
+       288,
+       289,
+       295,
+       282,
+       326,
+       326
+      ],
+      "downloadBytes": 103536,
+      "medianMs": 295
+     },
+     "brotli-11": {
+      "ms": [
+       281,
+       285,
+       276,
+       277,
+       311,
+       317,
+       278
+      ],
+      "downloadBytes": 85246,
+      "medianMs": 281
+     }
+    }
+   }
+  },
+  {
+   "run": 2,
+   "sizes": {
+    "Order list (JSON, 1,000 orders)": {
+     "none": {
+      "bytes": 249515
+     },
+     "gzip-6": {
+      "bytes": 55948,
+      "savedPercent": 77.58,
+      "compressMs": 2.54
+     },
+     "brotli-4": {
+      "bytes": 55242,
+      "savedPercent": 77.86,
+      "compressMs": 1.7
+     },
+     "brotli-11": {
+      "bytes": 43930,
+      "savedPercent": 82.39,
+      "compressMs": 331.29
+     }
+    },
+    "Code library (react-dom)": {
+     "none": {
+      "bytes": 131835
+     },
+     "gzip-6": {
+      "bytes": 43121,
+      "savedPercent": 67.29,
+      "compressMs": 2.73
+     },
+     "brotli-4": {
+      "bytes": 43509,
+      "savedPercent": 67,
+      "compressMs": 1.52
+     },
+     "brotli-11": {
+      "bytes": 37180,
+      "savedPercent": 71.8,
+      "compressMs": 155.27
+     }
+    },
+    "Tiny reply (JSON)": {
+     "none": {
+      "bytes": 21
+     },
+     "gzip-6": {
+      "bytes": 41,
+      "savedPercent": -95.24,
+      "compressMs": 0.01
+     },
+     "brotli-4": {
+      "bytes": 25,
+      "savedPercent": -19.05,
+      "compressMs": 0.01
+     },
+     "brotli-11": {
+      "bytes": 25,
+      "savedPercent": -19.05,
+      "compressMs": 0.23
+     }
+    },
+    "Photo (JPEG)": {
+     "none": {
+      "bytes": 72054
+     },
+     "gzip-6": {
+      "bytes": 67194,
+      "savedPercent": 6.74,
+      "compressMs": 1.27
+     },
+     "brotli-4": {
+      "bytes": 67695,
+      "savedPercent": 6.05,
+      "compressMs": 0.46
+     },
+     "brotli-11": {
+      "bytes": 66618,
+      "savedPercent": 7.54,
+      "compressMs": 185.08
+     }
+    },
+    "Random bytes (100,000)": {
+     "none": {
+      "bytes": 100000
+     },
+     "gzip-6": {
+      "bytes": 100053,
+      "savedPercent": -0.05,
+      "compressMs": 1.57
+     },
+     "brotli-4": {
+      "bytes": 100005,
+      "savedPercent": -0.01,
+      "compressMs": 0.13
+     },
+     "brotli-11": {
+      "bytes": 100005,
+      "savedPercent": -0.01,
+      "compressMs": 18.83
+     }
+    }
+   },
+   "loads": {
+    "slow": {
+     "none": {
+      "ms": [
+       2576,
+       2565,
+       2553,
+       2586,
+       2558,
+       2576,
+       2571
+      ],
+      "downloadBytes": 392789,
+      "medianMs": 2571
+     },
+     "gzip-6": {
+      "ms": [
+       1128,
+       1102,
+       1119,
+       1106,
+       1100,
+       1130,
+       1100
+      ],
+      "downloadBytes": 103797,
+      "medianMs": 1106
+     },
+     "brotli-4": {
+      "ms": [
+       1113,
+       1139,
+       1136,
+       1108,
+       1146,
+       1128,
+       1171
+      ],
+      "downloadBytes": 103539,
+      "medianMs": 1136
+     },
+     "brotli-11": {
+      "ms": [
+       1006,
+       1019,
+       1020,
+       1038,
+       1035,
+       1031,
+       1021
+      ],
+      "downloadBytes": 85219,
+      "medianMs": 1021
+     }
+    },
+    "fast": {
+     "none": {
+      "ms": [
+       398,
+       394,
+       403,
+       410,
+       405,
+       437,
+       401
+      ],
+      "downloadBytes": 392789,
+      "medianMs": 403
+     },
+     "gzip-6": {
+      "ms": [
+       293,
+       290,
+       282,
+       305,
+       284,
+       304,
+       315
+      ],
+      "downloadBytes": 103797,
+      "medianMs": 293
+     },
+     "brotli-4": {
+      "ms": [
+       317,
+       331,
+       326,
+       298,
+       290,
+       337,
+       322
+      ],
+      "downloadBytes": 103539,
+      "medianMs": 322
+     },
+     "brotli-11": {
+      "ms": [
+       304,
+       309,
+       283,
+       319,
+       291,
+       281,
+       317
+      ],
+      "downloadBytes": 85219,
+      "medianMs": 304
+     }
+    }
+   }
+  },
+  {
+   "run": 3,
+   "sizes": {
+    "Order list (JSON, 1,000 orders)": {
+     "none": {
+      "bytes": 249298
+     },
+     "gzip-6": {
+      "bytes": 55936,
+      "savedPercent": 77.56,
+      "compressMs": 3.46
+     },
+     "brotli-4": {
+      "bytes": 55212,
+      "savedPercent": 77.85,
+      "compressMs": 1.84
+     },
+     "brotli-11": {
+      "bytes": 43965,
+      "savedPercent": 82.36,
+      "compressMs": 347.97
+     }
+    },
+    "Code library (react-dom)": {
+     "none": {
+      "bytes": 131835
+     },
+     "gzip-6": {
+      "bytes": 43121,
+      "savedPercent": 67.29,
+      "compressMs": 2.61
+     },
+     "brotli-4": {
+      "bytes": 43509,
+      "savedPercent": 67,
+      "compressMs": 1.47
+     },
+     "brotli-11": {
+      "bytes": 37180,
+      "savedPercent": 71.8,
+      "compressMs": 152.54
+     }
+    },
+    "Tiny reply (JSON)": {
+     "none": {
+      "bytes": 21
+     },
+     "gzip-6": {
+      "bytes": 41,
+      "savedPercent": -95.24,
+      "compressMs": 0.01
+     },
+     "brotli-4": {
+      "bytes": 25,
+      "savedPercent": -19.05,
+      "compressMs": 0.01
+     },
+     "brotli-11": {
+      "bytes": 25,
+      "savedPercent": -19.05,
+      "compressMs": 0.24
+     }
+    },
+    "Photo (JPEG)": {
+     "none": {
+      "bytes": 72054
+     },
+     "gzip-6": {
+      "bytes": 67194,
+      "savedPercent": 6.74,
+      "compressMs": 1.42
+     },
+     "brotli-4": {
+      "bytes": 67695,
+      "savedPercent": 6.05,
+      "compressMs": 0.53
+     },
+     "brotli-11": {
+      "bytes": 66618,
+      "savedPercent": 7.54,
+      "compressMs": 217.07
+     }
+    },
+    "Random bytes (100,000)": {
+     "none": {
+      "bytes": 100000
+     },
+     "gzip-6": {
+      "bytes": 100053,
+      "savedPercent": -0.05,
+      "compressMs": 3.28
+     },
+     "brotli-4": {
+      "bytes": 100005,
+      "savedPercent": -0.01,
+      "compressMs": 0.22
+     },
+     "brotli-11": {
+      "bytes": 100005,
+      "savedPercent": -0.01,
+      "compressMs": 46.38
+     }
+    }
+   },
+   "loads": {
+    "slow": {
+     "none": {
+      "ms": [
+       2553,
+       2559,
+       2558,
+       2569,
+       2588,
+       2569,
+       2558
+      ],
+      "downloadBytes": 392572,
+      "medianMs": 2559
+     },
+     "gzip-6": {
+      "ms": [
+       1108,
+       1097,
+       1139,
+       1105,
+       1107,
+       1131,
+       1097
+      ],
+      "downloadBytes": 103785,
+      "medianMs": 1107
+     },
+     "brotli-4": {
+      "ms": [
+       1135,
+       1105,
+       1124,
+       1105,
+       1162,
+       1143,
+       1109
+      ],
+      "downloadBytes": 103509,
+      "medianMs": 1124
+     },
+     "brotli-11": {
+      "ms": [
+       1011,
+       1016,
+       1020,
+       1017,
+       1047,
+       1018,
+       1035
+      ],
+      "downloadBytes": 85254,
+      "medianMs": 1018
+     }
+    },
+    "fast": {
+     "none": {
+      "ms": [
+       444,
+       395,
+       427,
+       407,
+       420,
+       443,
+       419
+      ],
+      "downloadBytes": 392572,
+      "medianMs": 420
+     },
+     "gzip-6": {
+      "ms": [
+       286,
+       296,
+       296,
+       286,
+       274,
+       314,
+       321
+      ],
+      "downloadBytes": 103785,
+      "medianMs": 296
+     },
+     "brotli-4": {
+      "ms": [
+       298,
+       283,
+       280,
+       321,
+       329,
+       300,
+       312
+      ],
+      "downloadBytes": 103509,
+      "medianMs": 300
+     },
+     "brotli-11": {
+      "ms": [
+       290,
+       310,
+       270,
+       285,
+       291,
+       322,
+       300
+      ],
+      "downloadBytes": 85254,
+      "medianMs": 291
+     }
+    }
+   }
+  }
+ ]
+}
