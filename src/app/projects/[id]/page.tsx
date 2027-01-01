@@ -1,6 +1,7 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { getProjectServer } from "@/lib/server-api";
-import { idFromSegment, projectSegment } from "@/lib/slug";
+import { idFromSegment, projectPath, projectSegment } from "@/lib/slug";
+import { getProjectsPage } from "@/lib/home-data";
 import ProjectDetailClient from "./ProjectDetailClient";
 
 export const revalidate = 300;
@@ -19,5 +20,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const canonical = projectSegment(project);
   if (decodeURIComponent(segment) !== canonical) permanentRedirect(`/projects/${canonical}`);
 
-  return <ProjectDetailClient id={id} initialProject={project} />;
+  // The next three projects in the list, going round, so each project is linked from three others.
+  const all = (await getProjectsPage(1, 100))?.projects ?? [];
+  const at = all.findIndex((p) => p._id === project._id);
+  const more = at < 0 ? [] : [1, 2, 3].filter((n) => n < all.length).map((n) => all[(at + n) % all.length]).map((p) => ({ name: p.name, href: projectPath(p) }));
+
+  return <ProjectDetailClient id={id} initialProject={project} more={more} />;
 }

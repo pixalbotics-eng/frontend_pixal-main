@@ -18,6 +18,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   if (page === 1) return {};
   return {
     title: { absolute: `Software, AI & Automation Blog, Page ${page} | ${BRAND_NAME}` },
+    description: `Page ${page} of the ${BRAND_NAME} blog: more guides on custom software, AI, automation, app security and what it costs to build and run them.`,
     alternates: { canonical: `${SITE_URL}/blogs?page=${page}` },
   };
 }

@@ -15,6 +15,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   if (page === 1 || q || !(await getProjectsPage(page, PROJECTS_PAGE_SIZE))) return {};
   return {
     title: `Projects & Case Studies, Page ${page}`,
+    description: `Page ${page} of our projects: more case studies of websites, mobile apps, SaaS platforms and AI tools designed and built by the Pixalbotics team.`,
     alternates: { canonical: `${SITE_URL}/projects?page=${page}` },
   };
 }

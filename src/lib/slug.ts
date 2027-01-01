@@ -70,7 +70,8 @@ export function seoTitle(name: string, brand: string, max = 60): string {
   const clean = (name || "").replace(/\s+/g, " ").trim();
   const withBrand = `${clean} | ${brand}`;
   if (withBrand.length <= max) return withBrand;
-  if (clean.length <= max) return clean;
+  // Up to 70 is still fine, and keeps the title different from the headline on the page.
+  if (clean.length <= max) return withBrand.length <= 70 ? withBrand : clean;
 
   // Prefer the part before a natural break ("Main topic: subtitle").
   const breakMatch = clean.match(/^(.{25,}?)\s*(?::|\s[–—|-]\s|\?)\s/);

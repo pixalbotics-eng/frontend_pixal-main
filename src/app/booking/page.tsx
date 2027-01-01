@@ -32,6 +32,32 @@ export default function BookingPage() {
           </div>
         </div>
       </section>
+
+      <section className="w-full border-b border-pb-border bg-pb-bg py-14 sm:py-16">
+        <div className="container mx-auto max-w-3xl space-y-10 px-4 text-base leading-7 text-pb-muted sm:px-6 sm:text-lg sm:leading-8 lg:px-8">
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-pb-text sm:text-3xl">What happens on the call</h2>
+            <p className="mt-4">
+              It is a free 30-minute online meeting. You tell us what you want to build, fix or automate, and we ask about the
+              people who will use it, the tools you already have and what must be ready first. You get our honest view of the
+              options, including when an off-the-shelf tool would suit you better than custom software.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-pb-text sm:text-3xl">What to have ready</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5">
+              <li>One or two sentences about the problem you want solved.</li>
+              <li>A link to your current website or app, if you have one.</li>
+              <li>Any date the work depends on, such as a launch or an event.</li>
+            </ul>
+            <p className="mt-4">
+              You do not need a written specification. Not sure which service fits? Look at{' '}
+              <Link href="/services" className="text-pb-accent hover:underline">our services</Link> or{' '}
+              <Link href="/projects" className="text-pb-accent hover:underline">recent projects</Link> first.
+            </p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

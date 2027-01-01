@@ -39,6 +39,7 @@ const companyLinks = [
   { label: 'Blog', href: '/blogs' },
   { label: 'Research', href: '/research' },
   { label: 'Team', href: '/team' },
+  { label: 'Company facts', href: '/ai' },
   { label: 'Contact', href: '/contact' },
 ];
 

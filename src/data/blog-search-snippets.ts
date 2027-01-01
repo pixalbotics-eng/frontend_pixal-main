@@ -3,7 +3,7 @@
  * but get few clicks. The headline on the page stays the same.
  * Keep titles under 60 characters and descriptions under 158.
  */
-export const BLOG_SNIPPETS: Record<string, { title: string; description: string }> = {
+export const BLOG_SNIPPETS: Record<string, { title: string; description?: string }> = {
   "6a966d9795f940c68383c9e0": {
     title: "Digital Signage Software: Features, Hardware, Custom vs SaaS",
     description:
@@ -34,4 +34,15 @@ export const BLOG_SNIPPETS: Record<string, { title: string; description: string 
     description:
       "Fixed price, time and materials or a dedicated team? How each software pricing model works and which one suits your project.",
   },
+  "6b2eb08505d50132185dd4bf": { title: "How to Test Your App for IDOR (Can Users See Others' Data?)" },
+  "6b3754e04db76bd66536578d": { title: "How to Track Employee Leave Without Spreadsheets or Chats" },
+  "6b200455410036d758967dcd": { title: "AI-Generated Code Security Audit: Why You Need One First" },
+  "6b1ffe25410036d758967d5f": { title: "Vibe-Coding Platform Shut Down? How to Save Your AI App" },
+};
+
+/** The same for research studies, by slug. */
+export const STUDY_TITLES: Record<string, string> = {
+  "database-index-list-speed": "Missing Database Index: How Much Slower Is Your App? (Test)",
+  "own-ai-without-gpu": "Build Your Own AI Without a GPU or API: Our Test Results",
+  "predictable-record-ids": "Predictable Record IDs: How Much Can You Guess? (Test)",
 };

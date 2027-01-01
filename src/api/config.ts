@@ -88,6 +88,9 @@ export function getAssetUrl(path: string | undefined | null | unknown): string {
   return `${base}${p}`;
 }
 
+/** Posts that were saved with a random stock photo. We show our own cover for them instead. */
+const OWN_COVERS = new Set(['pixal-crm-compare', 'pixal-site-speed', 'pixal-ai-automation', 'pixal-digital-signage-2026', 'pixal-checkout-abandon-2026']);
+
 /** Get image URL from API response item (projects: coverImageUrl; blogs/team: imageUrl, etc.). */
 export function getDisplayImageUrl(
   item:
@@ -110,7 +113,9 @@ export function getDisplayImageUrl(
     (item as { imageUrl?: string }).imageUrl ??
     item.image ??
     item.photo;
-  return getAssetUrl(path ?? undefined);
+  const url = getAssetUrl(path ?? undefined);
+  const seed = url.match(/^https:\/\/picsum\.photos\/seed\/([a-z0-9-]+)\//)?.[1];
+  return seed && OWN_COVERS.has(seed) ? `https://www.pixalbotic.com/images/blog/${seed}.jpg` : url;
 }
 
 /** Get PDF URL from blog (handles pdfUrl, pdf). Returns full URL for viewer or link. */

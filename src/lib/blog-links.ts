@@ -25,6 +25,14 @@ export function relatedPosts(blog: Blog, all: Blog[], count = 4): RelatedPost[] 
     .map(({ b }) => ({ name: b.name, href: blogPath(b) }));
 }
 
+/** The posts published just after and just before this one, so every post is linked from at least two others. */
+function neighbours(blog: Blog, all: Blog[]): RelatedPost[] {
+  const list = all.filter((b) => !isOffTopicBlog(b.name));
+  const i = list.findIndex((b) => b._id === blog._id);
+  if (i < 0 || list.length < 3) return [];
+  return [list[(i + list.length - 1) % list.length], list[(i + 1) % list.length]].map((b) => ({ name: b.name, href: blogPath(b) }));
+}
+
 /** Old articles link to /blogs/<id>, which redirects. Point them straight at the final address. */
 export function directBlogLinks(html: string, all: Blog[]): string {
   const paths = new Map(all.map((b) => [b._id.toLowerCase(), blogPath(b)]));
@@ -42,6 +50,6 @@ export async function linkedBlog(blog: Blog): Promise<{ blog: Blog; related: Rel
   const { blogs } = await getBlogFeed(8000);
   return {
     blog: { ...blog, content: directBlogLinks(blog.content || "", blogs) },
-    related: relatedPosts(blog, blogs),
+    related: [...relatedPosts(blog, blogs), ...neighbours(blog, blogs)].filter((r, i, list) => list.findIndex((x) => x.href === r.href) === i),
   };
 }

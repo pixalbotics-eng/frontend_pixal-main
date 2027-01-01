@@ -70,9 +70,10 @@ function getProjectImage(project: Project) {
 interface Props {
   id: string;
   initialProject: Project | null;
+  more?: Array<{ name: string; href: string }>;
 }
 
-export default function ProjectDetailClient({ id, initialProject }: Props) {
+export default function ProjectDetailClient({ id, initialProject, more = [] }: Props) {
   const [project, setProject] = useState<Project | null>(initialProject);
   const [loading, setLoading] = useState(!initialProject);
   const [notFound, setNotFound] = useState(false);
@@ -539,6 +540,21 @@ export default function ProjectDetailClient({ id, initialProject }: Props) {
               <ProjectDetailGallery projectName={project.name} urls={galleryUrls} />
             </div>
           </section>
+        )}
+
+        {more.length > 0 && (
+          <nav className="mt-14" aria-labelledby="more-projects">
+            <h2 id="more-projects" className="font-display text-2xl font-semibold text-white">More projects</h2>
+            <ul className="mt-5 space-y-3">
+              {more.map((m) => (
+                <li key={m.href}>
+                  <Link href={m.href} className="text-lg leading-7 text-pb-accent hover:underline">
+                    {m.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
 
         <div className="mt-14 flex min-w-0 flex-col gap-4 overflow-hidden rounded-[var(--radius-card)] border border-pb-border bg-pb-secondary/40 p-6 sm:flex-row sm:items-center sm:justify-between">
