@@ -140,6 +140,11 @@ export default function BlogDetailClient({ slug, initialBlog, related = [] }: Pr
                   <Link href="/booking" className="rounded-full border border-pb-border bg-pb-surface px-5 py-2.5 font-medium text-pb-text transition hover:border-pb-accent/40">
                     Book a free consultation
                   </Link>
+                  {hub.path === '/services/digital-signage' && (
+                    <Link href="/compare/digital-signage-software" className="py-2.5 font-medium text-pb-accent hover:underline">
+                      Compare signage software and prices
+                    </Link>
+                  )}
                 </div>
               </aside>
             );

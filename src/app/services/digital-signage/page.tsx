@@ -27,6 +27,7 @@ export default function DigitalSignagePage() {
       intro={`${BRAND_NAME} builds custom digital signage systems: the software that runs on the screen, the player setup, and your own admin panel to control what every display shows, from one location to hundreds.`}
       imageAlt="digital signage screens controlled from a custom CMS"
       ctaText="Discuss your signage project"
+      secondLink={{ href: "/compare/digital-signage-software", text: "Compare Yodeck, Xibo, ScreenCloud and custom" }}
       sections={[
         {
           heading: "Your own signage system, not a monthly subscription",
