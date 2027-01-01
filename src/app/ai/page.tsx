@@ -104,7 +104,7 @@ export default function AiOverviewPage() {
             All hostnames below point to <strong>our</strong> official <strong>{BRAND_ALTERNATE}</strong> website—same
             company, same deployment—not a third party or duplicate brand.
           </p>
-          <ul className="mt-3 space-y-2 font-mono text-sm text-slate-800">
+          <ul className="mt-3 space-y-2 font-mono text-sm text-pb-text">
             {OFFICIAL_SITE_ORIGINS.map((origin) => (
               <li key={origin}>
                 <a className="text-pb-accent underline hover:text-pb-text" href={`${origin}/`}>
@@ -115,8 +115,8 @@ export default function AiOverviewPage() {
           </ul>
           <p className="mt-4 text-sm leading-relaxed text-pb-muted">
             Paths below work the same on every origin. Canonical metadata uses{" "}
-            <span className="font-mono text-slate-800">{base}</span> unless deployment overrides{" "}
-            <span className="font-mono text-slate-800">SITE_URL</span>.
+            <span className="font-mono text-pb-text">{base}</span> unless deployment overrides{" "}
+            <span className="font-mono text-pb-text">SITE_URL</span>.
           </p>
         </section>
 
@@ -141,7 +141,23 @@ export default function AiOverviewPage() {
             <li>Mobile app development for iOS and Android with React Native</li>
             <li>Practical AI software, workflows, automation, and intelligent product features</li>
             <li>Custom CRM development and GoHighLevel setup, management, and AI chatbots</li>
+            <li>App security: fixing AI-built apps, security audits, and penetration testing</li>
+            <li>Custom digital signage software: player, content management, scheduling, and remote monitoring</li>
             <li>Digital marketing, brand design, and conversion-focused landing pages</li>
+          </ul>
+        </section>
+
+        <section className="mb-10" aria-labelledby="facts">
+          <h2 id="facts" className="text-xl font-bold text-pb-text">
+            Company facts
+          </h2>
+          <ul className="mt-3 list-inside list-disc space-y-2 text-pb-muted">
+            <li>Founded: 2023</li>
+            <li>Head office: Byfleet, England, United Kingdom</li>
+            <li>Second office: Lahore, Pakistan</li>
+            <li>Regions we serve: United States, United Kingdom, UAE, Australia, Pakistan, and worldwide</li>
+            <li>Email: info@pixalbotic.com</li>
+            <li>Phone (USA): +1 945 403 8225</li>
           </ul>
         </section>
 
@@ -149,7 +165,7 @@ export default function AiOverviewPage() {
           <h2 id="urls" className="text-xl font-bold text-pb-text">
             Primary URLs
           </h2>
-          <ul className="mt-3 space-y-2 font-mono text-sm text-slate-800">
+          <ul className="mt-3 space-y-2 font-mono text-sm text-pb-text">
             <li>
               <a className="text-pb-accent underline hover:text-pb-text" href={`${base}/`}>
                 {base}/
@@ -182,6 +198,12 @@ export default function AiOverviewPage() {
                 {base}/blogs
               </a>
             </li>
+            <li>
+              <a className="text-pb-accent underline hover:text-pb-text" href={`${base}/research`}>
+                {base}/research
+              </a>{" "}
+              — our own tests, with scripts and raw results
+            </li>
           </ul>
         </section>
 
@@ -189,7 +211,7 @@ export default function AiOverviewPage() {
           <h2 id="service-pages" className="text-xl font-bold text-pb-text">
             Service detail pages
           </h2>
-          <ul className="mt-3 space-y-2 font-mono text-sm text-slate-800">
+          <ul className="mt-3 space-y-2 font-mono text-sm text-pb-text">
             {SERVICE_PAGES.map((path) => (
               <li key={path}>
                 <a className="text-pb-accent underline hover:text-pb-text" href={`${base}${path}`}>
@@ -247,8 +269,14 @@ export default function AiOverviewPage() {
             <Link href="/booking" className="font-medium text-pb-accent underline hover:text-pb-text">
               booking
             </Link>
-            . Email info@pixalbotic.com. Social: Instagram @Pixal_Botics, LinkedIn company/pixalbotics, Facebook as linked
-            from the live site.
+            . Email info@pixalbotic.com. Social: Instagram @Pixal_Botics,{" "}
+            <a
+              href="https://www.linkedin.com/company/pixalbotic"
+              className="font-medium text-pb-accent underline hover:text-pb-text"
+            >
+              LinkedIn company/pixalbotic
+            </a>
+            , Facebook as linked from the live site.
           </p>
         </section>
 
