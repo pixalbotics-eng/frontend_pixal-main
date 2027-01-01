@@ -28,6 +28,7 @@ export default function AppSecurityPage() {
       intro={`${BRAND_NAME} finds and fixes the security problems in apps built quickly with AI coding tools, as well as traditionally built web and mobile apps: exposed secrets, broken sign-in, open databases and unsafe APIs. We work with founders and companies worldwide.`}
       imageAlt="application security audit of a web app"
       ctaText="Request a security audit"
+      secondLink={{ href: "/services/app-security/sample-report", text: "See a sample security report" }}
       sections={[
         {
           heading: "Why AI-built apps leak data",

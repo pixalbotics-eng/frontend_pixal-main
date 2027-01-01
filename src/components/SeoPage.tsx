@@ -12,6 +12,7 @@ const SERVICES: Array<{ path: string; name: string }> = [
   { path: "/services/digital-signage", name: "Digital Signage Software" },
   { path: "/services/crm-gohighlevel", name: "CRM & GoHighLevel" },
   { path: "/services/digital-marketing", name: "Digital Marketing & Design" },
+  { path: "/services/white-label-development", name: "White-Label Development for Agencies" },
 ];
 
 type SeoPageProps = {
@@ -24,6 +25,7 @@ type SeoPageProps = {
   imageAlt?: string;
   path?: string;
   serviceSchema?: boolean;
+  secondLink?: { href: string; text: string };
 };
 
 export default function SeoPage({
@@ -36,6 +38,7 @@ export default function SeoPage({
   imageAlt = "software development illustration",
   path,
   serviceSchema = true,
+  secondLink,
 }: SeoPageProps) {
   const siteUrl = SITE_URL.replace(/\/$/, "");
   const url = path ? `${siteUrl}${path}` : undefined;
@@ -108,6 +111,11 @@ export default function SeoPage({
           >
             {ctaText}
           </Link>
+          {secondLink && (
+            <Link href={secondLink.href} className="ml-5 inline-flex py-3 text-base font-medium text-pb-accent hover:underline">
+              {secondLink.text}
+            </Link>
+          )}
           {guides.length > 0 && (
             <nav aria-label="Related guides" className="mt-14 border-t border-pb-border pt-8">
               <h2 className="mb-4 font-display text-xl font-semibold text-pb-text">

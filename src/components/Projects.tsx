@@ -40,10 +40,10 @@ import { ArrowRightIcon } from './ui/Icons';
 const HOME_PAGE_SIZE = 6;
 
 const PORTFOLIO_STATS = [
-  { value: '50+', label: 'Projects Delivered', Icon: FiBriefcase },
-  { value: '30+', label: 'Happy Clients', Icon: FiUsers },
-  { value: '10+', label: 'Industries', Icon: FiGrid },
-  { value: '98%', label: 'Client Satisfaction', Icon: FiSmile },
+  { value: '2023', label: 'Founded', Icon: FiBriefcase },
+  { value: '8', label: 'Services in One Team', Icon: FiUsers },
+  { value: '5', label: 'Main Markets', Icon: FiGrid },
+  { value: '2', label: 'Offices', Icon: FiSmile },
 ] as const;
 
 const FILTER_ICONS: Record<string, React.ComponentType<{ className?: string; size?: number }>> = {

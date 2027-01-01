@@ -1,0 +1,24 @@
+{
+ "before": {
+  "key_in_browser_code": true,
+  "own_invoice_status": 200,
+  "other_customers_invoice_status": 200,
+  "normal_user_on_admin_route_status": 200,
+  "admin_on_admin_route_status": 200,
+  "user_text_becomes_page_code": true,
+  "wrong_passwords_accepted_before_block": 20,
+  "blocked_attempts": 0,
+  "cookie_flags": "none"
+ },
+ "after": {
+  "key_in_browser_code": false,
+  "own_invoice_status": 200,
+  "other_customers_invoice_status": 404,
+  "normal_user_on_admin_route_status": 403,
+  "admin_on_admin_route_status": 200,
+  "user_text_becomes_page_code": false,
+  "wrong_passwords_accepted_before_block": 5,
+  "blocked_attempts": 15,
+  "cookie_flags": "HttpOnly, Secure, SameSite=Lax"
+ }
+}

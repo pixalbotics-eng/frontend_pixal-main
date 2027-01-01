@@ -44,7 +44,9 @@
       "/services/crm-gohighlevel",
       "/services/digital-marketing",
       "/services/app-security",
-      "/services/digital-signage"
+      "/services/digital-signage",
+      "/services/white-label-development",
+      "/services/app-security/sample-report"
     ],
     "seoBlogPosts": [],
     "homeFaqs": [

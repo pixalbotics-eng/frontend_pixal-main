@@ -1,87 +1,67 @@
-'use client';
-
-import React from 'react';
-import PageHero from '@/components/PageHero';
-import { motion } from 'framer-motion';
+import PolicyPage from "@/components/PolicyPage";
 
 export default function PrivacyPage() {
   return (
-    <>
-      <PageHero
-        title="Privacy Policy"
-        description="We respect your privacy and are committed to protecting your personal data."
-        badge="Coming Soon"
-        topic="cloud"
-      />
-      
-      {/* Coming Soon Section */}
-      <section className="w-full border-b border-pb-border bg-pb-bg py-16 sm:py-20 lg:py-24">
-        <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
-          >
-            {/* Coming Soon Icon */}
-            <motion.div
-              className="relative mb-8"
-              animate={{
-                scale: [1, 1.05, 1],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
-              <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-sm border border-pb-border bg-pb-secondary sm:h-32 sm:w-32 lg:h-40 lg:w-40">
-                <svg className="h-12 w-12 text-pb-accent sm:h-16 sm:w-16 lg:h-20 lg:w-20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-            </motion.div>
-
-            {/* Coming Soon Text */}
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="mb-6 font-display text-3xl font-semibold text-pb-text sm:text-4xl lg:text-5xl"
-            >
-              Coming Soon
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-pb-muted sm:text-xl lg:text-2xl"
-            >
-              We&apos;re working hard to bring you our comprehensive Privacy Policy. 
-              Stay tuned for updates!
-            </motion.p>
-
-            {/* Animated Progress Bar */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="mx-auto max-w-md"
-            >
-              <div className="h-2 w-full overflow-hidden rounded-full bg-pb-surface">
-                <motion.div
-                  className="h-full rounded-full bg-pb-accent"
-                  initial={{ width: '0%' }}
-                  animate={{ width: '75%' }}
-                  transition={{ duration: 2, delay: 0.8, ease: "easeOut" }}
-                />
-              </div>
-              <p className="mt-2 text-sm text-pb-muted">75% Complete</p>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-    </>
+    <PolicyPage
+      title="Privacy Policy"
+      intro="What information this website collects, why we use it, and the choices you have."
+      updated="2 January 2027"
+      sections={[
+        {
+          heading: "Who we are",
+          text: ["Pixalbotics is a software company with its head office in Byfleet, England, and a second office in Lahore, Pakistan. We decide how the information described here is used. You can reach us at info@pixalbotic.com."],
+        },
+        {
+          heading: "Information you give us",
+          list: [
+            "Contact form: your name, email, phone number, subject and message.",
+            "Booking a call: your name, email, chosen time, and your phone number and notes if you add them.",
+            "HRMS early access: your name, work email, company, company size and what you need.",
+            "Reviews: your name, email and the review you write.",
+            "Chat and email: whatever you choose to write to us.",
+          ],
+        },
+        {
+          heading: "Information collected when you visit",
+          text: ["We collect this to keep the site working and safe, and to see which pages help people."],
+          list: [
+            "Pages viewed, buttons clicked, time on a page, the page that sent you here, your language and time zone.",
+            "A recording of how a page was used, such as scrolling and mouse movement. What you type into form fields is hidden in these recordings.",
+            "Technical data that comes with any web request, such as your IP address and browser type.",
+            "Analytics data through Google Analytics and Google Tag Manager, which can set cookies, and through Vercel Analytics.",
+          ],
+        },
+        {
+          heading: "Why we use it",
+          list: [
+            "To answer you, hold a call you booked and prepare an offer you asked for. This is a step you requested before a contract.",
+            "To run, protect and improve the website. This is our legitimate interest.",
+            "To meet legal duties, such as keeping business records.",
+          ],
+          text: ["We do not sell your information."],
+        },
+        {
+          heading: "Who else handles it",
+          text: ["We use other companies to run the site and our work: Vercel and Render for hosting, Google for analytics, calendar and email, and the provider of our chat widget. They process information for us. Our team members in the United Kingdom and Pakistan can also see enquiries. Some of these companies store information outside your country, including in the United States."],
+        },
+        {
+          heading: "How long we keep it",
+          text: ["We keep enquiries and bookings for as long as we need them to deal with your request and any work that follows, and after that only where the law or a dispute requires it. You can ask us to delete your information sooner."],
+        },
+        {
+          heading: "Your choices and rights",
+          text: ["Depending on where you live, you can ask for a copy of your information, ask us to correct or delete it, object to how we use it, or withdraw consent you gave. Email info@pixalbotic.com and we will answer. You can block cookies in your browser and the site will still work."],
+        },
+        {
+          heading: "Complaints",
+          text: ["Please write to us first so we can put it right. In the United Kingdom you can also complain to the Information Commissioner's Office at ico.org.uk. In other countries you can contact your local data protection authority."],
+        },
+        {
+          heading: "Client projects",
+          text: ["This policy covers this website and enquiries. When we build or test software for a client, the contract with that client sets how information in the project is handled."],
+        },
+        { heading: "Changes", text: ["If we change this policy, we will update this page and the date at the top."] },
+      ]}
+    />
   );
 }
