@@ -40,6 +40,11 @@ export const POSTS: Record<string, Array<{ _id: string; name: string }>> = {
     { _id: "6a96793595f940c68383e0ce", name: "CRM Systems Compared: Off-the-Shelf vs. Custom Built" },
     { _id: "6b05b84a5a34f154fdc88ead", name: "Speed to Lead: How to Automate Lead Follow-Up So No Enquiry Goes Cold" },
   ],
+  "/services/ai-search-optimization": [
+    { _id: "6b05b7b25a34f154fdc88e87", name: "How to Get Your Business Recommended by ChatGPT, Perplexity and Google AI Overviews" },
+    { _id: "6b05b84c5a34f154fdc88eb0", name: "Technical SEO for AI Search: How to Make Your Website Readable by AI Crawlers" },
+    { _id: "6a96748c95f940c68383d92a", name: "Local SEO Checklist: What Small Businesses Consistently Get Wrong" },
+  ],
   "/services/digital-marketing": [
     { _id: "6b05b7b25a34f154fdc88e87", name: "How to Get Your Business Recommended by ChatGPT, Perplexity and Google AI Overviews" },
     { _id: "6a96748c95f940c68383d92a", name: "Local SEO Checklist: What Small Businesses Consistently Get Wrong" },

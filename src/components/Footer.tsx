@@ -51,6 +51,7 @@ const serviceLinks = [
   { label: 'Digital Signage', href: '/services/digital-signage' },
   { label: 'CRM & GoHighLevel', href: '/services/crm-gohighlevel' },
   { label: 'Digital Marketing', href: '/services/digital-marketing' },
+  { label: 'AI Search Optimization', href: '/services/ai-search-optimization' },
   { label: 'White-Label for Agencies', href: '/services/white-label-development' },
   { label: 'HRMS', href: '/hrms' },
 ];

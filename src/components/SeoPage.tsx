@@ -12,6 +12,7 @@ const SERVICES: Array<{ path: string; name: string }> = [
   { path: "/services/digital-signage", name: "Digital Signage Software" },
   { path: "/services/crm-gohighlevel", name: "CRM & GoHighLevel" },
   { path: "/services/digital-marketing", name: "Digital Marketing & Design" },
+  { path: "/services/ai-search-optimization", name: "AI Search Optimization" },
   { path: "/services/white-label-development", name: "White-Label Development for Agencies" },
 ];
 

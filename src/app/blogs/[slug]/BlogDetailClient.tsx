@@ -14,6 +14,7 @@ import { blogPath } from '@/lib/slug';
 
 /** Each article links to the service hub it belongs to (topic clusters). */
 const SERVICE_HUBS: Array<{ path: string; name: string; pitch: string; words: RegExp }> = [
+  { path: '/services/ai-search-optimization', name: 'AI Search Optimization', pitch: 'We check what ChatGPT, Perplexity and Google AI say about your business, then fix what stops them from finding you.', words: /perplexity|ai search|ai overviews/i },
   { path: '/services/app-security', name: 'App Security', pitch: 'We audit, test and fix web apps, including apps built with AI tools.', words: /security|secure|\bidor\b|penetration|leak|vulnerab|hack/i },
   { path: '/services/digital-signage', name: 'Digital Signage Software', pitch: 'We build custom digital signage software, player apps and the admin panel that controls every screen.', words: /signage|brightsign/i },
   { path: '/services/crm-gohighlevel', name: 'GoHighLevel & CRM', pitch: 'We set up and manage GoHighLevel and custom CRM systems that turn leads into booked calls.', words: /gohighlevel|\bghl\b|crm|speed to lead|lead follow|pipeline|snapshot/i },
