@@ -22,7 +22,7 @@ const SRC = {
   yodeck: "https://yodeck.com/pricing",
   yodeckOffline: "https://www.yodeck.com/docs/user-manual/does-yodeck-work-offline/",
   xibo: "https://xibosignage.com/pricing",
-  xiboShop: "https://www.xibo.org.uk/shop",
+  xiboPlayer: "https://xibosignage.com/player-app",
   xiboLicence: "https://xibosignage.com/docs/setup/licensing-your-commercial-xibo-player",
   screencloud: "https://screencloud.com/pricing",
   screencloudOffline: "https://help.screencloud.com/s/article/Offline-Support-Playing-Without-an-Internet-Connection-Using-ScreenCloud",
@@ -185,7 +185,7 @@ export default function CompareSignagePage() {
             </p>
             <ul className="mt-4 list-disc space-y-2 pl-5">
               <li><strong className="text-pb-text">Strong point:</strong> the lowest published cloud price here, and real control if you host it yourself.</li>
-              <li><strong className="text-pb-text">Strong point:</strong> the <Ext href={SRC.xiboShop}>Windows player is free and open source</Ext>.</li>
+              <li><strong className="text-pb-text">Strong point:</strong> the <Ext href={SRC.xiboPlayer}>Windows player is free and open source</Ext>.</li>
               <li><strong className="text-pb-text">Check first:</strong> if you host it yourself, the Android, webOS and Tizen players <Ext href={SRC.xiboLicence}>need a licence for each device</Ext>. Your team also looks after updates, backups and security.</li>
             </ul>
           </section>
